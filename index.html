@@ -107,3 +107,694 @@ and assistance to make informed decisions.
 
 <div class="card">
 <div
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jatav Finance | Jatav Technologies</title>
+<meta name="description" content="Explore insurance and financial products with Jatav Finance, a brand of Jatav Technologies.">
+
+<style>
+:root {
+  --navy:#101d3a;
+  --blue:#2457e6;
+  --green:#17a879;
+  --white:#fff;
+  --muted:#69758b;
+  --light:#f4f7fc;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#18233b;background:#fff}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+
+/* NAVIGATION */
+header{
+ position:sticky;top:0;z-index:100;
+ background:#ffffffed;backdrop-filter:blur(12px);
+ border-bottom:1px solid #e8edf5;
+}
+.nav{
+ height:76px;display:flex;align-items:center;
+ justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:900;color:var(--navy)}
+.logo span{color:var(--green)}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font-size:14px;font-weight:bold;color:#536078}
+.navlinks a:hover{color:var(--blue)}
+.btn{
+ display:inline-block;background:var(--blue);color:white;
+ padding:13px 22px;border:0;border-radius:9px;
+ font-weight:bold;cursor:pointer;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.green{background:var(--green)}
+.btn.white{background:white;color:var(--navy)}
+.menu{display:none;border:0;background:none;font-size:26px}
+
+/* HERO */
+.hero{
+ background:radial-gradient(circle at 85% 20%,#35518c,transparent 35%),
+ linear-gradient(120deg,#101d3a,#1d3972);
+ color:white;overflow:hidden;
+}
+.hero-content{
+ min-height:570px;display:grid;
+ grid-template-columns:1.2fr .8fr;
+ align-items:center;gap:40px;padding:75px 0;
+}
+.tag{
+ display:inline-block;padding:8px 15px;
+ border:1px solid #ffffff50;border-radius:30px;
+ color:#9df0d1;font-size:12px;font-weight:bold;
+ letter-spacing:1px;
+}
+.hero h1{
+ font-size:clamp(40px,5vw,65px);
+ line-height:1.1;margin:23px 0;
+}
+.hero h1 span{color:#55dfae}
+.hero p{font-size:17px;line-height:1.8;color:#d3def1;max-width:570px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-art{display:grid;place-items:center;position:relative;min-height:330px}
+.shield{
+ width:210px;height:240px;
+ display:grid;place-items:center;font-size:100px;
+ background:linear-gradient(145deg,#fff,#d8e6ff);
+ clip-path:polygon(50% 0,92% 16%,86% 67%,50% 100%,14% 67%,8% 16%);
+ filter:drop-shadow(0 20px 25px #0005);
+}
+.float{
+ position:absolute;background:white;color:var(--navy);
+ padding:16px;border-radius:13px;font-size:13px;font-weight:bold;
+ box-shadow:0 12px 30px #0003;
+}
+.float b{display:block;color:var(--green);font-size:17px}
+.float.one{top:20px;right:0}
+.float.two{bottom:15px;left:0}
+
+/* TRUST */
+.trust{background:#f8faff;padding:22px 0}
+.trust-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.trust-row span{font-size:13px;font-weight:bold;color:#536078}
+
+/* GENERAL SECTIONS */
+section{padding:85px 0}
+.section-title{text-align:center;max-width:700px;margin:0 auto 45px}
+.section-title small{color:var(--green);font-weight:900;letter-spacing:2px}
+.section-title h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:12px 0}
+.section-title p{color:var(--muted);line-height:1.7}
+
+/* CATEGORY */
+.category-tabs{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin-bottom:30px;
+}
+.tab{
+ border:1px solid #dfe5f0;background:white;
+ padding:11px 21px;border-radius:30px;
+ cursor:pointer;font-weight:bold;color:#536078;
+}
+.tab.active{background:var(--navy);color:white}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.product{
+ background:white;border:1px solid #e8edf5;
+ padding:27px;border-radius:17px;
+ box-shadow:0 8px 25px #00000008;
+ transition:.25s;
+}
+.product:hover{
+ transform:translateY(-6px);
+ box-shadow:0 18px 35px #00000012;
+}
+.product-icon{
+ width:55px;height:55px;border-radius:15px;
+ background:#edf2ff;display:grid;place-items:center;
+ font-size:28px;margin-bottom:18px;
+}
+.product h3{color:var(--navy);font-size:20px;margin-bottom:10px}
+.product p{color:var(--muted);font-size:14px;line-height:1.7;min-height:70px}
+.product .type{
+ display:inline-block;margin:15px 0;
+ padding:5px 11px;background:#e9f8f2;
+ color:#12825c;border-radius:20px;
+ font-size:11px;font-weight:bold;
+}
+.product .btn{width:100%;text-align:center}
+
+/* WHY US */
+.why{background:var(--light)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{
+ background:white;padding:28px;border-radius:16px;
+ border:1px solid #e9edf5;
+}
+.feature-icon{font-size:32px;margin-bottom:15px}
+.feature h3{color:var(--navy);margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* ABOUT */
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:50px;
+}
+.about-visual{
+ background:linear-gradient(135deg,#142b55,#2457e6);
+ color:white;padding:55px 30px;
+ border-radius:25px;text-align:center;
+}
+.about-visual div{font-size:90px}
+.about-visual h3{font-size:27px;margin-top:15px}
+.about-text h2{font-size:38px;color:var(--navy);margin:12px 0}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:15px}
+
+/* STEPS */
+.steps{background:var(--light)}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:white;padding:28px;border-radius:16px}
+.number{
+ width:42px;height:42px;background:var(--navy);
+ color:white;border-radius:12px;display:grid;
+ place-items:center;font-weight:bold;margin-bottom:17px;
+}
+.step h3{color:var(--navy);margin-bottom:9px}
+.step p{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* CTA */
+.cta-box{
+ background:linear-gradient(120deg,#e8f8f2,#edf1ff);
+ padding:45px;border-radius:24px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:25px;
+}
+.cta-box h2{font-size:32px;color:var(--navy);margin-bottom:10px}
+.cta-box p{color:var(--muted)}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:auto}
+.faq-item{border-bottom:1px solid #e4e9f1;padding:20px 5px}
+.faq-question{
+ width:100%;border:0;background:none;text-align:left;
+ font-size:17px;font-weight:bold;color:var(--navy);
+ cursor:pointer;display:flex;justify-content:space-between;gap:15px;
+}
+.faq-answer{display:none;color:var(--muted);line-height:1.7;padding-top:14px}
+.faq-item.open .faq-answer{display:block}
+
+/* CONTACT */
+.contact{background:var(--navy);color:white}
+.contact-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;
+ align-items:center;
+}
+.contact-info h2{font-size:40px;margin:15px 0}
+.contact-info p{color:#c5d1e5;line-height:1.8}
+.contact-form{
+ background:white;color:var(--navy);
+ padding:30px;border-radius:18px;
+}
+.contact-form h3{font-size:23px;margin-bottom:18px}
+.contact-form label{font-size:13px;font-weight:bold}
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+ width:100%;padding:13px;margin:8px 0 17px;
+ border:1px solid #dce2ed;border-radius:8px;
+ font-size:14px;font-family:inherit;
+}
+.contact-form .btn{width:100%}
+.form-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+/* FOOTER */
+footer{background:#091329;color:white;padding:45px 0 20px}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;
+}
+footer h3{margin-bottom:16px}
+footer p,footer a{color:#aebbd0;font-size:13px;line-height:2}
+footer a{display:block}
+.footer-bottom{
+ border-top:1px solid #26334b;margin-top:30px;
+ padding-top:20px;color:#8290a8;font-size:12px;
+}
+.disclaimer{font-size:11px;line-height:1.7;margin-top:15px;color:#8290a8}
+
+/* MOBILE */
+@media(max-width:850px){
+ .navlinks{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:white;padding:25px;flex-direction:column;
+  align-items:flex-start;border-bottom:1px solid #eee;
+ }
+ .navlinks.open{display:flex}
+ .nav>.btn{display:none}
+ .menu{display:block}
+ .hero-content{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:auto}
+ .hero-actions{justify-content:center}
+ .products,.features,.step-grid{grid-template-columns:repeat(2,1fr)}
+ .contact-grid,.about-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+ .products,.features,.step-grid{grid-template-columns:1fr}
+ .hero h1{font-size:39px}
+ .hero-art{min-height:280px}
+ .shield{width:170px;height:195px}
+ .float.one{right:0}.float.two{left:0}
+ .cta-box{display:block;padding:28px}
+ .cta-box .btn{margin-top:20px}
+ .footer-grid{grid-template-columns:1fr}
+ section{padding:65px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a class="logo" href="#home">JATAV <span>FINANCE</span></a>
+
+<nav class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About Us</a>
+<a href="#why">Why Choose Us</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="btn" href="#contact">Get Assistance</a>
+<button class="menu" id="menu" aria-label="Open navigation">☰</button>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="container hero-content">
+<div>
+<span class="tag">A BRAND OF JATAV TECHNOLOGIES</span>
+<h1>Secure Your Future With <span>Jatav Finance</span></h1>
+<p>
+Explore insurance and financial product categories
+in one place. Discover available options and get
+assistance to make informed financial decisions.
+</p>
+<div class="hero-actions">
+<a href="#products" class="btn green">Explore Products →</a>
+<a href="#contact" class="btn white">Contact Us</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="shield">✓</div>
+<div class="float one">Smart Choices<b>Finance</b></div>
+<div class="float two">Better Protection<b>Insurance</b></div>
+</div>
+</div>
+</div>
+
+<div class="trust">
+<div class="container trust-row">
+<span>✓ Product Information</span>
+<span>✓ Customer Assistance</span>
+<span>✓ Easy Enquiry</span>
+<span>✓ Simple Process</span>
+</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+<div class="container">
+<div class="section-title">
+<small>OUR PRODUCTS</small>
+<h2>Explore Our Financial Products</h2>
+<p>Discover insurance and finance categories according to your requirements.</p>
+</div>
+
+<div class="category-tabs">
+<button class="tab active" data-filter="all">All Products</button>
+<button class="tab" data-filter="insurance">Insurance</button>
+<button class="tab" data-filter="finance">Finance</button>
+</div>
+
+<div class="products">
+
+<div class="product" data-type="insurance">
+<div class="product-icon">❤️</div>
+<h3>Health Insurance</h3>
+<p>Explore health insurance options and available medical coverage.</p>
+<span class="type">INSURANCE</span>
+<a href="#contact" class="btn apply" data-product="Health Insurance">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="insurance">
+<div class="product-icon">🛡️</div>
+<h3>Life Insurance</h3>
+<p>Explore life protection options designed to support your family's financial security.</p>
+<span class="type">INSURANCE</span>
+<a href="#contact" class="btn apply" data-product="Life Insurance">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="insurance">
+<div class="product-icon">🚗</div>
+<h3>Motor Insurance</h3>
+<p>Explore car and two-wheeler insurance options and coverage details.</p>
+<span class="type">INSURANCE</span>
+<a href="#contact" class="btn apply" data-product="Motor Insurance">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="insurance">
+<div class="product-icon">👨‍👩‍👧</div>
+<h3>Term Insurance</h3>
+<p>Understand term insurance options and policy features.</p>
+<span class="type">INSURANCE</span>
+<a href="#contact" class="btn apply" data-product="Term Insurance">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="finance">
+<div class="product-icon">💰</div>
+<h3>Personal Loan</h3>
+<p>Explore personal loan options, eligibility and applicable charges.</p>
+<span class="type">FINANCE</span>
+<a href="#contact" class="btn apply" data-product="Personal Loan">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="finance">
+<div class="product-icon">💳</div>
+<h3>Credit Cards</h3>
+<p>Explore credit card features, rewards and eligibility criteria.</p>
+<span class="type">FINANCE</span>
+<a href="#contact" class="btn apply" data-product="Credit Card">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="finance">
+<div class="product-icon">🏠</div>
+<h3>Home Loan</h3>
+<p>Explore home financing options and application assistance.</p>
+<span class="type">FINANCE</span>
+<a href="#contact" class="btn apply" data-product="Home Loan">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="finance">
+<div class="product-icon">🏢</div>
+<h3>Business Loan</h3>
+<p>Explore financing options for eligible business requirements.</p>
+<span class="type">FINANCE</span>
+<a href="#contact" class="btn apply" data-product="Business Loan">Enquire Now →</a>
+</div>
+
+<div class="product" data-type="finance">
+<div class="product-icon">🏍️</div>
+<h3>Vehicle Loan</h3>
+<p>Explore financing options for eligible vehicle purchases.</p>
+<span class="type">FINANCE</span>
+<a href="#contact" class="btn apply" data-product="Vehicle Loan">Enquire Now →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+<div class="container">
+<div class="section-title">
+<small>WHY JATAV FINANCE</small>
+<h2>A Simpler Way To Explore</h2>
+<p>We aim to make discovering financial product categories easier.</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<div class="feature-icon">🔎</div>
+<h3>Easy Discovery</h3>
+<p>Explore insurance and finance categories from one website.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">📋</div>
+<h3>Clear Information</h3>
+<p>Understand product features, eligibility and applicable conditions.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🤝</div>
+<h3>Customer Assistance</h3>
+<p>Send an enquiry to request assistance with your selected category.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+<div class="about-visual">
+<div>🏢</div>
+<h3>JATAV TECHNOLOGIES</h3>
+<p style="color:#d5e1f6;margin-top:10px">Building digital solutions</p>
+</div>
+<div class="about-text">
+<small style="color:#17a879;font-weight:bold;letter-spacing:2px">ABOUT OUR BRAND</small>
+<h2>Introducing Jatav Finance</h2>
+<p>
+Jatav Finance is a brand of Jatav Technologies.
+Our aim is to provide a convenient digital platform
+where customers can explore insurance and finance
+product categories.
+</p>
+<p>
+We believe in clear information, simple product
+discovery and customer-focused assistance.
+</p>
+<a href="#contact" class="btn">Connect With Us →</a>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps">
+<div class="container">
+<div class="section-title">
+<small>HOW IT WORKS</small>
+<h2>Three Simple Steps</h2>
+<p>Start exploring financial product categories with ease.</p>
+</div>
+
+<div class="step-grid">
+<div class="step">
+<div class="number">01</div>
+<h3>Choose A Product</h3>
+<p>Explore the insurance or finance category you are interested in.</p>
+</div>
+<div class="step">
+<div class="number">02</div>
+<h3>Send An Enquiry</h3>
+<p>Share your name, mobile number and selected product category.</p>
+</div>
+<div class="step">
+<div class="number">03</div>
+<h3>Get Assistance</h3>
+<p>Discuss available options and next steps with the relevant representative.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section>
+<div class="container">
+<div class="cta-box">
+<div>
+<h2>Looking For The Right Option?</h2>
+<p>Send us an enquiry and let us know what you need.</p>
+</div>
+<a href="#contact" class="btn green">Request Assistance →</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="section-title">
+<small>FAQ</small>
+<h2>Frequently Asked Questions</h2>
+<p>Some basic information about our website.</p>
+</div>
+
+<div class="faq-list">
+<div class="faq-item">
+<button class="faq-question">What is Jatav Finance? <span>+</span></button>
+<div class="faq-answer">Jatav Finance is a brand of Jatav Technologies focused on helping visitors explore insurance and finance product categories.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question">How can I enquire about a product? <span>+</span></button>
+<div class="faq-answer">Choose a product and complete the enquiry form on this website.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question">Are products guaranteed to be approved? <span>+</span></button>
+<div class="faq-answer">No. Approval, eligibility, coverage and terms depend on the respective provider and its assessment.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question">Does this website store my information? <span>+</span></button>
+<div class="faq-answer">This frontend demo does not store or transmit enquiry information. A backend integration will be needed for live lead management.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container contact-grid">
+<div class="contact-info">
+<small style="color:#55dfae;font-weight:bold;letter-spacing:2px">CONTACT US</small>
+<h2>Let's Start A Conversation</h2>
+<p>
+Interested in an insurance or finance product?
+Send your enquiry through the form.
+Our team can assist after the enquiry system is connected.
+</p>
+<p style="margin-top:25px">🏢 Jatav Finance</p>
+<p>Parent Company: Jatav Technologies</p>
+</div>
+
+<form class="contact-form" id="leadForm">
+<h3>Request An Enquiry</h3>
+
+<label for="name">Full Name</label>
+<input id="name" name="name" type="text" placeholder="Enter your full name" required>
+
+<label for="phone">Mobile Number</label>
+<input id="phone" name="phone" type="tel" placeholder="10 digit mobile number" pattern="[6-9][0-9]{9}" required>
+
+<label for="interest">Select Product</label>
+<select id="interest" name="interest" required>
+<option value="">Choose a product</option>
+<option>Health Insurance</option>
+<option>Life Insurance</option>
+<option>Motor Insurance</option>
+<option>Term Insurance</option>
+<option>Personal Loan</option>
+<option>Credit Card</option>
+<option>Home Loan</option>
+<option>Business Loan</option>
+<option>Vehicle Loan</option>
+<option>Other</option>
+</select>
+
+<label for="message">Your Message</label>
+<textarea id="message" name="message" rows="3" placeholder="Write your enquiry"></textarea>
+
+<button class="btn green" type="submit">Submit Enquiry →</button>
+<p class="form-note" id="formNote">
+Demo form only. Enquiries will not be saved until a backend is connected.
+Please do not enter OTPs, passwords, PINs or sensitive financial details.
+</p>
+</form>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a class="logo" href="#home" style="color:white">JATAV <span>FINANCE</span></a>
+<p>A brand of Jatav Technologies.</p>
+<p>Explore insurance and finance categories with clear information.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+</div>
+<div>
+<h3>Product Categories</h3>
+<a href="#products">Insurance</a>
+<a href="#products">Finance</a>
+<a href="#faq">FAQs</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Jatav Technologies. All Rights Reserved.
+<p class="disclaimer">
+Important: Jatav Finance is a brand of Jatav Technologies.
+This website is an informational frontend template and does not itself
+provide insurance, loans or banking services. Products, where offered,
+are subject to the respective provider's eligibility, underwriting,
+approval, terms, conditions and applicable charges. Display and promote
+only products you are authorised to distribute. No approval, coverage,
+returns or claim settlement is guaranteed.
+</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile navigation
+const menu=document.getElementById("menu");
+const nav=document.getElementById("navlinks");
+
+menu.addEventListener("click",()=>{
+ nav.classList.toggle("open");
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>nav.classList.remove("open"));
+});
+
+// Product category filters
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  tab.classList.add("active");
+
+  const filter=tab.dataset.filter;
+
+  document.querySelectorAll(".product").forEach(card=>{
+   card.style.display=
+    filter==="all" || card.dataset.type===filter
+    ? "block" : "none";
+  });
+ });
+});
+
+// Apply buttons select the product in enquiry form
+document.querySelectorAll(".apply").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("interest").value=link.dataset.product;
+ });
+});
+
+// FAQ accordion
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.parentElement;
+  item.classList.toggle("open");
+  button.querySelector("span").textContent=
+   item.classList.contains("open")?"−":"+";
+ });
+});
+
+// Demo form - no data is stored or transmitted
+document.getElementById("leadForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ document.getElementById("formNote").textContent=
+ "Thank you! This is a demo enquiry form. Connect a backend to receive and manage real enquiries.";
+});
+</script>
+
+</body>
+</html>
