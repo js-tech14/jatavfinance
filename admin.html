@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jatav Finance | Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f3f6fa;color:#172b45}
+.sidebar{width:250px;background:#092342;color:white;position:fixed;inset:0 auto 0 0;padding:28px 18px}
+.logo{font-size:23px;font-weight:700;color:#00c2d8;margin:0 10px 6px}
+.sublogo{font-size:11px;color:#b8c7d8;margin:0 10px 35px}
+.menu-title{font-size:11px;color:#8fa5bc;margin:20px 10px 12px}
+.menu a{display:block;text-decoration:none;color:#d9e3ed;padding:13px 14px;border-radius:9px;margin:5px 0;font-size:13px}
+.menu a.active,.menu a:hover{background:#123b62;color:#00c2d8}
+.main{margin-left:250px;padding:30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.topbar h1{font-size:24px}
+.topbar p{font-size:12px;color:#718096;margin-top:5px}
+.admin{background:white;padding:10px 16px;border-radius:10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:25px}
+.card{background:white;border-radius:13px;padding:21px;box-shadow:0 4px 18px #0923420b}
+.card p{font-size:12px;color:#718096}
+.card h2{font-size:27px;margin-top:12px;color:#092342}
+.card small{color:#00a9bd;font-size:11px}
+.section{background:white;border-radius:13px;padding:22px;margin-bottom:22px;box-shadow:0 4px 18px #0923420b}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.section h3{font-size:17px}
+input,select{padding:11px;border:1px solid #dce4ed;border-radius:8px;font-family:inherit;font-size:12px;max-width:100%}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #edf1f5;font-size:12px}
+th{color:#718096;font-weight:600}
+.status{padding:6px 9px;border-radius:20px;border:0;font-size:11px}
+.new{background:#e2f8fb;color:#00899a}
+.contacted{background:#fff3d9;color:#a66b00}
+.progress{background:#e9e8ff;color:#5550b4}
+.completed{background:#e2f6e9;color:#21834a}
+.footer{text-align:center;color:#8795a5;font-size:11px;padding:20px}
+button{cursor:pointer;border:0;background:#00c2d8;color:#092342;padding:10px 16px;border-radius:8px;font-family:inherit;font-weight:600}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.sidebar{position:static;width:100%;padding:15px}
+.sublogo{margin-bottom:12px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap;padding:9px}
+.main{margin:0;padding:17px}
+.topbar h1{font-size:20px}
+.cards{grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:15px}
+.card h2{font-size:23px}
+.section{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">JT JATAV FINANCE</div>
+  <div class="sublogo">ADMINISTRATION PANEL</div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav class="menu">
+    <a href="#" class="active">▦ Dashboard</a>
+    <a href="#enquiries">▤ All Enquiries</a>
+    <a href="#enquiries">♧ Insurance Leads</a>
+    <a href="#enquiries">₹ Finance Leads</a>
+    <a href="#settings">⚙ Settings</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome to Jatav Finance Admin Panel</p>
+    </div>
+    <div class="admin">👤 Administrator</div>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <p>Total Enquiries</p>
+      <h2>125</h2>
+      <small>All enquiries</small>
+    </div>
+    <div class="card">
+      <p>New Enquiries</p>
+      <h2>32</h2>
+      <small>Awaiting response</small>
+    </div>
+    <div class="card">
+      <p>Insurance Leads</p>
+      <h2>68</h2>
+      <small>Insurance requests</small>
+    </div>
+    <div class="card">
+      <p>Finance Leads</p>
+      <h2>57</h2>
+      <small>Finance requests</small>
+    </div>
+  </div>
+
+  <section class="section" id="enquiries">
+    <div class="section-head">
+      <h3>Recent Enquiries</h3>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search customer..." oninput="filterRows()">
+        <select id="typeFilter" onchange="filterRows()">
+          <option value="">All Types</option>
+          <option>Insurance</option>
+          <option>Finance</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th>Enquiry Type</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="leadRows">
+          <tr>
+            <td>Rahul Sharma</td>
+            <td>XXXXXXXXXX</td>
+            <td>Insurance</td>
+            <td>05 Dec 2026</td>
+            <td><select class="status new" onchange="changeStatus(this)"><option>New</option><option>Contacted</option><option>In Progress</option><option>Completed</option></select></td>
+          </tr>
+          <tr>
+            <td>Amit Kumar</td>
+            <td>XXXXXXXXXX</td>
+            <td>Finance</td>
+            <td>04 Dec 2026</td>
+            <td><select class="status contacted" onchange="changeStatus(this)"><option>Contacted</option><option>New</option><option>In Progress</option><option>Completed</option></select></td>
+          </tr>
+          <tr>
+            <td>Neha Verma</td>
+            <td>XXXXXXXXXX</td>
+            <td>Insurance</td>
+            <td>03 Dec 2026</td>
+            <td><select class="status progress" onchange="changeStatus(this)"><option>In Progress</option><option>New</option><option>Contacted</option><option>Completed</option></select></td>
+          </tr>
+          <tr>
+            <td>Vikas Singh</td>
+            <td>XXXXXXXXXX</td>
+            <td>Finance</td>
+            <td>02 Dec 2026</td>
+            <td><select class="status completed" onchange="changeStatus(this)"><option>Completed</option><option>New</option><option>Contacted</option><option>In Progress</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:#8795a5;margin-top:15px">Demo entries only — actual customer enquiries will appear after backend integration.</p>
+  </section>
+
+  <section class="section" id="settings">
+    <h3>Admin Settings</h3>
+    <p style="font-size:12px;color:#718096;margin-top:10px">Login security, admin accounts and website settings will be connected during backend development.</p>
+  </section>
+
+  <div class="footer">© 2026 Jatav Finance | Powered by Jatav Technologies</div>
+</main>
+
+<script>
+function filterRows(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const type=document.getElementById('typeFilter').value;
+  document.querySelectorAll('#leadRows tr').forEach(row=>{
+    const matchesSearch=row.innerText.toLowerCase().includes(search);
+    const matchesType=!type || row.cells[2].innerText===type;
+    row.style.display=matchesSearch && matchesType ? '' : 'none';
+  });
+}
+function changeStatus(select){
+  select.className='status';
+  if(select.value==='New') select.classList.add('new');
+  if(select.value==='Contacted') select.classList.add('contacted');
+  if(select.value==='In Progress') select.classList.add('progress');
+  if(select.value==='Completed') select.classList.add('completed');
+}
+</script>
+
+</body>
+</html>
