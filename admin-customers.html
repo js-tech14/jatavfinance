@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers | Jatav Finance Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#f3f6fa;color:#092342}
+.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:#092342;color:white;padding:25px 17px}
+.logo{font-size:20px;font-weight:700;color:#00c2d8}
+.sub{font-size:10px;color:#b8c7d8;margin:5px 0 35px}
+nav a{display:block;color:#d9e3ed;text-decoration:none;padding:13px;border-radius:8px;font-size:13px;margin:5px 0}
+nav a.active,nav a:hover{background:#123b62;color:#00c2d8}
+.main{margin-left:240px;padding:30px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.header h1{font-size:24px}
+.header p{font-size:12px;color:#718096;margin-top:5px}
+.panel{background:white;border-radius:13px;padding:22px;box-shadow:0 4px 18px #0923420b}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.panel-head h2{font-size:17px}
+input,select{padding:11px;border:1px solid #dce4ed;border-radius:8px;font:12px Poppins;max-width:100%}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;min-width:700px;border-collapse:collapse}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #edf1f5;font-size:12px}
+th{color:#718096}
+.status{border:0;border-radius:20px;padding:7px;font:11px Poppins}
+.new{background:#e2f8fb;color:#00899a}
+.contacted{background:#fff3d9;color:#a66b00}
+.progress{background:#e9e8ff;color:#5550b4}
+.completed{background:#e2f6e9;color:#21834a}
+.demo{font-size:11px;color:#9a6b18;background:#fff6e5;padding:12px;border-radius:8px;margin-top:18px}
+.back{display:inline-block;margin-top:22px;color:#008fa2;text-decoration:none;font-size:13px}
+@media(max-width:650px){.sidebar{position:static;width:100%;padding:15px}.sub{margin-bottom:12px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap;padding:9px}.main{margin:0;padding:16px}.header h1{font-size:20px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo">JT JATAV FINANCE</div>
+<div class="sub">ADMINISTRATION PANEL</div>
+<nav>
+<a href="admin.html">▦ Dashboard</a>
+<a href="admin-customers.html" class="active">♧ Customers</a>
+<a href="admin.html#enquiries">▤ Enquiries</a>
+<a href="admin-login.html">↪ Logout</a>
+</nav>
+</aside>
+
+<main class="main">
+<div class="header">
+<div>
+<h1>Customer Management</h1>
+<p>View and manage customer enquiry details</p>
+</div>
+</div>
+
+<section class="panel">
+<div class="panel-head">
+<h2>All Customers</h2>
+<div class="filters">
+<input type="search" id="search" placeholder="Search name or mobile..." oninput="filterCustomers()">
+<select id="type" onchange="filterCustomers()">
+<option value="">All Categories</option>
+<option>Insurance</option>
+<option>Finance</option>
+</select>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Customer Name</th>
+<th>Mobile</th>
+<th>Email</th>
+<th>Category</th>
+<th>Service</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="customers">
+<tr>
+<td>Rahul Sharma</td><td>XXXXXXXXXX</td><td>rahul@example.com</td><td>Insurance</td><td>Health Insurance</td>
+<td><select class="status new" onchange="updateStatus(this)"><option>New</option><option>Contacted</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select></td>
+</tr>
+<tr>
+<td>Amit Kumar</td><td>XXXXXXXXXX</td><td>amit@example.com</td><td>Finance</td><td>Personal Loan</td>
+<td><select class="status contacted" onchange="updateStatus(this)"><option>Contacted</option><option>New</option><option>In Progress</option><option>Completed</option><option>Rejected</option></select></td>
+</tr>
+<tr>
+<td>Neha Verma</td><td>XXXXXXXXXX</td><td>neha@example.com</td><td>Insurance</td><td>Life Insurance</td>
+<td><select class="status progress" onchange="updateStatus(this)"><option>In Progress</option><option>New</option><option>Contacted</option><option>Completed</option><option>Rejected</option></select></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="demo">Demo customer records only. Real customer information will appear after backend and database integration.</p>
+</section>
+
+<a href="admin.html" class="back">← Back to Dashboard</a>
+</main>
+
+<script>
+function filterCustomers(){
+const search=document.getElementById('search').value.toLowerCase();
+const type=document.getElementById('type').value;
+document.querySelectorAll('#customers tr').forEach(row=>{
+const matchesSearch=row.innerText.toLowerCase().includes(search);
+const matchesType=!type||row.cells[3].innerText===type;
+row.style.display=matchesSearch&&matchesType?'':'none';
+});
+}
+function updateStatus(select){
+select.className='status';
+const classes={'New':'new','Contacted':'contacted','In Progress':'progress','Completed':'completed'};
+if(classes[select.value])select.classList.add(classes[select.value]);
+}
+</script>
+</body>
+</html>
