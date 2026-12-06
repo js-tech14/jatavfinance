@@ -4,14 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Settings | Jatav Finance</title>
-
+<title>Settings | Jatav Finance Admin</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f6fa;color:#183047}
 .sidebar{position:fixed;left:0;top:0;width:245px;height:100vh;background:#092342;padding:25px 15px;color:white}
-.logo{font-size:23px;font-weight:bold;color:#00c2d8;margin-bottom:35px}
-.sidebar a{display:block;padding:14px;color:#e5eff7;text-decoration:none;border-radius:8px;margin-bottom:7px}
+.logo{font-size:22px;font-weight:bold;color:#00c2d8;margin-bottom:35px}
+.sidebar a{display:block;padding:14px;color:#e5eff7;text-decoration:none;border-radius:8px;margin:7px 0}
 .sidebar a:hover,.sidebar a.active{background:#00aabd;color:white}
 .main{margin-left:245px;padding:30px}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
@@ -29,7 +28,8 @@ body{font-family:Arial,sans-serif;background:#f3f6fa;color:#183047}
 .notice{background:#fff6df;color:#785c18;padding:12px;border-radius:7px;font-size:13px;margin-bottom:20px}
 .field{margin-bottom:17px}
 .field label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
-.field input{width:100%;padding:12px;border:1px solid #d5dfe8;border-radius:7px;font-size:14px}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid #d5dfe8;border-radius:7px;font-size:14px}
+.field textarea{min-height:85px;resize:vertical}
 .save{background:#00aabd;color:white;border:0;padding:12px 23px;border-radius:7px;cursor:pointer;font-weight:bold}
 .save:hover{background:#008c9d}
 .check{display:flex;align-items:center;gap:10px;margin:18px 0}
@@ -44,147 +44,99 @@ body{font-family:Arial,sans-serif;background:#f3f6fa;color:#183047}
 }
 </style>
 </head>
-
 <body>
 
-<div class="sidebar">
+<aside class="sidebar">
 <div class="logo">JATAV FINANCE</div>
 <a href="admin.html">▦ Dashboard</a>
 <a href="admin-customers.html">♧ Customers</a>
 <a href="admin-enquiries.html">✉ All Enquiries</a>
 <a href="admin-settings.html" class="active">⚙ Settings</a>
 <a href="admin-login.html">↗ Logout</a>
-</div>
+</aside>
 
-<div class="main">
-
+<main class="main">
 <div class="header">
-<h1>Settings</h1>
+<h1>Admin Settings</h1>
 <a href="admin.html">← Dashboard</a>
 </div>
 
 <div class="layout">
-
 <div class="menu">
 <h3>Settings Menu</h3>
-<button type="button" class="active" data-panel="profile">👤 Admin Profile</button>
-<button type="button" data-panel="password">🔒 Change Password</button>
-<button type="button" data-panel="company">🏢 Company Information</button>
-<button type="button" data-panel="notifications">🔔 Notification Settings</button>
+<button type="button" class="active" data-target="profile">👤 Admin Profile</button>
+<button type="button" data-target="password">🔒 Change Password</button>
+<button type="button" data-target="company">🏢 Company Information</button>
+<button type="button" data-target="notifications">🔔 Notification Settings</button>
 </div>
 
 <div class="content">
 
 <section id="profile" class="panel active">
 <h2>Admin Profile</h2>
-<p class="desc">Manage your administrator details.</p>
-<div class="notice">Demo mode: Data is not permanently saved yet.</div>
+<p class="desc">Manage administrator information.</p>
+<div class="notice">Demo mode: Profile information is not permanently saved.</div>
 <form class="demo-form">
-<div class="field">
-<label>Admin Name</label>
-<input type="text" placeholder="Enter admin name">
-</div>
-<div class="field">
-<label>Email Address</label>
-<input type="email" placeholder="Enter email address">
-</div>
-<div class="field">
-<label>Phone Number</label>
-<input type="tel" placeholder="Enter phone number">
-</div>
-<button class="save" type="submit">Save Profile</button>
+<div class="field"><label>Admin Name</label><input type="text" placeholder="Enter admin name"></div>
+<div class="field"><label>Email Address</label><input type="email" placeholder="Enter email"></div>
+<div class="field"><label>Phone Number</label><input type="tel" placeholder="Enter phone number"></div>
+<button class="save">Save Profile</button>
 </form>
 </section>
 
 <section id="password" class="panel">
 <h2>Change Password</h2>
 <p class="desc">Update your admin password.</p>
-<div class="notice">Password change will work after secure backend authentication is added.</div>
+<div class="notice">Secure password updates require backend authentication.</div>
 <form class="demo-form">
-<div class="field">
-<label>Current Password</label>
-<input type="password" placeholder="Current password">
-</div>
-<div class="field">
-<label>New Password</label>
-<input type="password" placeholder="New password">
-</div>
-<div class="field">
-<label>Confirm Password</label>
-<input type="password" placeholder="Confirm new password">
-</div>
-<button class="save" type="submit">Update Password</button>
+<div class="field"><label>Current Password</label><input type="password" placeholder="Current password"></div>
+<div class="field"><label>New Password</label><input type="password" placeholder="New password"></div>
+<div class="field"><label>Confirm Password</label><input type="password" placeholder="Confirm password"></div>
+<button class="save">Update Password</button>
 </form>
 </section>
 
 <section id="company" class="panel">
 <h2>Company Information</h2>
-<p class="desc">Manage company contact details.</p>
-<div class="notice">Demo mode: Changes are not permanently saved yet.</div>
+<p class="desc">Manage your company details.</p>
+<div class="notice">Demo mode: Company details are not permanently saved.</div>
 <form class="demo-form">
-<div class="field">
-<label>Company Name</label>
-<input type="text" value="Jatav Finance">
-</div>
-<div class="field">
-<label>Parent Company</label>
-<input type="text" value="Jatav Technologies">
-</div>
-<div class="field">
-<label>Contact Email</label>
-<input type="email" placeholder="Company email">
-</div>
-<div class="field">
-<label>Contact Phone</label>
-<input type="tel" placeholder="Company phone">
-</div>
-<div class="field">
-<label>Office Address</label>
-<input type="text" placeholder="Office address">
-</div>
-<button class="save" type="submit">Save Company Details</button>
+<div class="field"><label>Company Name</label><input type="text" value="Jatav Finance"></div>
+<div class="field"><label>Parent Company</label><input type="text" value="Jatav Technologies"></div>
+<div class="field"><label>Email Address</label><input type="email" placeholder="Company email"></div>
+<div class="field"><label>Phone Number</label><input type="tel" placeholder="Company phone"></div>
+<div class="field"><label>Office Address</label><textarea placeholder="Enter office address"></textarea></div>
+<button class="save">Save Company Information</button>
 </form>
 </section>
 
 <section id="notifications" class="panel">
 <h2>Notification Settings</h2>
 <p class="desc">Manage your notification preferences.</p>
-<div class="notice">Demo mode: Preferences are not permanently saved yet.</div>
+<div class="notice">Demo mode: Notification preferences are not permanently saved.</div>
 <form class="demo-form">
-<div class="check">
-<input type="checkbox" id="newEnquiry" checked>
-<label for="newEnquiry">New Enquiry Notifications</label>
-</div>
-<div class="check">
-<input type="checkbox" id="insurance" checked>
-<label for="insurance">Insurance Lead Notifications</label>
-</div>
-<div class="check">
-<input type="checkbox" id="finance" checked>
-<label for="finance">Finance Lead Notifications</label>
-</div>
-<div class="check">
-<input type="checkbox" id="emailNotify">
-<label for="emailNotify">Email Notifications</label>
-</div>
-<button class="save" type="submit">Save Preferences</button>
+<div class="check"><input type="checkbox" id="new" checked><label for="new">New Enquiry Notifications</label></div>
+<div class="check"><input type="checkbox" id="ins" checked><label for="ins">Insurance Lead Notifications</label></div>
+<div class="check"><input type="checkbox" id="fin" checked><label for="fin">Finance Lead Notifications</label></div>
+<div class="check"><input type="checkbox" id="mail"><label for="mail">Email Notifications</label></div>
+<button class="save">Save Preferences</button>
 </form>
 </section>
 
 </div>
 </div>
-</div>
+</main>
 
 <script>
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded",function(){
 
-const buttons = document.querySelectorAll(".menu button");
-const panels = document.querySelectorAll(".panel");
+const buttons=document.querySelectorAll(".menu button");
+const panels=document.querySelectorAll(".panel");
 
 buttons.forEach(function(button){
-button.addEventListener("click", function(){
+button.addEventListener("click",function(){
 
-const target = button.getAttribute("data-panel");
+const target=button.getAttribute("data-target");
 
 buttons.forEach(function(item){
 item.classList.remove("active");
@@ -196,17 +148,16 @@ panel.classList.remove("active");
 
 button.classList.add("active");
 
-const selectedPanel = document.getElementById(target);
-
-if(selectedPanel){
-selectedPanel.classList.add("active");
+const selected=document.getElementById(target);
+if(selected){
+selected.classList.add("active");
 }
 
 });
 });
 
 document.querySelectorAll(".demo-form").forEach(function(form){
-form.addEventListener("submit", function(event){
+form.addEventListener("submit",function(event){
 event.preventDefault();
 alert("Demo mode: Backend connect hone ke baad data save hoga.");
 });
