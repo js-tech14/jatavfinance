@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Settings | Jatav Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#f3f6fa;color:#092342}
+.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:#092342;color:white;padding:25px 17px}
+.logo{font-size:20px;font-weight:700;color:#00c2d8}
+.sub{font-size:10px;color:#b8c7d8;margin:5px 0 35px}
+nav a{display:block;color:#d9e3ed;text-decoration:none;padding:13px;border-radius:8px;font-size:13px;margin:5px 0}
+nav a.active,nav a:hover{background:#123b62;color:#00c2d8}
+.main{margin-left:240px;padding:30px;max-width:1100px}
+.header{margin-bottom:25px}
+.header h1{font-size:24px}
+.header p{font-size:12px;color:#718096;margin-top:5px}
+.panel{background:white;border-radius:13px;padding:24px;margin-bottom:20px;box-shadow:0 4px 18px #0923420b}
+.panel h2{font-size:17px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+input{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:8px;font:13px Poppins}
+button{border:0;background:#00c2d8;color:#092342;padding:11px 20px;border-radius:8px;font:600 12px Poppins;cursor:pointer;margin-top:18px}
+.note{font-size:11px;color:#9a6b18;background:#fff6e5;padding:12px;border-radius:8px;margin-top:14px}
+.back{display:inline-block;margin-top:8px;color:#008fa2;text-decoration:none;font-size:13px}
+@media(max-width:650px){.sidebar{position:static;width:100%;padding:15px}.sub{margin-bottom:12px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap;padding:9px}.main{margin:0;padding:16px}.grid{grid-template-columns:1fr}.panel{padding:17px}.header h1{font-size:20px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo">JT JATAV FINANCE</div>
+<div class="sub">ADMINISTRATION PANEL</div>
+<nav>
+<a href="admin.html">▦ Dashboard</a>
+<a href="admin-customers.html">♧ Customers</a>
+<a href="admin-enquiries.html">▤ All Enquiries</a>
+<a href="admin-settings.html" class="active">⚙ Settings</a>
+<a href="admin-login.html">↪ Logout</a>
+</nav>
+</aside>
+
+<main class="main">
+<div class="header">
+<h1>Admin Settings</h1>
+<p>Manage your administrator and company information</p>
+</div>
+
+<section class="panel">
+<h2>Admin Profile</h2>
+<form onsubmit="demoSave(event,'Admin Profile')">
+<div class="grid">
+<div><label>Admin Name</label><input type="text" placeholder="Enter admin name"></div>
+<div><label>Admin Email</label><input type="email" placeholder="Enter admin email"></div>
+</div>
+<button type="submit">Save Profile</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Change Password</h2>
+<form onsubmit="demoSave(event,'Password')">
+<div class="grid">
+<div><label>Current Password</label><input type="password" placeholder="Current password"></div>
+<div><label>New Password</label><input type="password" placeholder="New password"></div>
+</div>
+<button type="submit">Update Password</button>
+<p class="note">Demo only: Password changes are not saved. Secure password management will be connected through the backend.</p>
+</form>
+</section>
+
+<section class="panel">
+<h2>Company Information</h2>
+<form onsubmit="demoSave(event,'Company Information')">
+<div class="grid">
+<div><label>Company Name</label><input type="text" value="Jatav Technologies"></div>
+<div><label>Website Name</label><input type="text" value="Jatav Finance"></div>
+<div><label>Contact Email</label><input type="email" placeholder="Enter company email"></div>
+<div><label>Contact Phone</label><input type="tel" placeholder="Enter company phone"></div>
+</div>
+<button type="submit">Save Company Details</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Notification Settings</h2>
+<p style="font-size:12px;color:#718096">Email and enquiry notifications will be configured after backend integration.</p>
+</section>
+
+<a href="admin.html" class="back">← Back to Dashboard</a>
+</main>
+
+<script>
+function demoSave(event,section){
+event.preventDefault();
+alert(section+' form is ready for backend integration. No information has been saved.');
+}
+</script>
+</body>
+</html>
