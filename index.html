@@ -733,10 +733,73 @@ input.addEventListener("input",calculateEMI);
 });
 calculateEMI();
 
-/* DEMO ENQUIRY FORM */
-document.getElementById("enquiryForm").addEventListener("submit",function(event){
-event.preventDefault();
-document.getElementById("formMessage").style.display="block";
+/* BACKEND ENQUIRY CONNECTION */
+
+const enquiryForm = document.getElementById("enquiryForm");
+const formMessage = document.getElementById("formMessage");
+
+enquiryForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const submitButton = enquiryForm.querySelector("button[type='submit']");
+
+  const customerData = {
+    name: document.getElementById("customerName").value.trim(),
+    mobile: document.getElementById("customerPhone").value.trim(),
+    email: document.getElementById("customerEmail").value.trim(),
+    city: document.getElementById("customerCity").value.trim(),
+    product: document.getElementById("productSelect").value,
+    message: document.getElementById("customerMessage").value.trim()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  formMessage.style.display = "block";
+  formMessage.textContent = "Please wait...";
+
+  try {
+
+    const response = await fetch(
+      "https://jatav-finance-backend.onrender.com/api/enquiries",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customerData)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Submission failed");
+    }
+
+    formMessage.style.background = "#dcfce7";
+    formMessage.style.color = "#166534";
+    formMessage.textContent =
+      "Thank you! Your enquiry has been submitted successfully.";
+
+    enquiryForm.reset();
+
+  } catch (error) {
+
+    formMessage.style.background = "#fee2e2";
+    formMessage.style.color = "#991b1b";
+    formMessage.textContent =
+      "Unable to submit enquiry. " + error.message;
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Enquiry →";
+
+  }
+
+});
 });
 </script>
 
