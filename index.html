@@ -280,30 +280,17 @@ nav a{font-size:14px;padding:5px 0}
 .hero h1{font-size:34px}
 }
 
-
-/* SUCCESS POPUP */
-.success-popup{
-  display:none; position:fixed; inset:0; z-index:99999;
-  background:rgba(4,20,40,.78); backdrop-filter:blur(6px);
-  align-items:center; justify-content:center; padding:20px;
-}
+/* JATAV FINANCE SUCCESS POPUP */
+.success-popup{display:none;position:fixed;inset:0;z-index:99999;background:rgba(4,20,40,.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
 .success-popup.is-open{display:flex}
-.popup-card{
-  width:100%; max-width:430px; background:#fff; border-radius:22px;
-  padding:34px 28px; text-align:center; box-shadow:0 20px 70px #0005;
-  animation:popupShow .28s ease;
-}
-.popup-check{
-  width:72px; height:72px; border-radius:50%; margin:0 auto 18px;
-  display:grid; place-items:center; background:#dcfce7; color:#15803d;
-  font-size:40px; font-weight:700;
-}
-.popup-card h2{font:800 26px Montserrat,sans-serif; color:var(--navy); margin-bottom:9px}
-.popup-card h3{font-size:15px; color:#15803d; margin-bottom:12px}
-.popup-card p{font-size:12px; line-height:1.8; color:var(--muted)}
-.popup-card button{margin-top:22px; border:0; border-radius:30px; padding:12px 34px; background:var(--navy); color:#fff; font-weight:700; cursor:pointer}
-.popup-card small{display:block; margin-top:19px; color:#b18a43; letter-spacing:2px}
-@keyframes popupShow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.popup-card{width:100%;max-width:430px;background:#fff;border-radius:22px;padding:36px 27px;text-align:center;box-shadow:0 20px 70px #0005;animation:popupIn .3s ease}
+.popup-check{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;font-size:43px;font-weight:700}
+.popup-card h2{font:800 28px Montserrat;color:#092342;margin:10px 0}
+.popup-card h3{font-size:16px;color:#16a34a;margin:10px 0}
+.popup-card p{font-size:13px;line-height:1.8;color:#64748b}
+.popup-card button{background:#092342;color:#fff;border:0;border-radius:30px;padding:13px 35px;margin-top:22px;cursor:pointer;font-weight:700}
+.popup-card small{display:block;color:#b58d43;margin-top:20px;letter-spacing:2px}
+@keyframes popupIn{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 </style>
 </head>
@@ -564,7 +551,7 @@ nav a{font-size:14px;padding:5px 0}
 
 <div class="form-box">
 <h3>Send an Enquiry</h3>
-<form id="enquiryForm">
+<form id="enquiryForm" method="post">
 <div class="form-grid">
 <div class="form-field">
 <label for="customerName">Full Name *</label>
@@ -572,7 +559,7 @@ nav a{font-size:14px;padding:5px 0}
 </div>
 <div class="form-field">
 <label for="customerPhone">Mobile Number *</label>
-<input id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+<input id="customerPhone" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
 </div>
 <div class="form-field">
 <label for="customerEmail">Email Address</label>
@@ -605,10 +592,10 @@ nav a{font-size:14px;padding:5px 0}
 <label for="customerMessage">Your Message</label>
 <textarea id="customerMessage" name="message" placeholder="Tell us briefly about your requirement"></textarea>
 </div>
-<button class="submit-btn" type="submit">Submit Enquiry →</button>
+<button class="submit-btn" type="submit" disabled>Submit Enquiry →</button>
 </div>
 </form>
-<p class="form-note">By submitting, you agree that your details may be used to respond to your enquiry, subject to the Privacy Policy. Your information will be used only to respond to your enquiry, subject to our Privacy Policy.</p>
+<p class="form-note">By submitting, you agree that your details may be used to respond to your enquiry, subject to the Privacy Policy. Your enquiry will be sent securely to our team for follow-up.</p>
 <div id="formMessage" role="status" aria-live="polite"></div>
 </div>
 </div>
@@ -702,6 +689,19 @@ nav a{font-size:14px;padding:5px 0}
 </div>
 </footer>
 
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="success-popup" role="dialog" aria-modal="true" aria-labelledby="successPopupTitle">
+  <div class="popup-card">
+    <div class="popup-check" aria-hidden="true">✓</div>
+    <h2 id="successPopupTitle">Thank You!</h2>
+    <h3>Enquiry Submitted Successfully</h3>
+    <p>Your enquiry has been received successfully. Our team will contact you soon.</p>
+    <button type="button" id="closeSuccessPopup">Continue</button>
+    <small>JATAV FINANCE</small>
+  </div>
+</div>
+
+
 <script>
 const menuBtn=document.getElementById("menuBtn");
 const navLinks=document.getElementById("navLinks");
@@ -759,34 +759,42 @@ input.addEventListener("input",calculateEMI);
 });
 calculateEMI();
 
-/* LIVE ENQUIRY FORM: send to the Render API; show success only after server confirmation */
-(function(){
+/* JATAV FINANCE LIVE ENQUIRY FORM */
+(function () {
   const form = document.getElementById("enquiryForm");
   const messageBox = document.getElementById("formMessage");
   const popup = document.getElementById("successPopup");
-  const closePopupButton = document.getElementById("closeSuccessPopup");
+  const closeButton = document.getElementById("closeSuccessPopup");
   const submitButton = form.querySelector('button[type="submit"]');
   const API_URL = "https://jatav-finance-backend.onrender.com/api/enquiries";
 
-  function showMessage(text, type){
+  function showMessage(message, isError) {
     messageBox.style.display = "block";
-    messageBox.style.background = type === "error" ? "#fee2e2" : "#eaf4ff";
-    messageBox.style.color = type === "error" ? "#991b1b" : "#16436b";
-    messageBox.textContent = text;
+    messageBox.style.background = isError ? "#fee2e2" : "#eaf4ff";
+    messageBox.style.color = isError ? "#991b1b" : "#16436b";
+    messageBox.textContent = message;
   }
-  function openPopup(){
+
+  function openPopup() {
     popup.classList.add("is-open");
-    closePopupButton.focus();
+    closeButton.focus();
   }
-  function closePopup(){ popup.classList.remove("is-open"); }
 
-  closePopupButton.addEventListener("click", closePopup);
-  popup.addEventListener("click", function(event){ if(event.target === popup) closePopup(); });
-  document.addEventListener("keydown", function(event){ if(event.key === "Escape") closePopup(); });
+  function closePopup() {
+    popup.classList.remove("is-open");
+  }
 
-  form.addEventListener("submit", async function(event){
+  closeButton.addEventListener("click", closePopup);
+  popup.addEventListener("click", function (event) {
+    if (event.target === popup) closePopup();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closePopup();
+  });
+
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    if(!form.reportValidity()) return;
+    if (!form.reportValidity()) return;
 
     const customerData = {
       name: document.getElementById("customerName").value.trim(),
@@ -797,56 +805,52 @@ calculateEMI();
       message: document.getElementById("customerMessage").value.trim()
     };
 
-    if(!/^[0-9]{10}$/.test(customerData.mobile)){
-      showMessage("Please enter a valid 10-digit mobile number.", "error");
+    if (!/^[0-9]{10}$/.test(customerData.mobile)) {
+      showMessage("Please enter a valid 10-digit mobile number.", true);
       return;
     }
 
     const originalText = submitButton.textContent;
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
-    showMessage("Submitting your enquiry. Please wait...", "info");
+    messageBox.style.display = "none";
 
-    try{
+    try {
       const response = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify(customerData)
       });
-      const responseText = await response.text();
-      let result = {};
-      try { result = responseText ? JSON.parse(responseText) : {}; }
-      catch(e){ throw new Error("The server returned an invalid response. Please try again later."); }
 
-      if(!response.ok || result.success !== true){
-        throw new Error(result.message || (response.status ? "Submission failed (HTTP " + response.status + ")." : "Submission failed."));
+      const raw = await response.text();
+      let result;
+      try {
+        result = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        throw new Error("Server returned an unreadable response. Please try again.");
+      }
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Enquiry could not be saved. Please try again.");
       }
 
       form.reset();
-      messageBox.style.display = "none";
-      messageBox.textContent = "";
       openPopup();
-    }catch(error){
-      showMessage(error.message || "Unable to connect to Jatav Finance. Please try again later.", "error");
-    }finally{
+    } catch (error) {
+      console.error("Jatav Finance enquiry submission failed:", error);
+      showMessage(error.message || "Unable to connect. Please try again later.", true);
+    } finally {
       submitButton.disabled = false;
       submitButton.textContent = originalText;
     }
   });
+  submitButton.disabled = false;
 })();
 </script>
 
-
-<div id="successPopup" class="success-popup" role="dialog" aria-modal="true" aria-labelledby="successPopupTitle">
-  <div class="popup-card">
-    <div class="popup-check" aria-hidden="true">✓</div>
-    <h2 id="successPopupTitle">Thank You!</h2>
-    <h3>Your enquiry was submitted successfully.</h3>
-    <p>We have received your details. The Jatav Finance team will contact you about the next steps.</p>
-    <button type="button" id="closeSuccessPopup">Continue</button>
-    <small>JATAV FINANCE</small>
-  </div>
-</div>
 
 </body>
 </html>
