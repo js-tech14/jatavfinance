@@ -280,6 +280,82 @@ nav a{font-size:14px;padding:5px 0}
 .hero h1{font-size:34px}
 }
 </style>
+  /* JATAV FINANCE SUCCESS POPUP */
+
+.success-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(4, 20, 40, 0.78);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 28px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 70px #0005;
+  animation: popupShow 0.35s ease;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  background: #dcfce7;
+  color: #16a34a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  margin: 0 auto 20px;
+}
+
+.popup-card h2 {
+  color: #092342;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.popup-card h3 {
+  color: #16a34a;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.popup-card p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.popup-card button {
+  background: #092342;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 35px;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+.popup-card small {
+  display: block;
+  color: #c29b4e;
+  margin-top: 22px;
+  letter-spacing: 2px;
+}
+
+@keyframes popupShow {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
 </head>
 
 <body>
@@ -801,7 +877,37 @@ enquiryForm.addEventListener("submit", async function(event) {
 
 });
 });
-</script>
+  /* SUCCESS POPUP FUNCTIONS */
 
+function showSuccessPopup() {
+  document.getElementById("successPopup").style.display = "flex";
+}
+
+function closeSuccessPopup() {
+  document.getElementById("successPopup").style.display = "none";
+}
+
+document.getElementById("successPopup").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeSuccessPopup();
+  }
+});
+</script>
+<!-- JATAV FINANCE SUCCESS POPUP -->
+<div id="successPopup" class="success-popup">
+  <div class="popup-card">
+    <div class="success-icon">✓</div>
+    <h2>Thank You!</h2>
+    <h3>Enquiry Submitted Successfully</h3>
+    <p>
+      Your enquiry has been received successfully.
+      Our team will contact you soon.
+    </p>
+    <button onclick="closeSuccessPopup()">
+      Continue
+    </button>
+    <small>JATAV FINANCE</small>
+  </div>
+</div>
 </body>
 </html>
