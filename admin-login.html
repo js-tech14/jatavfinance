@@ -1,74 +1,1021 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Login | Jatav Finance</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Jatav Finance | Business Control Center</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,sans-serif;background:#092342;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-card{background:white;width:100%;max-width:410px;padding:38px;border-radius:18px;box-shadow:0 15px 50px #0004}
-.brand{text-align:center;margin-bottom:30px}
-.brand h1{font-size:25px;color:#092342}
-.brand h1 span{color:#00b8ce}
-.brand p{font-size:11px;color:#8492a4;margin-top:5px;letter-spacing:2px}
-h2{text-align:center;color:#092342;font-size:22px;margin-bottom:7px}
-.subtitle{text-align:center;color:#8492a4;font-size:12px;margin-bottom:27px}
-label{display:block;color:#34465b;font-size:12px;font-weight:600;margin:16px 0 7px}
-input{width:100%;padding:13px;border:1px solid #dce4ed;border-radius:8px;font:13px Poppins;outline:none}
-input:focus{border-color:#00c2d8}
-.password-box{display:flex;gap:8px}
-.password-box input{flex:1;min-width:0}
-.password-box button{border:1px solid #dce4ed;background:#f5f8fb;padding:0 12px;border-radius:8px;color:#092342;cursor:pointer}
-.login-btn{width:100%;border:0;background:#00c2d8;color:#092342;padding:14px;border-radius:8px;font:bold 14px Poppins;margin-top:24px;cursor:pointer}
-.note{font-size:11px;color:#a16a16;background:#fff6e5;padding:12px;border-radius:8px;margin-top:18px;text-align:center}
-.back{text-align:center;margin-top:23px}
-.back a{font-size:12px;color:#008fa2;text-decoration:none}
+:root {
+  --navy: #092342;
+  --gold: #D9B66F;
+  --blue: #1459a5;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172b45;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg,#06182e,#174878);
+}
+
+.login-card {
+  background: white;
+  padding: 38px;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 24px 80px #0004;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.login-card h1 {
+  margin-bottom: 5px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: #172b45;
+}
+
+.login-card input {
+  width: 100%;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.error {
+  color: #b91c1c;
+  overflow-wrap: anywhere;
+}
+
+.sidebar {
+  position: fixed;
+  width: 245px;
+  height: 100vh;
+  background: var(--navy);
+  color: white;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 42px;
+}
+
+.brand strong {
+  font-size: 17px;
+}
+
+.brand small {
+  display: block;
+  color: var(--gold);
+  margin-top: 5px;
+}
+
+.nav-label {
+  font-size: 11px;
+  color: #9aafc7;
+  letter-spacing: 2px;
+  padding: 12px;
+}
+
+.nav {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  margin: 4px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  color: #dbe5ef;
+}
+
+.nav:hover, .nav.active {
+  background: #ffffff18;
+  color: var(--gold);
+}
+
+.main {
+  margin-left: 245px;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: white;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.content {
+  padding: 30px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.hero {
+  background: linear-gradient(120deg,#092342,#174b79);
+  color: white;
+  border-radius: 18px;
+  padding: 32px;
+  margin-bottom: 25px;
+}
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #cbd5e1;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 15px #09234206;
+}
+
+.stat-icon {
+  display: inline-block;
+  background: #eef4fa;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #f8fafc;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+td select {
+  min-width: 135px;
+  padding: 8px;
+}
+
+.bar-track {
+  background: #e2e8f0;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+
+.bar {
+  background: var(--blue);
+  height: 100%;
+  width: 0;
+  transition: width .3s;
+}
+
+.gold {
+  background: var(--gold);
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media(max-width: 1050px) {
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .nav {
+    display: inline-block;
+    width: auto;
+    padding: 10px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .content, .topbar {
+    padding: 15px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .stat {
+    padding: 15px;
+  }
+}
+
+body {font-size:13px;background:#f4f6fa}
+.sidebar {width:200px;padding:16px 12px}.brand{margin-bottom:20px}.brand strong{font-size:15px}.logo{width:38px;height:38px;font-size:18px}.nav{padding:10px 12px;margin:2px 0;font-size:13px}.nav-label{padding:10px;font-size:10px}.main{margin-left:200px}.topbar{padding:10px 22px;min-height:56px}.avatar{width:32px;height:32px}.content{padding:20px 22px}.hero{background:none;color:var(--navy);padding:0;margin-bottom:16px;border-radius:0}.hero small{display:none}.hero h1{font-size:23px;margin:0 0 5px}.hero p{color:var(--muted);margin:0 0 5px}.hero #today{font-size:12px;color:var(--muted)}.stats{gap:12px;margin-bottom:14px}.stat{padding:14px;border-radius:9px}.stat-icon{font-size:15px;padding:5px 8px;float:right}.stat p{font-size:12px;margin:3px 0}.stat h2{font-size:25px;margin:8px 0 0}.panel{padding:16px;border-radius:9px;margin-bottom:14px}.panel h2{font-size:17px;margin:4px 0}.panel p{margin:8px 0}.bar-track{height:8px;margin:8px 0 12px}.filters{margin:12px 0}.filters input,.filters select{padding:8px}.primary{padding:9px 14px}table{font-size:12px}th,td{padding:10px}.footer{padding:12px}.error:empty{display:none}
+@media(max-width:700px){.sidebar{width:100%;height:auto;position:static}.main{margin-left:0}.content{padding:12px}.nav{display:inline-block;width:auto}.brand{margin-bottom:8px}}
+
+#loginPage{background:#eaf1fc;padding:24px;display:grid;place-items:center}
+#loginPage .login-card{width:100%;max-width:380px;padding:34px;border-radius:16px;border:1px solid #dce6f5;box-shadow:0 12px 36px #164b9b12}
+#loginPage h1{font-size:26px;color:#1554b8;text-align:center;margin:0 0 6px}
+#loginPage .login-card>p.muted{text-align:center;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #e2e8f0}
+#loginPage p,#loginPage label,#loginPage input,#loginPage button{font-size:14px}
+#loginPage label{margin:18px 0 8px;color:#172b45}
+#loginPage input{height:46px;border:1px solid #cbd5e1;border-radius:8px}
+#loginPage .password-wrap{position:relative}
+#loginPage .password-wrap input{padding-right:70px}
+#loginPage #togglePassword{position:absolute;right:8px;top:8px;width:auto;margin:0;padding:6px 8px;background:#eef4ff;border:0;border-radius:5px;color:#1554b8}
+#loginPage #loginButton{height:46px;margin-top:24px;background:#1554b8;color:white;border-radius:8px}
+#loginPage #loginButton:hover{background:#104494}
+#loginPage .footer{padding:18px 0 0;border-top:1px solid #e2e8f0;margin-top:16px}
+#loginPage input:focus-visible,#loginPage button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+#loginPage #loginMessage{margin:12px 0 0}
+#loginPage #loginMessage:empty{display:none}
 </style>
 </head>
+
 <body>
-<div class="login-card">
-  <div class="brand">
-    <h1>JT <span>JATAV FINANCE</span></h1>
-    <p>ADMINISTRATION PORTAL</p>
-  </div>
 
-  <h2>Welcome Back</h2>
-  <p class="subtitle">Sign in to access your admin dashboard</p>
+<section id="loginPage" class="login-screen">
+  <div class="login-card">
 
-  <form onsubmit="demoLogin(event)">
-    <label for="email">Admin Email</label>
-    <input id="email" type="email" placeholder="Enter admin email" required>
+    
 
-    <label for="password">Password</label>
-    <div class="password-box">
-      <input id="password" type="password" placeholder="Enter password" required>
-      <button type="button" onclick="togglePassword()">Show</button>
+    <h1>Jatav Finance</h1>
+    <p class="muted">Admin Login</p>
+
+    <form id="loginForm" method="post">
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email"
+      autocomplete="username" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <div class="password-wrap"><input id="password" type="password"
+      autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword" aria-controls="password" aria-pressed="false">Show</button></div>
+
+      <button type="submit" class="primary" id="loginButton">
+        Sign In
+      </button>
+
+    </form>
+
+    <p id="loginMessage" class="error" role="status"></p>
+
+    <div class="footer">
+      © 2026 Jatav Technologies
     </div>
 
-    <button class="login-btn" type="submit">Login to Dashboard →</button>
-  </form>
-
-  <div class="note">Demo Login UI only. Secure authentication will be added with the backend.</div>
-
-  <div class="back">
-    <a href="index.html">← Back to Website</a>
   </div>
+</section>
+
+<div id="dashboard" hidden>
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="logo">JT</div>
+      <div>
+        <strong>Jatav Finance</strong>
+        <small>ADMIN PORTAL</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav active" data-view="overview">
+      ▦ Overview
+    </button>
+
+    <button class="nav" data-view="all">
+      ☷ All Enquiries
+    </button>
+
+    <button class="nav" data-view="finance">
+      ₹ Finance Leads
+    </button>
+
+    <button class="nav" data-view="insurance">
+      ◈ Insurance Leads
+    </button>
+
+    <div class="nav-label">ACCOUNT</div>
+
+    <button class="nav" id="logoutButton">
+      ↪ Logout
+    </button>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <strong>Business Control Center</strong>
+
+      <div class="profile">
+        <div class="avatar" id="avatar">A</div>
+        <div>
+          <strong id="adminName">Admin</strong>
+          <div class="muted">Administrator</div>
+        </div>
+      </div>
+
+    </header>
+
+    <div class="content"><p id="dashboardMessage" role="status" class="error"></p>
+
+      <section class="hero" id="overviewHeader">
+
+        <small>JATAV TECHNOLOGIES</small>
+
+        <h1>Overview</h1><span id="welcomeName" hidden></span>
+
+        <p>Business performance summary</p>
+
+        <span id="today"></span>
+
+      </section>
+
+      <section class="stats" id="overviewStats">
+
+        <div class="stat">
+          <span class="stat-icon">▤</span>
+          <p>Total Enquiries</p>
+          <h2 id="total">—</h2>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon">＋</span>
+          <p>New Leads</p>
+          <h2 id="newLeads">—</h2>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon">₹</span>
+          <p>Finance Leads</p>
+          <h2 id="finance">—</h2>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon">◈</span>
+          <p>Insurance Leads</p>
+          <h2 id="insurance">—</h2>
+        </div>
+
+      </section>
+      <p id="statusScope" class="muted">Status breakdown · latest loaded enquiries (up to 100)</p><section class="stats" id="statusStats">
+        <div class="stat"><p>Contacted</p><h2 id="countContacted">—</h2></div>
+        <div class="stat"><p>In Progress</p><h2 id="countInProgress">—</h2></div>
+        <div class="stat"><p>Completed</p><h2 id="countCompleted">—</h2></div>
+        <div class="stat"><p>Rejected</p><h2 id="countRejected">—</h2></div>
+      </section>
+      <section class="panel" id="analyticsPanel">
+
+        <h2>Lead Analytics</h2>
+        <p class="muted">Share of total enquiries by category</p>
+
+        <p>Finance <strong id="financeCount"></strong></p>
+
+        <div class="bar-track">
+          <div class="bar" id="financeBar"></div>
+        </div>
+
+        <p>Insurance <strong id="insuranceCount"></strong></p>
+
+        <div class="bar-track">
+          <div class="bar gold" id="insuranceBar"></div>
+        </div>
+
+      </section>
+
+      <section class="panel" id="leadPanel" hidden>
+
+        <div class="panel-header">
+
+          <div>
+            <h2 id="tableTitle">Customer Enquiries</h2>
+            <p class="muted">Manage and track your leads</p>
+          </div>
+
+          <button class="primary" id="refreshButton">
+            Refresh Data
+          </button>
+
+        </div>
+
+        
+
+        <div class="filters">
+
+          <input id="search"
+          aria-label="Search enquiries"
+          placeholder="Search name, mobile, product...">
+
+          <select id="statusFilter" aria-label="Filter status">
+            <option value="">All Statuses</option>
+            <option>New</option>
+            <option>Contacted</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>Rejected</option>
+          </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Product</th>
+                <th>City</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="enquiryRows"></tbody>
+
+          </table>
+
+        </div>
+
+        <p id="recordCount" class="muted"></p>
+
+      </section>
+
+      <div class="footer">
+        © Jatav Finance | Administration Portal
+      </div>
+
+    </div>
+
+  </main>
+
 </div>
 
 <script>
-function togglePassword(){
-  const field=document.getElementById('password');
-  const button=document.querySelector('.password-box button');
-  field.type=field.type==='password'?'text':'password';
-  button.textContent=field.type==='password'?'Show':'Hide';
+
+const $ = id => document.getElementById(id);
+
+let token = null;
+let enquiries = [];
+let currentView = "overview";
+let sessionVersion = 0;
+
+const statuses = [
+  "New",
+  "Contacted",
+  "In Progress",
+  "Completed",
+  "Rejected"
+];
+
+$("today").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+async function api(url, options = {}) {
+
+  const version = sessionVersion;
+
+  const response = await fetch(url, {
+    ...options,
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token,
+      ...(options.headers || {})
+    }
+  });
+
+  if (version !== sessionVersion) {
+    throw new Error("Session changed");
+  }
+
+  if (response.status === 401 || response.status === 403) {
+    logout();
+    $("loginMessage").textContent =
+      "Session expired or access denied. Please sign in.";
+    throw new Error("Access denied");
+  }
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Request failed");
+  }
+
+  return data;
 }
-function demoLogin(event){
+
+function hidePassword(){
+  $("password").type = "password";
+  $("togglePassword").textContent = "Show";
+  $("togglePassword").setAttribute("aria-pressed", "false");
+}
+$("togglePassword").addEventListener("click", () => {
+  const show = $("password").type === "password";
+  $("password").type = show ? "text" : "password";
+  $("togglePassword").textContent = show ? "Hide" : "Show";
+  $("togglePassword").setAttribute("aria-pressed", String(show));
+});
+$("loginForm").addEventListener("reset", hidePassword);
+$("loginForm").addEventListener("submit", async event => {
+
   event.preventDefault();
-  window.location.href = "admin.html";
+
+  $("loginButton").disabled = true;
+  $("loginButton").textContent = "Signing in…";
+  $("loginMessage").textContent = "Signing in...";
+
+  try {
+
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: $("email").value,
+        password: $("password").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.token) {
+      throw new Error(data.message || "Login failed");
+    }
+
+    sessionVersion++;
+    token = data.token;
+
+    $("adminName").textContent = data.admin.name;
+    $("welcomeName").textContent = data.admin.name;
+
+    $("avatar").textContent =
+      data.admin.name.charAt(0).toUpperCase();
+
+    $("loginForm").reset();
+    $("loginMessage").textContent = "";
+
+    $("loginPage").hidden = true;
+    $("dashboard").hidden = false;
+    switchView("overview");
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    $("loginMessage").textContent = error.message;
+
+  } finally {
+
+    $("loginButton").disabled = false;
+    $("loginButton").textContent = "Sign In";
+
+  }
+
+});
+
+async function loadDashboard() {
+
+  if (!token) return;
+
+  const version = sessionVersion;
+
+  $("refreshButton").disabled = true;
+  $("dashboardMessage").textContent = "Loading data...";
+
+  try {
+
+    const [statsData, enquiriesData] = await Promise.all([
+      api("/api/dashboard/stats"),
+      api("/api/dashboard/enquiries")
+    ]);
+
+    if (version !== sessionVersion) return;
+
+    const stats = statsData.stats;
+
+    ["total","newLeads","finance","insurance"].forEach(key => {
+      $(key).textContent = stats[key] ?? 0;
+    });
+
+    $("financeCount").textContent = stats.finance;
+    $("insuranceCount").textContent = stats.insurance;
+
+    $("financeBar").style.width =
+      Math.min(100, stats.finance / (stats.total || 1) * 100) + "%";
+
+    $("insuranceBar").style.width =
+      Math.min(100, stats.insurance / (stats.total || 1) * 100) + "%";
+
+    enquiries = enquiriesData.enquiries || [];
+    for (const [id,status] of [["countContacted","Contacted"],["countInProgress","In Progress"],["countCompleted","Completed"],["countRejected","Rejected"]]) {
+      $(id).textContent = enquiries.filter(e => e.status === status).length;
+    }
+    $("countContacted").closest("section").title = "Status counts from latest loaded enquiries (maximum 100)";
+
+    renderTable();
+
+    $("dashboardMessage").textContent = "";
+
+  } catch (error) {
+
+    if (version === sessionVersion) {
+      $("dashboardMessage").textContent = error.message;
+    }
+
+  } finally {
+
+    $("refreshButton").disabled = false;
+
+  }
+
 }
+
+function renderTable() {
+
+  const search = $("search").value.toLowerCase();
+  const filter = $("statusFilter").value;
+
+  const filtered = enquiries.filter(item => {
+
+    const product = String(item.product || "");
+
+    if (currentView === "finance" &&
+        !/loan|finance|credit card/i.test(product)) {
+      return false;
+    }
+
+    if (currentView === "insurance" &&
+        !/insurance/i.test(product)) {
+      return false;
+    }
+
+    if (filter && item.status !== filter) {
+      return false;
+    }
+
+    return [
+      item.name,
+      item.mobile,
+      item.email,
+      item.product,
+      item.city
+    ].join(" ").toLowerCase().includes(search);
+
+  });
+
+  const tbody = $("enquiryRows");
+  tbody.replaceChildren();
+
+  filtered.forEach(item => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+      item.name,
+      item.mobile,
+      item.email,
+      item.product,
+      item.city,
+      item.createdAt
+        ? new Date(item.createdAt).toLocaleDateString("en-IN")
+        : ""
+    ];
+
+    values.forEach(value => {
+
+      const cell = document.createElement("td");
+      cell.textContent = value || "—";
+      row.appendChild(cell);
+
+    });
+
+    const statusCell = document.createElement("td");
+    const select = document.createElement("select");
+
+    select.setAttribute("aria-label", "Enquiry status");
+
+    statuses.forEach(status => {
+
+      const option = document.createElement("option");
+
+      option.value = status;
+      option.textContent = status;
+      option.selected = status === item.status;
+
+      select.appendChild(option);
+
+    });
+
+    select.addEventListener("change", async () => {
+
+      const oldStatus = item.status;
+      const version = sessionVersion;
+
+      select.disabled = true;
+
+      try {
+
+        await api(
+          "/api/dashboard/enquiries/" +
+          encodeURIComponent(item._id) +
+          "/status",
+          {
+            method: "PATCH",
+            body: JSON.stringify({
+              status: select.value
+            })
+          }
+        );
+
+        await loadDashboard();
+
+      } catch (error) {
+
+        select.value = oldStatus;
+
+        if (version === sessionVersion) {
+          $("dashboardMessage").textContent = error.message;
+        }
+
+      } finally {
+
+        select.disabled = false;
+
+      }
+
+    });
+
+    statusCell.appendChild(select);
+    row.appendChild(statusCell);
+    tbody.appendChild(row);
+
+  });
+
+  if (!filtered.length) {
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 7;
+    cell.textContent = "No enquiries found.";
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
+
+  }
+
+  $("recordCount").textContent =
+    "Showing " + filtered.length +
+    " of " + enquiries.length +
+    " loaded enquiries (latest 100 maximum).";
+
+}
+
+function switchView(view) {
+  currentView = view;
+  const overview = view === "overview";
+  for (const id of ["overviewHeader","overviewStats","statusStats","statusScope","analyticsPanel"]) $(id).hidden = !overview;
+  $("leadPanel").hidden = overview;
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  $("tableTitle").textContent = view === "finance" ? "Finance Leads" : view === "insurance" ? "Insurance Leads" : "All Enquiries";
+  $("search").value = "";
+  $("statusFilter").value = "";
+  renderTable();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => switchView(button.dataset.view)));
+
+$("search").addEventListener("input", renderTable);
+
+$("statusFilter").addEventListener("change", renderTable);
+
+$("refreshButton").addEventListener("click", loadDashboard);
+
+function logout() {
+
+  sessionVersion++;
+  token = null;
+  enquiries = [];
+
+  $("enquiryRows").replaceChildren();
+  $("recordCount").textContent = "";
+  $("dashboardMessage").textContent = "";
+
+  ["total","newLeads","finance","insurance"].forEach(id => {
+    $(id).textContent = "—";
+  });
+
+  $("financeCount").textContent = "";
+  $("insuranceCount").textContent = "";
+  $("financeBar").style.width = "0";
+  $("insuranceBar").style.width = "0";
+
+  $("adminName").textContent = "";
+  $("welcomeName").textContent = "";
+  $("avatar").textContent = "A";
+
+  $("search").value = "";
+  $("statusFilter").value = "";
+
+  switchView("overview");
+  $("dashboard").hidden = true;
+  $("loginPage").hidden = false;
+  $("loginForm").reset();
+
+}
+
+$("logoutButton").addEventListener("click", logout);
+
 </script>
+
 </body>
 </html>
