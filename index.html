@@ -1,202 +1,852 @@
-JT
-JATAV FINANCE
-A BRAND OF JATAV TECHNOLOGIES
-Home
-Insurance
-Finance
-About Us
-FAQ
-Contact
-Apply Now →
-WELCOME TO JATAV FINANCE
-Your Financial Partner For a Secure Tomorrow
-Explore finance and insurance options with simple guidance, transparent communication and customer-focused assistance.
 
-Explore Insurance →
-Explore Finance →
-Simple Enquiry Process
-Customer-focused Assistance
-Multiple Product Options
-Insurance Assistance
-Explore protection options
-Finance Assistance
-Explore lending options
-Enquiries Across India
-Product availability may vary
-PROTECT WHAT MATTERS
-Explore Insurance Products
-Explore insurance categories and submit an enquiry to learn about available options.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jatav Finance | Your Financial Partner</title>
+<meta name="description" content="Explore finance and insurance options with Jatav Finance, a brand of Jatav Technologies.">
 
-♥
-Health Insurance
-Explore health coverage options for you and your family.
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-Enquire Now →
-♧
-Life Insurance
-Explore options designed to help protect your family's future.
+<style>
+:root{
+--navy:#092342;
+--navy2:#06182d;
+--cyan:#00c2d8;
+--gold:#d9b66f;
+--white:#fff;
+--light:#f4f8fc;
+--text:#24364b;
+--muted:#68788b;
+--border:#e5ebf2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Poppins',sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:92%;max-width:1250px;margin:auto}
 
-Enquire Now →
-🚘
-Motor Insurance
-Explore insurance options for your vehicle.
+/* HEADER */
+header{
+position:sticky;top:0;z-index:1000;
+background:var(--navy);
+box-shadow:0 4px 20px #06182d25;
+}
+.navbar{
+min-height:82px;display:flex;align-items:center;
+justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;color:white}
+.brand-mark{
+width:48px;height:48px;border:2px solid var(--cyan);
+border-radius:13px;display:grid;place-items:center;
+font:900 18px Montserrat;color:var(--cyan);
+}
+.brand-name{font:900 19px Montserrat}
+.brand-name span{color:var(--cyan)}
+.brand small{display:block;font-size:9px;color:#c9d8e7;letter-spacing:1px}
+nav{display:flex;align-items:center;gap:23px}
+nav a{color:#fff;font-size:13px;font-weight:500}
+nav a:hover{color:var(--cyan)}
+.header-btn,.primary-btn{
+display:inline-block;background:var(--gold);color:#182536;
+padding:12px 22px;border-radius:30px;font-weight:700;
+font-size:13px;transition:.2s;border:0;cursor:pointer;
+}
+.header-btn:hover,.primary-btn:hover{transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
 
-Enquire Now →
-🛡
-Term Insurance
-Explore life protection options for your loved ones.
+/* HERO */
+.hero{
+background:
+radial-gradient(circle at 85% 20%,#08718b55,transparent 35%),
+linear-gradient(115deg,#06182d,#092d50 65%,#06435d);
+color:white;padding:75px 0 85px;overflow:hidden;
+}
+.hero-content{max-width:760px}
+.eyebrow{
+display:inline-block;border:1px solid #00c2d877;
+background:#00c2d81a;color:var(--cyan);
+padding:8px 15px;border-radius:30px;
+font-size:11px;font-weight:700;letter-spacing:1.4px;
+}
+.hero h1{
+font:900 clamp(38px,5.5vw,66px)/1.13 Montserrat;
+margin:22px 0 14px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d8e5f2;max-width:620px;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.secondary-btn{
+display:inline-block;border:1px solid var(--cyan);color:white;
+padding:12px 22px;border-radius:30px;font-size:13px;font-weight:600;
+}
+.secondary-btn:hover{background:var(--cyan);color:var(--navy)}
+.hero-points{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
+.hero-points span{font-size:12px;color:#e4edf6}
+.hero-points span::before{content:"✓ ";color:var(--cyan);font-weight:bold}
 
-Enquire Now →
-PLAN YOUR NEXT STEP
-Explore Finance Products
-Find a product category that matches your financial requirement and submit an enquiry.
+/* TRUST STRIP */
+.trust-strip{background:#fff;border-bottom:1px solid var(--border)}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;gap:15px}
+.trust-item{text-align:center;border-right:1px solid var(--border)}
+.trust-item:last-child{border:0}
+.trust-item strong{display:block;color:var(--navy);font-size:14px}
+.trust-item span{font-size:11px;color:var(--muted)}
 
-₹
-Personal Loan
-Explore funding options for personal requirements.
+/* COMMON SECTIONS */
+.section{padding:70px 0}
+.section-heading{text-align:center;max-width:680px;margin:0 auto 35px}
+.section-heading .tag{font-size:11px;color:#008fa2;font-weight:800;letter-spacing:1.5px}
+.section-heading h2{font:800 clamp(25px,3.5vw,36px) Montserrat;color:var(--navy);margin:9px 0}
+.section-heading p{font-size:13px;line-height:1.8;color:var(--muted)}
+.section-light{background:var(--light)}
 
-Enquire Now →
-▣
-Credit Card
-Explore credit card options and features.
+/* PRODUCT CARDS */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product-card{
+background:white;border:1px solid var(--border);border-radius:15px;
+padding:23px 17px;text-align:center;transition:.25s;
+box-shadow:0 5px 20px #09234208;
+}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #09234216;border-color:#a8e8ee}
+.product-icon{
+width:58px;height:58px;margin:0 auto 15px;border-radius:17px;
+display:grid;place-items:center;background:#e9faff;color:#008fa2;
+font-size:27px;
+}
+.product-card h3{font-size:15px;color:var(--navy);margin-bottom:7px}
+.product-card p{font-size:11px;line-height:1.7;color:var(--muted);min-height:38px}
+.product-link{
+display:inline-block;margin-top:14px;background:var(--navy);
+color:white;padding:9px 17px;border-radius:25px;font-size:11px;font-weight:600;
+}
+.product-link:hover{background:#007e98}
+.finance-grid{grid-template-columns:repeat(5,1fr)}
 
-Enquire Now →
-⌂
-Home Loan
-Explore financing options for your home.
+/* CALCULATOR */
+.calculator-wrap{
+display:grid;grid-template-columns:1fr 1fr;gap:30px;
+align-items:center;max-width:1000px;margin:auto;
+}
+.calculator-info h2{font:800 31px Montserrat;color:var(--navy);margin:10px 0}
+.calculator-info p{font-size:13px;color:var(--muted);line-height:1.9}
+.calculator{
+background:white;border:1px solid var(--border);
+padding:27px;border-radius:17px;box-shadow:0 8px 30px #0923420c;
+}
+.calc-field{margin-bottom:18px}
+.calc-field label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:9px}
+.calc-field input[type=range]{width:100%;accent-color:#00aabd;cursor:pointer}
+.calc-value{color:#008fa2;font-weight:700}
+.calc-result{
+background:var(--navy);color:white;padding:21px;border-radius:12px;margin-top:10px;
+}
+.calc-result span{font-size:11px;color:#c9d9e8}
+.calc-result h3{font:800 30px Montserrat;color:var(--gold);margin:7px 0}
+.calc-result p{font-size:12px;color:#dce7f1;line-height:1.8}
 
-Enquire Now →
-▤
-Business Loan
-Explore funding options for business needs.
+/* WHY CHOOSE */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+background:white;border:1px solid var(--border);border-radius:13px;padding:23px;
+}
+.feature-icon{font-size:27px;margin-bottom:12px}
+.feature h3{font-size:15px;color:var(--navy);margin-bottom:8px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.8}
 
-Enquire Now →
-🚗
-Vehicle Loan
-Explore financing options for your vehicle.
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.process{text-align:center;padding:15px}
+.process-number{
+width:48px;height:48px;border-radius:50%;background:var(--navy);
+color:var(--cyan);display:grid;place-items:center;
+font:800 17px Montserrat;margin:0 auto 13px;
+}
+.process h3{font-size:14px;color:var(--navy);margin-bottom:6px}
+.process p{font-size:11px;color:var(--muted);line-height:1.7}
 
-Enquire Now →
-PLAN YOUR BUDGET
-Personal Loan EMI Calculator
-Estimate your monthly loan instalment by adjusting the loan amount, interest rate and repayment period. This is an illustrative calculator, not a loan offer or approval.
+/* ENQUIRY */
+.enquiry-area{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+.enquiry-info{
+background:linear-gradient(145deg,var(--navy),#06435d);
+padding:30px;border-radius:16px;color:white;
+}
+.enquiry-info h2{font:800 27px Montserrat;margin-bottom:12px}
+.enquiry-info p{font-size:12px;color:#d5e3ef;line-height:1.9}
+.enquiry-info ul{list-style:none;margin-top:23px}
+.enquiry-info li{font-size:12px;margin:13px 0}
+.enquiry-info li::before{content:"✓ ";color:var(--cyan);font-weight:bold}
+.form-box{
+background:white;border:1px solid var(--border);
+padding:27px;border-radius:16px;box-shadow:0 7px 25px #0923420c;
+}
+.form-box h3{font:700 20px Montserrat;color:var(--navy);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:11px;font-weight:700;color:#35475a}
+.form-field input,.form-field select,.form-field textarea{
+width:100%;padding:12px;border:1px solid #dce4ec;
+border-radius:8px;font-size:12px;background:white;outline:none;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--cyan)}
+.form-field textarea{min-height:90px;resize:vertical}
+.submit-btn{
+grid-column:1/-1;background:var(--navy);color:white;border:0;
+border-radius:30px;padding:13px;cursor:pointer;font-weight:700;font-size:13px;
+}
+.submit-btn:hover{background:#007f96}
+.form-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}
+#formMessage{display:none;background:#fff6df;color:#735b1d;padding:12px;border-radius:8px;margin-top:12px;font-size:12px}
 
-Loan Amount
-₹5,00,000
+/* FAQ */
+.faq-list{max-width:850px;margin:auto}
+.faq-list details{background:white;border:1px solid var(--border);border-radius:10px;padding:17px 19px;margin:10px 0}
+.faq-list summary{font-size:13px;font-weight:700;color:var(--navy);cursor:pointer}
+.faq-list details p{font-size:12px;line-height:1.8;color:var(--muted);padding-top:12px}
 
-Annual Interest Rate
-12%
+/* CTA */
+.cta{
+background:linear-gradient(110deg,var(--navy),#07506b);
+color:white;text-align:center;padding:48px 20px;
+}
+.cta h2{font:800 clamp(24px,3vw,34px) Montserrat;margin-bottom:10px}
+.cta p{font-size:13px;color:#d8e5f0;margin-bottom:22px}
 
-Loan Tenure
-5 Years
+/* FOOTER */
+footer{background:var(--navy2);color:white;padding:48px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.footer-grid h3{font:700 14px Montserrat;margin-bottom:15px;color:white}
+.footer-grid p,.footer-grid a{display:block;font-size:11px;color:#cbd8e6;line-height:2.1}
+.footer-grid a:hover{color:var(--cyan)}
+.footer-brand{font:900 20px Montserrat;color:white;margin-bottom:8px}
+.footer-brand span{color:var(--cyan)}
+.footer-bottom{
+border-top:1px solid #ffffff25;margin-top:30px;padding-top:17px;
+display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+font-size:10px;color:#cbd8e6;
+}
+.footer-legal{display:flex;gap:18px}
+.footer-legal a{color:var(--cyan)}
 
-Estimated Monthly EMI
-₹11,122
-Total payment: ₹6,67,333
-Interest amount: ₹1,67,333
+/* RESPONSIVE */
+@media(max-width:1000px){
+nav{gap:12px}
+nav a{font-size:11px}
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.finance-grid{grid-template-columns:repeat(3,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+.navbar{min-height:70px}
+.menu-btn{display:block}
+.header-btn{display:none}
+nav{
+display:none;position:absolute;top:70px;left:0;width:100%;
+background:var(--navy);padding:18px 5%;
+flex-direction:column;align-items:flex-start;
+}
+nav.open{display:flex}
+nav a{font-size:14px;padding:5px 0}
+.hero{padding:55px 0 60px}
+.hero h1{font-size:39px}
+.hero p{font-size:13px}
+.trust-row{grid-template-columns:1fr}
+.trust-item{border-right:0;border-bottom:1px solid var(--border);padding:9px}
+.trust-item:last-child{border:0}
+.section{padding:52px 0}
+.calculator-wrap,.enquiry-area{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr 1fr}
+.process-grid{grid-template-columns:1fr 1fr}
+.finance-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.brand-name{font-size:16px}
+.brand-mark{width:41px;height:41px}
+.brand small{font-size:8px}
+.product-grid,.finance-grid{grid-template-columns:1fr 1fr;gap:10px}
+.product-card{padding:17px 10px}
+.product-card h3{font-size:12px}
+.product-card p{font-size:10px}
+.feature-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.form-field.full,.submit-btn{grid-column:auto}
+.footer-grid{grid-template-columns:1fr 1fr;gap:22px}
+.hero h1{font-size:34px}
+}
 
-THE JATAV FINANCE DIFFERENCE
-Why Choose Us?
-Our focus is to make your finance and insurance enquiry journey simple and clear.
 
-🤝
-Customer-focused Assistance
-We aim to understand your requirements and guide you through the enquiry process.
+/* SUCCESS POPUP */
+.success-popup{
+  display:none; position:fixed; inset:0; z-index:99999;
+  background:rgba(4,20,40,.78); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:20px;
+}
+.success-popup.is-open{display:flex}
+.popup-card{
+  width:100%; max-width:430px; background:#fff; border-radius:22px;
+  padding:34px 28px; text-align:center; box-shadow:0 20px 70px #0005;
+  animation:popupShow .28s ease;
+}
+.popup-check{
+  width:72px; height:72px; border-radius:50%; margin:0 auto 18px;
+  display:grid; place-items:center; background:#dcfce7; color:#15803d;
+  font-size:40px; font-weight:700;
+}
+.popup-card h2{font:800 26px Montserrat,sans-serif; color:var(--navy); margin-bottom:9px}
+.popup-card h3{font-size:15px; color:#15803d; margin-bottom:12px}
+.popup-card p{font-size:12px; line-height:1.8; color:var(--muted)}
+.popup-card button{margin-top:22px; border:0; border-radius:30px; padding:12px 34px; background:var(--navy); color:#fff; font-weight:700; cursor:pointer}
+.popup-card small{display:block; margin-top:19px; color:#b18a43; letter-spacing:2px}
+@keyframes popupShow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 
-📋
-Simple Process
-Explore product categories and share your requirements through an enquiry.
+</style>
+</head>
 
-🔎
-Transparent Communication
-Understand the next steps, eligibility requirements and provider terms.
+<body>
 
-SIMPLE STEPS
-How It Works
-Getting started with an enquiry is simple.
+<header>
+<div class="container navbar">
+<a href="index.html" class="brand">
+<div class="brand-mark">JT</div>
+<div>
+<div class="brand-name">JATAV <span>FINANCE</span></div>
+<small>A BRAND OF JATAV TECHNOLOGIES</small>
+</div>
+</a>
 
-01
-Explore Products
-Browse finance and insurance categories.
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 
-02
-Select Your Need
-Choose the product you want to enquire about.
+<nav id="navLinks">
+<a href="index.html">Home</a>
+<a href="insurance.html">Insurance</a>
+<a href="finance.html">Finance</a>
+<a href="about.html">About Us</a>
+<a href="faq.html">FAQ</a>
+<a href="contact.html">Contact</a>
+</nav>
 
-03
-Submit Enquiry
-Share your basic contact and requirement details.
+<a href="#enquiry" class="header-btn">Apply Now →</a>
+</div>
+</header>
 
-04
-Get Assistance
-Receive guidance about the next steps, subject to availability.
+<main>
 
-WE ARE HERE TO HELP
-Start Your Enquiry
-Tell us what you are looking for. Our team can guide you through the next steps.
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<span class="eyebrow">WELCOME TO JATAV FINANCE</span>
+<h1>Your Financial Partner <span>For a Secure Tomorrow</span></h1>
+<p>Explore finance and insurance options with simple guidance, transparent communication and customer-focused assistance.</p>
+<div class="hero-actions">
+<a href="insurance.html" class="primary-btn">Explore Insurance →</a>
+<a href="finance.html" class="secondary-btn">Explore Finance →</a>
+</div>
+<div class="hero-points">
+<span>Simple Enquiry Process</span>
+<span>Customer-focused Assistance</span>
+<span>Multiple Product Options</span>
+</div>
+</div>
+</div>
+</section>
 
-Let's Find the Right Direction
-Choose a finance or insurance product and share your contact details to begin an enquiry.
+<section class="trust-strip">
+<div class="container trust-row">
+<div class="trust-item">
+<strong>Insurance Assistance</strong>
+<span>Explore protection options</span>
+</div>
+<div class="trust-item">
+<strong>Finance Assistance</strong>
+<span>Explore lending options</span>
+</div>
+<div class="trust-item">
+<strong>Enquiries Across India</strong>
+<span>Product availability may vary</span>
+</div>
+</div>
+</section>
 
-Simple enquiry process
-Finance and insurance categories
-Customer-focused assistance
-Enquiries from across India
-Send an Enquiry
-Full Name *
-Enter your name
-Mobile Number *
-10-digit mobile number
-Email Address
-Enter your email
-City
-Enter your city
-Select Product *
+<section class="section" id="insurance">
+<div class="container">
+<div class="section-heading">
+<span class="tag">PROTECT WHAT MATTERS</span>
+<h2>Explore Insurance Products</h2>
+<p>Explore insurance categories and submit an enquiry to learn about available options.</p>
+</div>
 
-Choose a product
-Your Message
-Tell us briefly about your requirement
+<div class="product-grid">
+<article class="product-card">
+<div class="product-icon">♥</div>
+<h3>Health Insurance</h3>
+<p>Explore health coverage options for you and your family.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">♧</div>
+<h3>Life Insurance</h3>
+<p>Explore options designed to help protect your family's future.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">🚘</div>
+<h3>Motor Insurance</h3>
+<p>Explore insurance options for your vehicle.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">🛡</div>
+<h3>Term Insurance</h3>
+<p>Explore life protection options for your loved ones.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+</div>
+</div>
+</section>
 
-Submit Enquiry →
-By submitting, you agree that Jatav Finance may use your details to respond to your enquiry, subject to the Privacy Policy. Please do not submit sensitive financial or identity information.
+<section class="section section-light" id="finance">
+<div class="container">
+<div class="section-heading">
+<span class="tag">PLAN YOUR NEXT STEP</span>
+<h2>Explore Finance Products</h2>
+<p>Find a product category that matches your financial requirement and submit an enquiry.</p>
+</div>
 
-NEED TO KNOW
-Frequently Asked Questions
-Some helpful information about our enquiry process.
+<div class="product-grid finance-grid">
+<article class="product-card">
+<div class="product-icon">₹</div>
+<h3>Personal Loan</h3>
+<p>Explore funding options for personal requirements.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">▣</div>
+<h3>Credit Card</h3>
+<p>Explore credit card options and features.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">⌂</div>
+<h3>Home Loan</h3>
+<p>Explore financing options for your home.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">▤</div>
+<h3>Business Loan</h3>
+<p>Explore funding options for business needs.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+<article class="product-card">
+<div class="product-icon">🚗</div>
+<h3>Vehicle Loan</h3>
+<p>Explore financing options for your vehicle.</p>
+<a class="product-link" href="contact.html">Enquire Now →</a>
+</article>
+</div>
+</div>
+</section>
 
-Do you assist customers outside Gurugram?
-Is loan approval guaranteed?
-Can I purchase an insurance policy directly through this website?
-What happens after I submit an enquiry?
-Does the EMI calculator show the final loan EMI?
-Ready to Explore Your Options?
-Start with a simple finance or insurance enquiry.
+<section class="section" id="calculator">
+<div class="container calculator-wrap">
+<div class="calculator-info">
+<span class="tag">PLAN YOUR BUDGET</span>
+<h2>Personal Loan EMI Calculator</h2>
+<p>Estimate your monthly loan instalment by adjusting the loan amount, interest rate and repayment period. This is an illustrative calculator, not a loan offer or approval.</p>
+</div>
 
-Start Your Enquiry →
-JATAV FINANCE
-A brand of Jatav Technologies.
+<div class="calculator">
+<div class="calc-field">
+<label>Loan Amount <span class="calc-value" id="amountLabel">₹5,00,000</span></label>
+<input type="range" id="loanAmount" min="50000" max="5000000" step="10000" value="500000">
+</div>
+<div class="calc-field">
+<label>Annual Interest Rate <span class="calc-value" id="rateLabel">12%</span></label>
+<input type="range" id="interestRate" min="5" max="30" step="0.5" value="12">
+</div>
+<div class="calc-field">
+<label>Loan Tenure <span class="calc-value" id="tenureLabel">5 Years</span></label>
+<input type="range" id="loanTenure" min="1" max="30" step="1" value="5">
+</div>
+<div class="calc-result">
+<span>Estimated Monthly EMI</span>
+<h3 id="emiResult">₹11,122</h3>
+<p id="totalResult">Total payment: ₹6,67,320<br>Interest amount: ₹1,67,320</p>
+</div>
+</div>
+</div>
+</section>
 
-Your Financial Partner for a Secure Tomorrow.
+<section class="section section-light">
+<div class="container">
+<div class="section-heading">
+<span class="tag">THE JATAV FINANCE DIFFERENCE</span>
+<h2>Why Choose Us?</h2>
+<p>Our focus is to make your finance and insurance enquiry journey simple and clear.</p>
+</div>
+<div class="feature-grid">
+<div class="feature">
+<div class="feature-icon">🤝</div>
+<h3>Customer-focused Assistance</h3>
+<p>We aim to understand your requirements and guide you through the enquiry process.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">📋</div>
+<h3>Simple Process</h3>
+<p>Explore product categories and share your requirements through an enquiry.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🔎</div>
+<h3>Transparent Communication</h3>
+<p>Understand the next steps, eligibility requirements and provider terms.</p>
+</div>
+</div>
+</div>
+</section>
 
-Gurugram, Haryana, India
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<span class="tag">SIMPLE STEPS</span>
+<h2>How It Works</h2>
+<p>Getting started with an enquiry is simple.</p>
+</div>
+<div class="process-grid">
+<div class="process">
+<div class="process-number">01</div>
+<h3>Explore Products</h3>
+<p>Browse finance and insurance categories.</p>
+</div>
+<div class="process">
+<div class="process-number">02</div>
+<h3>Select Your Need</h3>
+<p>Choose the product you want to enquire about.</p>
+</div>
+<div class="process">
+<div class="process-number">03</div>
+<h3>Submit Enquiry</h3>
+<p>Share your basic contact and requirement details.</p>
+</div>
+<div class="process">
+<div class="process-number">04</div>
+<h3>Get Assistance</h3>
+<p>Receive guidance about the next steps, subject to availability.</p>
+</div>
+</div>
+</div>
+</section>
 
-Quick Links
-Home
-Insurance
-Finance
-About Us
-FAQ
-Contact
-Insurance
-Health Insurance
-Life Insurance
-Motor Insurance
-Term Insurance
-Finance
-Personal Loan
-Credit Card
-Home Loan
-Business Loan
-Vehicle Loan
-© 2026 Jatav Finance. All Rights Reserved.
-Privacy Policy
-Disclaimer
+<section class="section section-light" id="enquiry">
+<div class="container">
+<div class="section-heading">
+<span class="tag">WE ARE HERE TO HELP</span>
+<h2>Start Your Enquiry</h2>
+<p>Tell us what you are looking for. Our team can guide you through the next steps.</p>
+</div>
+
+<div class="enquiry-area">
+<div class="enquiry-info">
+<h2>Let's Find the Right Direction</h2>
+<p>Choose a finance or insurance product and share your contact details to begin an enquiry.</p>
+<ul>
+<li>Simple enquiry process</li>
+<li>Finance and insurance categories</li>
+<li>Customer-focused assistance</li>
+<li>Enquiries from across India</li>
+</ul>
+</div>
+
+<div class="form-box">
+<h3>Send an Enquiry</h3>
+<form id="enquiryForm">
+<div class="form-grid">
+<div class="form-field">
+<label for="customerName">Full Name *</label>
+<input id="customerName" name="name" type="text" placeholder="Enter your name" required>
+</div>
+<div class="form-field">
+<label for="customerPhone">Mobile Number *</label>
+<input id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+</div>
+<div class="form-field">
+<label for="customerEmail">Email Address</label>
+<input id="customerEmail" name="email" type="email" placeholder="Enter your email">
+</div>
+<div class="form-field">
+<label for="customerCity">City</label>
+<input id="customerCity" name="city" type="text" placeholder="Enter your city">
+</div>
+<div class="form-field full">
+<label for="productSelect">Select Product *</label>
+<select id="productSelect" name="product" required>
+<option value="">Choose a product</option>
+<optgroup label="Insurance">
+<option>Health Insurance</option>
+<option>Life Insurance</option>
+<option>Motor Insurance</option>
+<option>Term Insurance</option>
+</optgroup>
+<optgroup label="Finance">
+<option>Personal Loan</option>
+<option>Credit Card</option>
+<option>Home Loan</option>
+<option>Business Loan</option>
+<option>Vehicle Loan</option>
+</optgroup>
+</select>
+</div>
+<div class="form-field full">
+<label for="customerMessage">Your Message</label>
+<textarea id="customerMessage" name="message" placeholder="Tell us briefly about your requirement"></textarea>
+</div>
+<button class="submit-btn" type="submit">Submit Enquiry →</button>
+</div>
+</form>
+<p class="form-note">By submitting, you agree that your details may be used to respond to your enquiry, subject to the Privacy Policy. Your information will be used only to respond to your enquiry, subject to our Privacy Policy.</p>
+<div id="formMessage" role="status" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<span class="tag">NEED TO KNOW</span>
+<h2>Frequently Asked Questions</h2>
+<p>Some helpful information about our enquiry process.</p>
+</div>
+<div class="faq-list">
+<details>
+<summary>Do you assist customers outside Gurugram?</summary>
+<p>Jatav Finance is based in Haryana and accepts enquiries from across India. Product availability and service eligibility may vary by provider and location.</p>
+</details>
+<details>
+<summary>Is loan approval guaranteed?</summary>
+<p>No. Loan approval, interest rates, credit limits and terms are decided by the respective financial institution based on its eligibility criteria.</p>
+</details>
+<details>
+<summary>Can I purchase an insurance policy directly through this website?</summary>
+<p>This website currently provides an enquiry facility. Policy issuance, coverage and terms are subject to the insurer and applicable requirements.</p>
+</details>
+<details>
+<summary>What happens after I submit an enquiry?</summary>
+<p>After the enquiry facility is connected to the backend, the team will be able to review your request and contact you about the next steps.</p>
+</details>
+<details>
+<summary>Does the EMI calculator show the final loan EMI?</summary>
+<p>No. It provides an estimate using the values entered. Actual instalments may differ depending on lender terms, fees, interest calculation and other conditions.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2>Ready to Explore Your Options?</h2>
+<p>Start with a simple finance or insurance enquiry.</p>
+<a href="#enquiry" class="primary-btn">Start Your Enquiry →</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">JATAV <span>FINANCE</span></div>
+<p>A brand of Jatav Technologies.</p>
+<p>Your Financial Partner for a Secure Tomorrow.</p>
+<p>Gurugram, Haryana, India</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="insurance.html">Insurance</a>
+<a href="finance.html">Finance</a>
+<a href="about.html">About Us</a>
+<a href="faq.html">FAQ</a>
+<a href="contact.html">Contact</a>
+</div>
+<div>
+<h3>Insurance</h3>
+<a href="insurance.html">Health Insurance</a>
+<a href="insurance.html">Life Insurance</a>
+<a href="insurance.html">Motor Insurance</a>
+<a href="insurance.html">Term Insurance</a>
+</div>
+<div>
+<h3>Finance</h3>
+<a href="finance.html">Personal Loan</a>
+<a href="finance.html">Credit Card</a>
+<a href="finance.html">Home Loan</a>
+<a href="finance.html">Business Loan</a>
+<a href="finance.html">Vehicle Loan</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+<div>© <span id="year"></span> Jatav Finance. All Rights Reserved.</div>
+<div class="footer-legal">
+<a href="privacy.html">Privacy Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",function(){
+navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(function(link){
+link.addEventListener("click",function(){
+navLinks.classList.remove("open");
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* EMI CALCULATOR */
+const amountInput=document.getElementById("loanAmount");
+const rateInput=document.getElementById("interestRate");
+const tenureInput=document.getElementById("loanTenure");
+
+function formatINR(value){
+return "₹"+Math.round(value).toLocaleString("en-IN");
+}
+
+function calculateEMI(){
+const principal=Number(amountInput.value);
+const annualRate=Number(rateInput.value);
+const years=Number(tenureInput.value);
+const months=years*12;
+const monthlyRate=annualRate/12/100;
+
+let emi;
+if(monthlyRate===0){
+emi=principal/months;
+}else{
+const factor=Math.pow(1+monthlyRate,months);
+emi=principal*monthlyRate*factor/(factor-1);
+}
+
+const total=emi*months;
+const interest=total-principal;
+
+document.getElementById("amountLabel").textContent=formatINR(principal);
+document.getElementById("rateLabel").textContent=annualRate+"%";
+document.getElementById("tenureLabel").textContent=years+" Years";
+document.getElementById("emiResult").textContent=formatINR(emi);
+document.getElementById("totalResult").innerHTML=
+"Total payment: "+formatINR(total)+
+"<br>Interest amount: "+formatINR(interest);
+}
+
+[amountInput,rateInput,tenureInput].forEach(function(input){
+input.addEventListener("input",calculateEMI);
+});
+calculateEMI();
+
+/* LIVE ENQUIRY FORM: send to the Render API; show success only after server confirmation */
+(function(){
+  const form = document.getElementById("enquiryForm");
+  const messageBox = document.getElementById("formMessage");
+  const popup = document.getElementById("successPopup");
+  const closePopupButton = document.getElementById("closeSuccessPopup");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const API_URL = "https://jatav-finance-backend.onrender.com/api/enquiries";
+
+  function showMessage(text, type){
+    messageBox.style.display = "block";
+    messageBox.style.background = type === "error" ? "#fee2e2" : "#eaf4ff";
+    messageBox.style.color = type === "error" ? "#991b1b" : "#16436b";
+    messageBox.textContent = text;
+  }
+  function openPopup(){
+    popup.classList.add("is-open");
+    closePopupButton.focus();
+  }
+  function closePopup(){ popup.classList.remove("is-open"); }
+
+  closePopupButton.addEventListener("click", closePopup);
+  popup.addEventListener("click", function(event){ if(event.target === popup) closePopup(); });
+  document.addEventListener("keydown", function(event){ if(event.key === "Escape") closePopup(); });
+
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+
+    const customerData = {
+      name: document.getElementById("customerName").value.trim(),
+      mobile: document.getElementById("customerPhone").value.trim(),
+      email: document.getElementById("customerEmail").value.trim(),
+      city: document.getElementById("customerCity").value.trim(),
+      product: document.getElementById("productSelect").value,
+      message: document.getElementById("customerMessage").value.trim()
+    };
+
+    if(!/^[0-9]{10}$/.test(customerData.mobile)){
+      showMessage("Please enter a valid 10-digit mobile number.", "error");
+      return;
+    }
+
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    showMessage("Submitting your enquiry. Please wait...", "info");
+
+    try{
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(customerData)
+      });
+      const responseText = await response.text();
+      let result = {};
+      try { result = responseText ? JSON.parse(responseText) : {}; }
+      catch(e){ throw new Error("The server returned an invalid response. Please try again later."); }
+
+      if(!response.ok || result.success !== true){
+        throw new Error(result.message || (response.status ? "Submission failed (HTTP " + response.status + ")." : "Submission failed."));
+      }
+
+      form.reset();
+      messageBox.style.display = "none";
+      messageBox.textContent = "";
+      openPopup();
+    }catch(error){
+      showMessage(error.message || "Unable to connect to Jatav Finance. Please try again later.", "error");
+    }finally{
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+})();
+</script>
+
+
+<div id="successPopup" class="success-popup" role="dialog" aria-modal="true" aria-labelledby="successPopupTitle">
+  <div class="popup-card">
+    <div class="popup-check" aria-hidden="true">✓</div>
+    <h2 id="successPopupTitle">Thank You!</h2>
+    <h3>Your enquiry was submitted successfully.</h3>
+    <p>We have received your details. The Jatav Finance team will contact you about the next steps.</p>
+    <button type="button" id="closeSuccessPopup">Continue</button>
+    <small>JATAV FINANCE</small>
+  </div>
+</div>
+
+</body>
+</html>
