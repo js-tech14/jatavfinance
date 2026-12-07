@@ -858,6 +858,8 @@ enquiryForm.addEventListener("submit", async function(event) {
     formMessage.style.color = "#166534";
     formMessage.textContent =
       "Thank you! Your enquiry has been submitted successfully.";
+          showSuccessPopup();
+
 
     enquiryForm.reset();
 
@@ -902,6 +904,7 @@ document.getElementById("successPopup").addEventListener("click", function(event
     <p>
       Your enquiry has been received successfully.
       Our team will contact you soon.
+
     </p>
     <button onclick="closeSuccessPopup()">
       Continue
