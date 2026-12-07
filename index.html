@@ -279,15 +279,13 @@ nav a{font-size:14px;padding:5px 0}
 .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
 .hero h1{font-size:34px}
 }
-</style>
-  /* JATAV FINANCE SUCCESS POPUP */
-
+/* JATAV FINANCE SUCCESS POPUP */
 .success-popup {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(4, 20, 40, 0.78);
+  background: rgba(4,20,40,.78);
   backdrop-filter: blur(6px);
   justify-content: center;
   align-items: center;
@@ -295,14 +293,14 @@ nav a{font-size:14px;padding:5px 0}
 }
 
 .popup-card {
-  background: #ffffff;
+  background: white;
   width: 100%;
   max-width: 420px;
   padding: 38px 28px;
   border-radius: 22px;
   text-align: center;
   box-shadow: 0 20px 70px #0005;
-  animation: popupShow 0.35s ease;
+  animation: popupShow .35s ease;
 }
 
 .success-icon {
@@ -317,23 +315,9 @@ nav a{font-size:14px;padding:5px 0}
   margin: 0 auto 20px;
 }
 
-.popup-card h2 {
-  color: #092342;
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.popup-card h3 {
-  color: #16a34a;
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.popup-card p {
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.8;
-}
+.popup-card h2 { color: #092342; }
+.popup-card h3 { color: #16a34a; }
+.popup-card p { color: #64748b; line-height: 1.8; }
 
 .popup-card button {
   background: #092342;
@@ -349,13 +333,13 @@ nav a{font-size:14px;padding:5px 0}
   display: block;
   color: #c29b4e;
   margin-top: 22px;
-  letter-spacing: 2px;
 }
 
 @keyframes popupShow {
   from { opacity: 0; transform: scale(.85); }
   to { opacity: 1; transform: scale(1); }
-}
+}</style>
+ 
 </head>
 
 <body>
