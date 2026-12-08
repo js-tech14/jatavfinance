@@ -4,106 +4,563 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Insurance Solutions | Jatav Finance</title>
-  <meta name="description" content="Explore health, life, motor and term insurance options with Jatav Finance.">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Explore health, life, motor and term insurance options with Jatav Finance. Submit an enquiry to learn more.">
+  <meta name="theme-color" content="#092342">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Poppins', sans-serif; color: #243247; background: #f5f8fc; line-height: 1.7; }
-    header { background: #092342; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header a { color: white; text-decoration: none; font-weight: 600; }
-    .brand { font-size: 23px; }
-    .nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    .nav a { font-size: 14px; }
-    .hero { background: linear-gradient(120deg, #092342, #124b70); color: white; text-align: center; padding: 75px 20px; }
-    .hero p { color: #00c2d8; font-weight: 600; }
-    .hero h1 { font-size: clamp(32px, 5vw, 46px); margin: 10px 0; }
-    .container { max-width: 1100px; margin: auto; padding: 50px 22px 70px; }
-    .intro { text-align: center; max-width: 750px; margin: 0 auto 35px; }
-    h2 { color: #092342; margin-bottom: 12px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
-    .card { background: white; border: 1px solid #e2eaf2; border-radius: 14px; padding: 26px; box-shadow: 0 5px 18px rgba(9,35,66,.05); }
-    .card .symbol { font-size: 30px; }
-    .card h3 { color: #092342; margin: 10px 0; }
-    .card p { font-size: 14px; margin-bottom: 18px; }
-    .btn { display: inline-block; background: #00c2d8; color: #092342; padding: 10px 18px; border-radius: 7px; text-decoration: none; font-weight: 600; }
-    .note { margin-top: 35px; padding: 20px; background: #fff8e9; border-left: 4px solid #d9b66f; border-radius: 8px; font-size: 13px; }
-    footer { background: #092342; color: white; text-align: center; padding: 25px 15px; }
-    footer a { color: #00c2d8; text-decoration: none; }
-    @media(max-width:600px) { header { justify-content: center; } .nav { justify-content: center; } }
+    :root {
+      --navy: #092342;
+      --cyan: #00c2d8;
+      --gold: #d9b66f;
+      --white: #ffffff;
+      --bg: #f3f7fb;
+      --text: #34445a;
+      --muted: #718096;
+      --border: #e4ebf2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      padding: 14px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 18px #09234220;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: white;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
+      color: var(--cyan);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-name span {
+      color: var(--cyan);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #d7e4ef;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      transition: .2s;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--cyan);
+    }
+
+    .header-btn {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 11px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .header-btn:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+      padding: 90px 20px 95px;
+      background:
+        linear-gradient(110deg, rgba(6,24,45,.96), rgba(9,55,86,.88)),
+        url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #e1edf6;
+      font-size: 15px;
+    }
+
+    .hero-line {
+      width: 65px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 5px;
+      margin: 23px auto 0;
+    }
+
+    /* MAIN CONTENT */
+
+    .main-section {
+      padding: 75px 0 80px;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 42px;
+    }
+
+    .section-tag {
+      color: #008fa2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+    }
+
+    .intro h2 {
+      color: var(--navy);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.3;
+      margin: 10px 0 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* INSURANCE CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 7px 24px rgba(9,35,66,.05);
+      transition: .3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #9de8ee;
+      box-shadow: 0 15px 32px rgba(9,35,66,.11);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 175px;
+      display: block;
+      object-fit: cover;
+      background: #eaf1f6;
+    }
+
+    .card-content {
+      padding: 22px 20px 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 10px 17px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: var(--navy);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* TRUST SECTION */
+
+    .trust-section {
+      margin-top: 55px;
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* IMPORTANT NOTE */
+
+    .note {
+      margin-top: 35px;
+      padding: 20px 23px;
+      background: #fffaf0;
+      border-left: 4px solid var(--gold);
+      border-radius: 9px;
+      color: #665638;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    .footer-brand {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .footer-brand span {
+      color: var(--cyan);
+    }
+
+    footer p {
+      color: #d1dfeb;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .footer-links a {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        padding: 15px 4%;
+      }
+
+      .nav {
+        width: 100%;
+        gap: 13px;
+      }
+
+      .nav a {
+        font-size: 11px;
+      }
+
+      .header-btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+
+      .main-section {
+        padding: 52px 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 19px;
+      }
+
+      .card-image {
+        height: 200px;
+      }
+
+      .trust-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 15px;
+      }
+
+      .intro {
+        margin-bottom: 30px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
-    <a class="brand" href="index.html">JATAV FINANCE</a>
-    <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">JT</span>
+      <span>
+        <span class="brand-name">JATAV <span>FINANCE</span></span>
+        <small>A BRAND OF JATAV TECHNOLOGIES</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="insurance.html">Insurance</a>
+      <a class="active" href="insurance.html">Insurance</a>
       <a href="finance.html">Finance</a>
       <a href="about.html">About Us</a>
+      <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
     </nav>
+
+    <a class="header-btn" href="contact.html">Apply Now →</a>
   </header>
 
   <section class="hero">
-    <p>PROTECT WHAT MATTERS</p>
+    <div class="hero-tag">PROTECT WHAT MATTERS</div>
     <h1>Insurance Solutions</h1>
-    <p>Explore insurance options for a more secure tomorrow.</p>
+    <p>Explore insurance options for a more secure tomorrow. Find information and submit an enquiry based on your needs.</p>
+    <div class="hero-line"></div>
   </section>
 
-  <main class="container">
-    <div class="intro">
-      <h2>Find the Right Insurance Option</h2>
-      <p>Understand different types of insurance and explore options based on your needs and eligibility.</p>
-    </div>
+  <main class="main-section">
+    <div class="container">
 
-    <div class="cards">
-      <article class="card">
-        <div class="symbol">🏥</div>
-        <h3>Health Insurance</h3>
-        <p>Explore health insurance options that can help manage eligible medical and hospitalization expenses, subject to policy terms.</p>
-        <a class="btn" href="contact.html">Enquire Now →</a>
-      </article>
+      <div class="intro">
+        <span class="section-tag">INSURANCE CATEGORIES</span>
+        <h2>Find the Right Insurance Option</h2>
+        <p>Understand different types of insurance and explore available options based on your needs and eligibility.</p>
+      </div>
 
-      <article class="card">
-        <div class="symbol">❤️</div>
-        <h3>Life Insurance</h3>
-        <p>Explore life insurance solutions designed to provide financial protection to your loved ones, according to policy conditions.</p>
-        <a class="btn" href="contact.html">Enquire Now →</a>
-      </article>
+      <div class="cards">
 
-      <article class="card">
-        <div class="symbol">🚗</div>
-        <h3>Motor Insurance</h3>
-        <p>Explore insurance options for cars and two-wheelers, including applicable third-party and own-damage cover.</p>
-        <a class="btn" href="contact.html">Enquire Now →</a>
-      </article>
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80"
+            alt="Healthcare professional in a medical setting"
+            loading="lazy"
+            decoding="async">
+          <div class="card-content">
+            <h3>Health Insurance</h3>
+            <p>Explore health insurance options that can help manage eligible medical and hospitalization expenses, subject to policy terms.</p>
+            <a class="btn" href="contact.html">Enquire Now →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <div class="symbol">🛡️</div>
-        <h3>Term Insurance</h3>
-        <p>Explore term protection plans that can provide financial support to nominees if the insured person passes away during the policy term, subject to conditions.</p>
-        <a class="btn" href="contact.html">Enquire Now →</a>
-      </article>
-    </div>
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80"
+            alt="Family spending time together"
+            loading="lazy"
+            decoding="async">
+          <div class="card-content">
+            <h3>Life Insurance</h3>
+            <p>Explore life insurance solutions designed to provide financial protection to your loved ones, according to policy conditions.</p>
+            <a class="btn" href="contact.html">Enquire Now →</a>
+          </div>
+        </article>
 
-    <div class="note">
-      <strong>Important:</strong> Insurance coverage, exclusions, premium, benefits and policy issuance are subject to the insurer's terms, underwriting and eligibility. Jatav Finance does not guarantee policy approval or claim settlement.
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
+            alt="Car representing motor insurance"
+            loading="lazy"
+            decoding="async">
+          <div class="card-content">
+            <h3>Motor Insurance</h3>
+            <p>Explore insurance options for cars and two-wheelers, including applicable third-party and own-damage cover.</p>
+            <a class="btn" href="contact.html">Enquire Now →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
+            alt="Person representing family financial planning"
+            loading="lazy"
+            decoding="async">
+          <div class="card-content">
+            <h3>Term Insurance</h3>
+            <p>Explore term protection plans that can provide financial support to nominees if the insured person passes away during the policy term, subject to conditions.</p>
+            <a class="btn" href="contact.html">Enquire Now →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <section class="trust-section" aria-label="Enquiry information">
+        <div class="trust-item">
+          <strong>Explore Options</strong>
+          <span>Understand different insurance categories</span>
+        </div>
+        <div class="trust-item">
+          <strong>Submit an Enquiry</strong>
+          <span>Share your requirements with our team</span>
+        </div>
+        <div class="trust-item">
+          <strong>Review Eligibility</strong>
+          <span>Options depend on insurer requirements</span>
+        </div>
+      </section>
+
+      <div class="note">
+        <strong>Important:</strong> Insurance coverage, exclusions, premium, benefits and policy issuance are subject to the insurer's terms, underwriting and eligibility. Jatav Finance does not guarantee policy approval or claim settlement.
+      </div>
+
     </div>
   </main>
 
   <footer>
-    <p>© 2026 Jatav Finance | A venture of Jatav Technologies</p>
-    <p><a href="index.html">Back to Home</a></p>
+    <div class="footer-brand">JATAV <span>FINANCE</span></div>
+    <p>A venture of Jatav Technologies</p>
+    <p>© 2026 Jatav Finance. All rights reserved.</p>
 
-
-<div class="footer-links">
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="disclaimer.html">Disclaimer</a>
-  <a href="index.html">Home</a>
-</div>
-
-    
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="index.html">Home</a>
+    </div>
   </footer>
+
 </body>
 </html>
