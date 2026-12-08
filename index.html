@@ -136,6 +136,44 @@ color:white;padding:9px 17px;border-radius:25px;font-size:11px;font-weight:600;
 .product-link:hover{background:#007e98}
 .finance-grid{grid-template-columns:repeat(5,1fr)}
 
+/* FINANCIAL PARTNERS */
+.partners-section{
+  background:#f7faff;
+  padding:65px 0;
+}
+.partners-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.partner-card{
+  min-height:110px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  box-shadow:0 5px 18px #09234209;
+  transition:.25s;
+}
+.partner-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #09234215;
+}
+.partner-card img{
+  max-width:100%;
+  width:180px;
+  height:65px;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .partners-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .partner-card{min-height:90px;padding:12px}
+  .partner-card img{height:52px}
+}
+
 /* CALCULATOR */
 .calculator-wrap{
 display:grid;grid-template-columns:1fr 1fr;gap:30px;
