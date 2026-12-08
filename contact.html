@@ -10,13 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Poppins', sans-serif;
       background: #f5f8fc;
       color: #243247;
       line-height: 1.7;
     }
+
     header {
       background: #092342;
       padding: 18px 7%;
@@ -26,42 +32,82 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    header a { color: white; text-decoration: none; font-weight: 600; }
-    .brand { font-size: 23px; }
-    .nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    .nav a { font-size: 14px; }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand {
+      font-size: 23px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 14px;
+    }
+
     .hero {
       background: linear-gradient(120deg, #092342, #124b70);
       color: white;
       text-align: center;
-      padding: 65px 20px;
+      padding: 50px 20px;
     }
-    .hero p { color: #00c2d8; font-weight: 600; }
-    .hero h1 { font-size: clamp(32px, 5vw, 46px); margin: 10px 0; }
+
+    .hero p {
+      color: #00c2d8;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 36px);
+      margin: 10px 0;
+    }
+
     .container {
       max-width: 1050px;
       margin: auto;
       padding: 45px 22px 65px;
     }
+
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr 1.5fr;
       gap: 25px;
     }
+
     .info, .form-box {
       background: white;
       padding: 28px;
       border-radius: 15px;
       border: 1px solid #e4eaf1;
     }
-    h2 { color: #092342; margin-bottom: 18px; }
-    .info p { margin-bottom: 18px; }
+
+    h2 {
+      color: #092342;
+      margin-bottom: 18px;
+      font-size: 21px;
+    }
+
+    .info p {
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
     label {
       display: block;
       margin: 13px 0 6px;
       font-weight: 600;
       font-size: 14px;
     }
+
     input, select, textarea {
       width: 100%;
       padding: 13px;
@@ -69,8 +115,14 @@
       border-radius: 8px;
       font: inherit;
       background: white;
+      font-size: 14px;
     }
-    textarea { min-height: 110px; resize: vertical; }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
     button {
       margin-top: 18px;
       width: 100%;
@@ -83,25 +135,63 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .note { font-size: 12px; color: #667085; margin-top: 12px; }
+
+    .note {
+      font-size: 12px;
+      color: #667085;
+      margin-top: 12px;
+    }
+
     footer {
       background: #092342;
       color: white;
       text-align: center;
       padding: 25px 15px;
+      font-size: 13px;
     }
-    footer a { color: #00c2d8; text-decoration: none; }
+
+    footer a {
+      color: #00c2d8;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
     @media(max-width:700px) {
-      .contact-layout { grid-template-columns: 1fr; }
-      header { justify-content: center; }
-      .nav { justify-content: center; }
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        justify-content: center;
+      }
+
+      .nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 40px 15px;
+      }
+
+      .info, .form-box {
+        padding: 22px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header>
     <a class="brand" href="index.html">JATAV FINANCE</a>
+
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="insurance.html">Insurance</a>
@@ -122,16 +212,30 @@
 
       <section class="info">
         <h2>Get in Touch</h2>
+
         <p>Have a question about finance or insurance? Send us your enquiry.</p>
-        <p><strong>Business:</strong><br>Jatav Finance</p>
-        <p><strong>Parent Company:</strong><br>Jatav Technologies</p>
-        <p><strong>Service Area:</strong><br>India (subject to product availability and eligibility)</p>
+
+        <p>
+          <strong>Business:</strong><br>
+          Jatav Finance
+        </p>
+
+        <p>
+          <strong>Parent Company:</strong><br>
+          Jatav Technologies
+        </p>
+
+        <p>
+          <strong>Service Area:</strong><br>
+          India (subject to product availability and eligibility)
+        </p>
       </section>
 
       <section class="form-box">
         <h2>Send an Enquiry</h2>
 
         <form onsubmit="event.preventDefault(); alert('Thank you! This is a demo form. Your enquiry has not been sent or saved yet.');">
+
           <label for="name">Full Name</label>
           <input type="text" id="name" name="name" placeholder="Enter your name" required>
 
@@ -160,7 +264,12 @@
           <textarea id="message" name="message" placeholder="Write your enquiry here"></textarea>
 
           <button type="submit">Submit Enquiry</button>
-          <p class="note">Demo form only. Your details are not transmitted or stored. Please do not submit sensitive financial information here.</p>
+
+          <p class="note">
+            Demo form only. Your details are not transmitted or stored.
+            Please do not submit sensitive financial information here.
+          </p>
+
         </form>
       </section>
 
@@ -170,13 +279,12 @@
   <footer>
     <p>© 2026 Jatav Finance | A venture of Jatav Technologies</p>
     <p><a href="index.html">Back to Home</a></p>
- 
-<div class="footer-links">
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="disclaimer.html">Disclaimer</a>
-  <a href="index.html">Home</a>
-</div>
 
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="index.html">Home</a>
+    </div>
   </footer>
 
 </body>
