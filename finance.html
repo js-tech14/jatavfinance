@@ -479,7 +479,7 @@
       <a href="contact.html">Contact</a>
     </nav>
 
-    <a class="header-btn" href="contact.html">Apply Now →</a>
+    <a class="header-btn" href="apply.html">Apply Now →</a>
   </header>
 
   <section class="hero">
@@ -575,8 +575,8 @@
           <span>Understand different financial products</span>
         </div>
         <div class="trust-item">
-          <strong>Submit an Enquiry</strong>
-          <span>Share your requirements with our team</span>
+          <strong>Submit an Application</strong>
+          <span>Start your application on Jatav Finance</span>
         </div>
         <div class="trust-item">
           <strong>Review Eligibility</strong>
@@ -692,10 +692,13 @@
         addDetail(card, "Loan amount / card limit: ", product.loanAmount);
         addDetail(card, "Eligibility: ", product.eligibility);
 
-        const apply = element("a", "View Offer / Apply Now →", "btn");
-        apply.href = safeURL(product.referralLink);
-        apply.target = "_blank";
-        apply.rel = "noopener noreferrer sponsored";
+        const apply = element("a", "Apply Now →", "btn");
+        const applicationParams = new URLSearchParams({
+          category: category,
+          partner: partnerName,
+          product: product.name || category
+        });
+        apply.href = "apply.html?" + applicationParams.toString();
         card.append(apply);
 
         cards.append(card);
