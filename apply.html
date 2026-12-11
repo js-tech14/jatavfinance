@@ -237,12 +237,12 @@ footer a{color:#00c2d8;text-decoration:none}
 
 <section class="intro">
  <h2>Your Financial Growth Partner</h2>
- <p>Complete your application with basic information. Our team will review your details and contact you.</p>
+ <p>This test form checks the application workflow. Please use fictional information only.</p>
 
  <div class="benefit">✓ Simple Application Process</div>
  <div class="benefit">✓ Multiple Finance Partners</div>
  <div class="benefit">✓ Personal Assistance</div>
- <div class="benefit">✓ Confidential Information Handling</div>
+ <div class="benefit">✓ Application tracking (test mode)</div>
  <br>
  <p><strong>Jatav Finance</strong><br>A venture of Jatav Technologies</p>
 </section>
@@ -252,104 +252,30 @@ footer a{color:#00c2d8;text-decoration:none}
  <p class="subtext">Please provide accurate information in the following sections.</p>
 
  <form id="applicationForm">
-
- <div class="section-title">01. Personal Information</div>
-
+ <p id="notice" role="status" style="padding:12px;background:#fff3d6;border-radius:8px">Test mode: use fictional details only. Mobile verification is not yet available.</p>
+ <fieldset id="formFields" disabled style="border:0;min-width:0">
+ <div class="section-title">01. Selected Offer</div>
+ <label for="product">Bank / Finance Product *</label><select id="product" required></select>
+ <div class="section-title">02. Personal Information</div>
  <div class="grid">
-  <div>
-   <label>Full Name *</label>
-   <input name="name" required placeholder="Enter full name">
-  </div>
-  <div>
-   <label>Mobile Number *</label>
-   <input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
-  </div>
-  <div>
-   <label>Email Address</label>
-   <input name="email" type="email" placeholder="Email address">
-  </div>
-  <div>
-   <label>Date of Birth *</label>
-   <input name="dob" type="date" required>
-  </div>
-  <div class="full">
-   <label>Current City *</label>
-   <input name="city" required placeholder="Enter city">
-  </div>
+ <div><label>Full Name *<input name="fullName" required maxlength="100"></label></div>
+ <div><label>Mobile Number *<input name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required></label></div>
+ <div><label>Email Address<input name="email" type="email" maxlength="150"></label></div>
+ <div><label>City<input name="city" maxlength="100"></label></div>
+ <div><label>State<input name="state" maxlength="100"></label></div>
+ <div><label>PIN Code<input name="pincode" pattern="[1-9][0-9]{5}" maxlength="6"></label></div>
  </div>
-
- <div class="section-title">02. Loan Requirements</div>
-
- <div class="grid">
-  <div>
-   <label>Loan Type *</label>
-   <select name="loan_type" required>
-    <option value="">Select loan type</option>
-    <option>Personal Loan</option>
-    <option>Home Loan</option>
-    <option>Business Loan</option>
-    <option>Vehicle Loan</option>
-    <option>Education Loan</option>
-    <option>Other</option>
-   </select>
-  </div>
-  <div>
-   <label>Required Loan Amount *</label>
-   <input name="loan_amount" type="number" min="1" required placeholder="Amount in ₹">
-  </div>
-  <div class="full">
-   <label>Preferred Bank / Finance Company</label>
-   <input name="preferred_partner" id="partner" placeholder="Selected partner (if applicable)">
-  </div>
- </div>
-
- <div class="section-title">03. Occupation Information</div>
-
- <label>Select Your Occupation *</label>
- <select id="occupation" name="occupation" required>
-  <option value="">Select occupation</option>
-  <option value="salaried">Salaried Employee</option>
-  <option value="self">Self Employed</option>
-  <option value="business">Business Owner</option>
-  <option value="student">Student</option>
-  <option value="professional">Professional</option>
-  <option value="retired">Retired</option>
- </select>
-
+ <div class="section-title">03. Employment Information</div>
+ <label>Employment Type *<select id="occupation" name="employmentType" required><option value="">Select</option><option>Salaried</option><option>Self Employed</option><option>Business Owner</option><option value="professional">Professional</option><option value="student">Student</option><option value="retired">Retired</option><option>Other</option></select></label>
  <div id="occupationFields" class="occupation-box hidden"></div>
-
- <div class="section-title">04. Basic Financial Information</div>
-
- <label>Income Proof Available?</label>
- <div class="radio-row">
-  <label><input type="radio" name="income_proof" value="Yes"> Yes</label>
-  <label><input type="radio" name="income_proof" value="No"> No</label>
-  <label><input type="radio" name="income_proof" value="Not sure"> Not Sure</label>
- </div>
-
- <label>Do you currently have any EMI?</label>
- <div class="radio-row">
-  <label><input type="radio" name="existing_emi" value="Yes"> Yes</label>
-  <label><input type="radio" name="existing_emi" value="No"> No</label>
- </div>
-
- <div class="section-title">05. Additional Information</div>
-
- <label>Anything else you would like to tell us?</label>
- <textarea name="message" rows="3" placeholder="Write additional information (optional)"></textarea>
-
- <div class="consent">
-  <input type="checkbox" required>
-  <span>I agree to be contacted by Jatav Finance regarding this application and accept the Privacy Policy.</span>
- </div>
-
- <button type="submit">Submit Application</button>
-
- <p class="note">
-  This is an initial application form, not a loan approval.
-  Do not enter PAN, Aadhaar, OTP, passwords or card details here.
- </p>
-
+ <div class="section-title">04. Loan Requirements</div>
+ <div class="grid"><div><label>Required Amount / Limit (₹)<input name="loanAmount" type="number" min="1" max="1000000000"></label></div><div><label>Purpose<input name="loanPurpose" maxlength="250"></label></div></div>
+ <label class="consent"><input name="consent" type="checkbox" required><span>I consent to Jatav Finance storing these details for application assistance and follow-up. I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. The selected partner handles the actual application.</span></label>
+ <button id="submitButton" type="submit">Save Test Application</button>
+ </fieldset>
+ <p id="result" role="status" aria-live="polite" style="margin-top:12px;overflow-wrap:anywhere"></p>
+ <a id="continueLink" hidden target="_blank" rel="noopener noreferrer">Continue to selected partner →</a>
+ <p class="note">Jatav Finance is a referral platform, not a lender. No loan approval is guaranteed. Do not enter PAN, Aadhaar, OTP or bank account details.</p>
  </form>
 </section>
 
@@ -362,105 +288,55 @@ footer a{color:#00c2d8;text-decoration:none}
 </footer>
 
 <script>
-const occupation = document.getElementById("occupation");
-const fields = document.getElementById("occupationFields");
-
+const API = 'https://jatav-finance-backend.onrender.com/api';
+const form = document.getElementById('applicationForm');
+const occupation = document.getElementById('occupation');
+const fields = document.getElementById('occupationFields');
+const product = document.getElementById('product');
+const result = document.getElementById('result');
+const button = document.getElementById('submitButton');
+const link = document.getElementById('continueLink');
+const field = (label,name,type='text',required=false) => `<label>${label}${required?' *':''}<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" max="1000000000"':type==='date'?'max="'+new Date().toISOString().slice(0,10)+'"':'maxlength="150"'}></label>`;
+const select = (label,name,options) => `<label>${label}<select name="${name}"><option value="">Select</option>${options.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+const self = field('Profession / Work Type','occupation','text',true)+field('Monthly Net Income (₹)','monthlyIncome','number',true)+field('Working Since','workingSince','date',true)+select('ITR Available?','itrAvailable',['Yes','No']);
+const other = field('Source of Income','incomeSource','text',true)+field('Monthly Income (₹)','monthlyIncome','number',true);
 const templates = {
- salaried: `
-  <h3>Salaried Employee Details</h3>
-  <div class="grid">
-   <div><label>Company / Employer Name *</label><input name="company" required></div>
-   <div><label>Job Designation</label><input name="designation"></div>
-   <div><label>Employment Type</label>
-    <select name="employment_type">
-     <option value="">Select</option>
-     <option>Permanent</option><option>Contract</option>
-     <option>Government</option><option>Private</option>
-    </select>
-   </div>
-   <div><label>Work Experience</label>
-    <select name="experience">
-     <option value="">Select</option>
-     <option>Less than 1 year</option><option>1–2 years</option>
-     <option>2–5 years</option><option>5–10 years</option><option>Above 10 years</option>
-    </select>
-   </div>
-   <div><label>Monthly In-hand Salary *</label><input name="monthly_income" type="number" min="0" required></div>
-   <div><label>Salary Account Bank</label><input name="salary_bank"></div>
-   <div class="full"><label>Office Location</label><input name="office_location"></div>
-  </div>`,
- self: `
-  <h3>Self Employed Details</h3>
-  <div class="grid">
-   <div><label>Profession / Work Type *</label><input name="profession" required></div>
-   <div><label>Business / Work Name</label><input name="business_name"></div>
-   <div><label>Work Experience</label><select name="experience">
-    <option value="">Select</option><option>Less than 1 year</option><option>1–2 years</option><option>2–5 years</option><option>5–10 years</option><option>Above 10 years</option>
-   </select></div>
-   <div><label>Monthly Income *</label><input name="monthly_income" type="number" min="0" required></div>
-   <div class="full"><label>Business / Work Location</label><input name="work_location"></div>
-  </div>`,
- business: `
-  <h3>Business Owner Details</h3>
-  <div class="grid">
-   <div><label>Business Name *</label><input name="business_name" required></div>
-   <div><label>Business Type</label><select name="business_type">
-    <option value="">Select</option><option>Proprietorship</option><option>Partnership</option><option>Private Limited</option><option>LLP</option><option>Other</option>
-   </select></div>
-   <div><label>Business Experience</label><select name="experience">
-    <option value="">Select</option><option>Less than 1 year</option><option>1–2 years</option><option>2–5 years</option><option>5–10 years</option><option>Above 10 years</option>
-   </select></div>
-   <div><label>Monthly Turnover</label><input name="turnover" type="number" min="0"></div>
-   <div><label>Monthly Profit / Income *</label><input name="monthly_income" type="number" min="0" required></div>
-   <div><label>Number of Employees</label><input name="employees" type="number" min="0"></div>
-  </div>`,
- student: `
-  <h3>Student Details</h3>
-  <div class="grid">
-   <div><label>College / University *</label><input name="college" required></div>
-   <div><label>Course / Degree *</label><input name="course" required></div>
-   <div><label>Current Year / Semester</label><input name="semester"></div>
-   <div><label>Education Type</label><select name="education_type">
-    <option value="">Select</option><option>Full Time</option><option>Part Time</option><option>Distance Learning</option>
-   </select></div>
-   <div><label>Co-applicant Available?</label><select name="coapplicant">
-    <option value="">Select</option><option>Yes</option><option>No</option>
-   </select></div>
-   <div><label>Co-applicant Monthly Income</label><input name="coapplicant_income" type="number" min="0"></div>
-  </div>`,
- professional: `
-  <h3>Professional Details</h3>
-  <div class="grid">
-   <div><label>Profession *</label><input name="profession" required placeholder="Doctor, CA, Lawyer etc."></div>
-   <div><label>Qualification</label><input name="qualification"></div>
-   <div><label>Practice Experience</label><select name="experience">
-    <option value="">Select</option><option>Less than 1 year</option><option>1–2 years</option><option>2–5 years</option><option>5–10 years</option><option>Above 10 years</option>
-   </select></div>
-   <div><label>Monthly Professional Income *</label><input name="monthly_income" type="number" min="0" required></div>
-   <div class="full"><label>Clinic / Workplace Name</label><input name="workplace"></div>
-  </div>`,
- retired: `
-  <h3>Retired Applicant Details</h3>
-  <div class="grid">
-   <div><label>Previous Occupation</label><input name="previous_occupation"></div>
-   <div><label>Previous Employment Type</label><select name="previous_employment">
-    <option value="">Select</option><option>Government</option><option>Private</option><option>Business</option><option>Other</option>
-   </select></div>
-   <div><label>Monthly Pension *</label><input name="pension" type="number" min="0" required></div>
-   <div><label>Other Monthly Income</label><input name="monthly_income" type="number" min="0"></div>
-  </div>`
+'Salaried':field('Company Name','companyName','text',true)+field('Designation','designation')+field('Monthly In-hand Salary (₹)','monthlySalary','number',true)+field('Joining Date','joiningDate','date',true)+select('Employment Sector','employmentSector',['Private','Government','Other'])+select('Salary Payment Mode','salaryPaymentMode',['Bank Transfer','Cash','Cheque']),
+'Self Employed':self, professional:self,
+'Business Owner':field('Business Name','businessName','text',true)+select('Business Type','businessType',['Proprietorship','Partnership','LLP','Private Limited','Other'])+field('Position (Owner / Director / Partner)','businessPosition','text',true)+field('Nature of Business','natureOfBusiness')+field('Established Since','businessStartDate','date',true)+field('Annual Turnover (₹)','annualTurnover','number')+field('Monthly Net Income (₹)','monthlyIncome','number',true)+select('GST Available?','gstAvailable',['Yes','No']),
+student:other, retired:other, Other:other
 };
-
-occupation.addEventListener("change", function(){
- const selected = this.value;
- fields.innerHTML = templates[selected] || "";
- fields.classList.toggle("hidden", !selected);
+occupation.addEventListener('change',()=>{fields.innerHTML=templates[occupation.value]||'';fields.classList.toggle('hidden',!occupation.value);});
+async function loadProducts(){
+ try {
+ const response=await fetch(API+'/products'); const data=await response.json();
+ if(!response.ok||!data.success||!Array.isArray(data.products))throw Error();
+ product.replaceChildren(new Option('Select an offer',''));
+ for(const item of data.products)product.add(new Option(item.name+' — '+item.category,item._id));
+ const id=new URLSearchParams(location.search).get('productId');
+ if(id&&data.products.some(x=>x._id===id))product.value=id;
+ if(!data.products.length){result.textContent='No active offers available.';return;}
+ document.getElementById('formFields').disabled=false;
+ }catch{result.textContent='Unable to load offers. Please refresh.';}
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(button.disabled)return;
+ const data=Object.fromEntries(new FormData(form));
+ data.productId=product.value;data.consent=form.elements.consent.checked;
+ if(data.employmentType==='professional')data.employmentType='Self Employed';
+ if(['student','retired'].includes(data.employmentType)){data.occupation=data.employmentType;data.employmentType='Other';}
+ for(const key of ['itrAvailable','gstAvailable'])if(data[key])data[key]=data[key]==='Yes';
+ for(const key of Object.keys(data))if(data[key]==='')delete data[key];
+ button.disabled=true;result.textContent='Saving test application…';
+ try{
+ const response=await fetch(API+'/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const saved=await response.json();if(!response.ok||!saved.success)throw Error(saved.message||'Unable to save');
+ result.textContent='Test application saved. Tracking ID: '+saved.applicationId;
+ document.getElementById('formFields').disabled=true;
+ try{const url=new URL(saved.referralLink);if(url.protocol==='https:'){link.href=url.href;link.hidden=false;}}catch{}
+ }catch(error){result.textContent=error.message||'Submission failed.';button.disabled=false;}
 });
-
-document.getElementById("applicationForm").addEventListener("submit", function(e){
- e.preventDefault();
- alert("This is a frontend demo. Your application has not been saved or sent yet. Backend connection is required.");
-});
+loadProducts();
 </script>
 
 </body>
