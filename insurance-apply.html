@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Application | Jatav Finance</title>
+  <meta name="description" content="Start your insurance application with Jatav Finance.">
+  <meta name="theme-color" content="#092342">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#092342;--cyan:#00c2d8;--gold:#d9b66f;--bg:#f3f7fb;--text:#34445a;--muted:#718096;--border:#e4ebf2}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    a{text-decoration:none}
+    header{background:var(--navy);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--cyan);border-radius:12px;color:var(--cyan);font-weight:800}
+    .brand-name{font-size:20px;font-weight:800;line-height:1.2}.brand-name span{color:var(--cyan)}
+    .brand small{display:block;font-size:9px;letter-spacing:1px;color:#d7e4ef}
+    .back{color:var(--cyan);font-size:13px;font-weight:600}
+    .hero{background:linear-gradient(110deg,#06182d,#093756);color:white;text-align:center;padding:48px 18px}
+    .hero span{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:2px}
+    .hero h1{font-size:clamp(27px,4vw,40px);margin:8px 0}
+    .hero p{font-size:13px;color:#dce8f1}
+    .wrap{width:min(850px,92%);margin:35px auto 55px}
+    .form-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px #0923420b}
+    .form-card h2{color:var(--navy);font-size:21px;margin-bottom:5px}
+    .sub{color:var(--muted);font-size:12px;margin-bottom:24px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:600;color:var(--navy)}
+    input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d8e2ec;border-radius:8px;font:13px 'Poppins',sans-serif;color:var(--text);background:#fff;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00c2d815}
+    textarea{min-height:100px;resize:vertical}
+    .section-title{grid-column:1/-1;color:#008fa2;font-size:11px;font-weight:700;letter-spacing:1.3px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:8px}
+    .hidden{display:none!important}
+    .consent{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:var(--muted);margin:20px 0}
+    .consent input{width:auto;margin-top:4px}
+    button{border:0;background:var(--cyan);color:var(--navy);padding:13px 22px;border-radius:8px;font:700 13px 'Poppins',sans-serif;cursor:pointer}
+    button:hover{background:var(--navy);color:#fff}
+    .notice{margin-top:18px;background:#fffaf0;border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;color:#665638;font-size:11px}
+    footer{background:var(--navy);color:#d1dfeb;text-align:center;padding:25px 15px;font-size:11px}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.field.full,.section-title{grid-column:auto}.hero{padding:38px 16px}}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">JT</span><span><span class="brand-name">JATAV <span>FINANCE</span></span><small>A BRAND OF JATAV TECHNOLOGIES</small></span></a>
+  <a class="back" href="insurance.html">← Back to Insurance</a>
+</header>
+<section class="hero">
+  <span>PROTECT WHAT MATTERS</span>
+  <h1>Insurance Application</h1>
+  <p>Share your details and our team can review your insurance requirement.</p>
+</section>
+<main class="wrap">
+  <form class="form-card" id="insuranceForm">
+    <h2>Tell us what protection you need</h2>
+    <p class="sub">Fields marked * are required.</p>
+    <div class="grid">
+      <div class="section-title">PERSONAL DETAILS</div>
+      <div class="field"><label for="name">Full Name *</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></div>
+      <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div>
+      <div class="section-title">INSURANCE REQUIREMENT</div>
+      <div class="field full"><label for="insuranceType">Insurance Type *</label>
+        <select id="insuranceType" name="insuranceType" required>
+          <option value="">Select insurance type</option>
+          <option>Health Insurance</option><option>Life Insurance</option><option>Motor Insurance</option><option>Term Insurance</option>
+        </select>
+      </div>
+      <div id="healthFields" class="field full hidden">
+        <label for="members">Who needs health cover?</label>
+        <select id="members" name="members"><option value="">Select</option><option>Self</option><option>Self and spouse</option><option>Family</option><option>Parents</option></select>
+      </div>
+      <div id="lifeFields" class="field hidden">
+        <label for="lifeCover">Preferred life cover (optional)</label>
+        <select id="lifeCover" name="lifeCover"><option value="">Select</option><option>₹5–10 lakh</option><option>₹10–25 lakh</option><option>₹25–50 lakh</option><option>Not sure yet</option></select>
+      </div>
+      <div id="termFields" class="field hidden">
+        <label for="termCover">Preferred term cover (optional)</label>
+        <select id="termCover" name="termCover"><option value="">Select</option><option>₹25–50 lakh</option><option>₹50 lakh–1 crore</option><option>₹1–2 crore</option><option>Not sure yet</option></select>
+      </div>
+      <div id="motorFields" class="field full hidden">
+        <label for="vehicle">Vehicle Type</label>
+        <select id="vehicle" name="vehicle"><option value="">Select</option><option>Car</option><option>Two-wheeler</option><option>Commercial vehicle</option></select>
+      </div>
+      <div class="field full"><label for="details">Additional Details</label><textarea id="details" name="details" placeholder="Tell us about your requirement (optional)"></textarea></div>
+    </div>
+    <label class="consent"><input type="checkbox" required> I agree that Jatav Finance may contact me regarding this insurance request. *</label>
+    <button type="submit">Submit Insurance Application →</button>
+    <div class="notice"><strong>Important:</strong> This is an initial request form, not an insurance policy or approval. Coverage, premium, underwriting and issuance are decided by the insurer under its terms. This demo form does not currently save or transmit your information.</div>
+  </form>
+</main>
+<footer>© 2026 Jatav Finance. A venture of Jatav Technologies.</footer>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const typeSelect = document.getElementById('insuranceType');
+  const product = params.get('product') || '';
+  const allowed = ['Health Insurance','Life Insurance','Motor Insurance','Term Insurance'];
+  if (allowed.includes(product)) typeSelect.value = product;
+
+  const groups = {
+    'Health Insurance': document.getElementById('healthFields'),
+    'Life Insurance': document.getElementById('lifeFields'),
+    'Motor Insurance': document.getElementById('motorFields'),
+    'Term Insurance': document.getElementById('termFields')
+  };
+  function updateFields(){
+    Object.entries(groups).forEach(([name, el]) => el.classList.toggle('hidden', typeSelect.value !== name));
+  }
+  typeSelect.addEventListener('change', updateFields);
+  updateFields();
+
+  document.getElementById('insuranceForm').addEventListener('submit', function(event){
+    event.preventDefault();
+    alert('Thank you. The insurance form demo is working, but your details have not been saved or sent yet.');
+    this.reset();
+    typeSelect.value = product && allowed.includes(product) ? product : '';
+    updateFields();
+  });
+</script>
+</body>
+</html>
