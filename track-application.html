@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Track Application | Jatav Finance</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #092342;
+}
+
+header {
+  background: #092342;
+  color: #d9b66f;
+  padding: 22px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header strong {
+  font-size: 23px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  background: linear-gradient(135deg,#092342,#174878);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.hero h1 {
+  margin: 0 0 15px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 28px;
+  box-shadow: 0 8px 30px #0923420d;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button, .support {
+  display: block;
+  width: 100%;
+  background: #092342;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.notice {
+  background: #fff8e8;
+  border: 1px solid #d9b66f;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.status-box {
+  padding: 16px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  background: #092342;
+  color: white;
+  padding: 25px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>JT | JATAV FINANCE</strong>
+  <a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+  <h1>Track Your Application</h1>
+  <p>Stay informed about your finance application.</p>
+</section>
+
+<main class="container">
+
+  <section class="card">
+
+    <h2>Application Tracking</h2>
+
+    <div class="notice">
+      Tracking portal is currently in preview mode.
+      Secure mobile verification is not yet available.
+      Please do not enter real customer information.
+    </div>
+
+    <form id="trackingForm">
+
+      <label for="applicationId">
+        Application Tracking ID
+      </label>
+
+      <input id="applicationId"
+        placeholder="Enter your JF Tracking ID"
+        disabled>
+
+      <label for="mobile">
+        Registered Mobile Number
+      </label>
+
+      <input id="mobile"
+        type="tel"
+        maxlength="10"
+        placeholder="Enter registered mobile number"
+        disabled>
+
+      <button type="button" id="previewButton">
+        View Demo Status
+      </button>
+
+    </form>
+
+  </section>
+
+  <section class="card" id="result" hidden>
+
+    <h2>Application Status</h2>
+
+    <p class="muted">
+      Demonstration only — not a real application.
+    </p>
+
+    <div class="status-box">
+      <strong>Tracking ID</strong>
+      <p>JF-DEMO-001</p>
+    </div>
+
+    <div class="status-box">
+      <strong>Jatav Finance Service Status</strong>
+      <p>Application Received</p>
+    </div>
+
+    <div class="status-box">
+      <strong>Bank / NBFC Status</strong>
+      <p>Not Available</p>
+    </div>
+
+    <div class="status-box">
+      <strong>Last Status Update</strong>
+      <p>Awaiting verified partner information</p>
+    </div>
+
+    <p class="muted">
+      Loan approval, rejection and disbursement
+      decisions are made solely by the respective
+      Bank or NBFC. Jatav Finance provides
+      referral and application assistance.
+    </p>
+
+  </section>
+
+  <section class="card">
+    <h2>Need Assistance?</h2>
+
+    <p class="muted">
+      Contact our support team for assistance
+      regarding your finance application.
+    </p>
+
+    <a class="support" href="contact.html">
+      Contact Customer Support
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Jatav Finance
+  <br><br>
+  Jatav Technologies
+  <br><br>
+  Finance Referral & Assistance Platform
+</footer>
+
+<script>
+
+document.getElementById("previewButton")
+  .addEventListener("click", function () {
+
+    const result = document.getElementById("result");
+
+    result.hidden = false;
+
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
+
+</script>
+
+</body>
+</html>
