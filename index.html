@@ -339,6 +339,7 @@ nav a{font-size:14px;padding:5px 0}
 @keyframes popupIn{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 
 .emi-pro{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #dce6ef;border-radius:20px;overflow:hidden;background:white;box-shadow:0 14px 40px #09234212}.emi-controls,.emi-summary{padding:clamp(20px,4vw,36px);min-width:0}.emi-controls h3{color:#092342;margin-bottom:24px}.emi-controls .calc-field{position:relative;margin-bottom:24px}.emi-controls .calc-field label{padding-right:125px;min-height:36px;align-items:center}.emi-number{position:absolute;right:0;top:0;width:120px;padding:8px;border:1px solid #cbd8e4;border-radius:8px;text-align:right;font:inherit;font-size:13px;color:#092342;background:#f5f9fc}.emi-limits{display:flex;justify-content:space-between;font-size:11px;color:#64748b}.emi-reset{background:white;border:1px solid #cbd8e4;border-radius:8px;padding:9px 15px;color:#092342;cursor:pointer}.emi-summary{background:#f1f6fb;display:flex;flex-direction:column;gap:20px}.emi-monthly{background:#092342;color:white;border-radius:12px;padding:20px}.emi-monthly span{font-size:11px;letter-spacing:1px;color:#c9d9e8}.emi-monthly h3{font-size:clamp(28px,4vw,40px);color:#e4c17b;margin:5px 0}.emi-monthly small{font-size:12px;color:#dce7f1}.emi-breakdown{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.emi-donut{width:125px;height:125px;flex:none;border-radius:50%;background:conic-gradient(#008fa2 75%,#d9b66f 0);display:grid;place-items:center}.emi-donut div{width:91px;height:91px;border-radius:50%;background:#f1f6fb;display:grid;place-content:center;text-align:center;font-size:11px;color:#475569}.emi-legend{flex:1;min-width:140px}.emi-legend div{margin:10px 0}.emi-legend span{display:block;font-size:12px;color:#475569}.emi-legend strong{font-size:17px;color:#092342}.emi-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#008fa2;margin-right:6px}.emi-legend i.interest{background:#d9b66f}.emi-total{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #cbd8e4;padding-top:16px;color:#092342;font-size:14px}.emi-cta{display:block;text-align:center;background:#092342;color:white!important;border-radius:8px;padding:12px;text-decoration:none;font-weight:600}.emi-disclaimer{font-size:11px;color:#64748b;margin-top:14px;text-align:center}@media(max-width:760px){.emi-pro{grid-template-columns:1fr}}
+.emi-entry{margin-bottom:20px}.emi-entry label{display:block;font-size:13px;font-weight:600;color:#092342;margin-bottom:8px}.emi-entry input,.emi-entry select{width:100%;min-width:0;border:1px solid #cbd8e4;border-radius:9px;padding:13px;font:inherit;font-size:15px;background:#f8fafc;color:#092342}.emi-entry input:focus,.emi-entry select:focus{outline:2px solid #008fa2;outline-offset:1px}.emi-tenure{display:grid;grid-template-columns:1fr 115px;gap:10px}.emi-actions{display:flex;gap:10px}.emi-calculate{flex:1;background:#092342;color:white;border:0;border-radius:9px;padding:13px;font:inherit;font-weight:700;cursor:pointer}.emi-actions .emi-reset{padding:12px 20px}
 </style>
 </head>
 
@@ -555,12 +556,14 @@ nav a{font-size:14px;padding:5px 0}
 <div class="section-heading"><span class="tag">FINANCIAL PLANNING</span><h2>Loan EMI Calculator</h2><p>Plan your monthly repayments and understand the total cost of borrowing.</p></div>
 <div class="emi-pro">
 <div class="emi-controls">
-<h3>Customize your loan</h3>
-<div class="calc-field"><label for="loanAmount">Loan amount (₹)</label><input class="emi-number" type="number" id="amountNumber" aria-label="Loan amount in rupees" min="50000" max="5000000" step="10000" value="500000"><input type="range" id="loanAmount" aria-label="Loan amount slider" min="50000" max="5000000" step="10000" value="500000"><div class="emi-limits"><span>₹50,000</span><span>₹50 lakh</span></div></div>
-<div class="calc-field"><label for="interestRate">Annual interest rate (%)</label><input class="emi-number" type="number" id="rateNumber" aria-label="Annual interest rate" min="0" max="30" step="0.1" value="12"><input type="range" id="interestRate" aria-label="Interest rate slider" min="0" max="30" step="0.1" value="12"><div class="emi-limits"><span>0%</span><span>30%</span></div></div>
-<div class="calc-field"><label for="loanTenure">Loan tenure (months)</label><input class="emi-number" type="number" id="tenureNumber" aria-label="Loan tenure in months" min="1" max="360" step="1" value="60"><input type="range" id="loanTenure" aria-label="Loan tenure slider" min="1" max="360" step="1" value="60"><div class="emi-limits"><span>1 month</span><span>30 years</span></div></div>
-<button type="button" id="emiReset" class="emi-reset">Reset calculator</button>
-</div>
+<h3>Enter your loan details</h3>
+<form id="emiForm">
+<div class="emi-entry"><label for="amountNumber">Loan amount (₹)</label><input id="amountNumber" type="number" inputmode="numeric" min="1" max="1000000000" step="1" required value="500000"></div>
+<div class="emi-entry"><label for="rateNumber">Annual interest rate (%)</label><input id="rateNumber" type="number" inputmode="decimal" min="0" max="100" step="0.01" required value="12"></div>
+<div class="emi-entry"><label for="tenureNumber">Loan tenure</label><div class="emi-tenure"><input id="tenureNumber" type="number" min="1" max="30" step="1" required value="5"><select id="tenureUnit" aria-label="Tenure unit"><option value="12">Years</option><option value="1">Months</option></select></div></div>
+<div class="emi-actions"><button type="submit" class="emi-calculate">Calculate EMI</button><button type="reset" class="emi-reset">Reset</button></div>
+<p id="emiError" role="status" style="font-size:12px;color:#a12626;margin-top:10px"></p>
+</form></div>
 <div class="emi-summary">
 <div class="emi-monthly"><span>ESTIMATED MONTHLY EMI</span><h3 id="emiResult" aria-live="polite">₹11,122</h3><small id="emiPeriod">60 monthly instalments</small></div>
 <div class="emi-breakdown"><div id="emiDonut" class="emi-donut" aria-hidden="true"><div>Loan<br>breakdown</div></div><div class="emi-legend"><div><span><i></i>Principal amount</span><strong id="emiPrincipal">₹5,00,000</strong></div><div><span><i class="interest"></i>Total interest</span><strong id="emiInterest">₹1,67,333</strong></div></div></div>
@@ -821,26 +824,25 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 /* EMI CALCULATOR */
 (function(){
-const pairs=[["loanAmount","amountNumber"],["interestRate","rateNumber"],["loanTenure","tenureNumber"]].map(ids=>ids.map(id=>document.getElementById(id)));
+const $=id=>document.getElementById(id);
+const form=$("emiForm"),amount=$("amountNumber"),rate=$("rateNumber"),tenure=$("tenureNumber"),unit=$("tenureUnit");
 const money=v=>"₹"+Math.round(v).toLocaleString("en-IN");
 function calculate(){
-const [p,annual,n]=pairs.map(([r])=>Number(r.value));
-const rate=annual/1200;
-const emi=rate===0?p/n:p*rate/(-Math.expm1(-n*Math.log1p(rate)));
-const total=emi*n,interest=Math.max(0,total-p);
-document.getElementById("emiResult").textContent=money(emi);
-document.getElementById("emiPeriod").textContent=n+" monthly instalments";
-document.getElementById("emiPrincipal").textContent=money(p);
-document.getElementById("emiInterest").textContent=money(interest);
-document.getElementById("emiTotal").textContent=money(total);
-document.getElementById("emiDonut").style.background="conic-gradient(#008fa2 "+(p/total*100)+"%, #d9b66f 0)";
+const p=Number(amount.value),annual=Number(rate.value),n=Number(tenure.value)*Number(unit.value);
+if(!form.checkValidity()||!Number.isInteger(n)||n<1||n>360||p<=0){$("emiError").textContent="Enter valid loan details.";return;}
+$("emiError").textContent="";
+const i=annual/1200,e=i===0?p/n:p*i/(-Math.expm1(-n*Math.log1p(i))),total=e*n;
+$("emiResult").textContent=money(e);
+$("emiPeriod").textContent=n+" monthly instalments";
+$("emiPrincipal").textContent=money(p);
+$("emiInterest").textContent=money(Math.max(0,total-p));
+$("emiTotal").textContent=money(total);
+$("emiDonut").style.background="conic-gradient(#008fa2 "+(p/total*100)+"%, #d9b66f 0)";
 }
-pairs.forEach(([range,num])=>{
-range.addEventListener("input",()=>{num.value=range.value;calculate()});
-num.addEventListener("input",()=>{if(num.value!==""&&num.validity.valid){range.value=num.value;calculate()}});
-num.addEventListener("change",()=>{range.value=num.value===""?range.value:Math.max(Number(range.min),Math.min(Number(range.max),Number(num.value)));num.value=range.value;calculate()});
-});
-document.getElementById("emiReset").addEventListener("click",()=>{pairs.forEach(([r,n],i)=>{r.value=[500000,12,60][i];n.value=r.value});calculate()});
+unit.addEventListener("change",()=>{tenure.max=unit.value==="12"?30:360;tenure.value=unit.value==="12"?5:60;calculate()});
+form.addEventListener("submit",e=>{e.preventDefault();calculate()});
+form.addEventListener("input",()=>{if(form.checkValidity())calculate();else{$("emiError").textContent="Enter valid loan details to calculate.";["emiResult","emiPrincipal","emiInterest","emiTotal"].forEach(id=>$(id).textContent="—");$("emiPeriod").textContent="";$("emiDonut").style.background="#cbd8e4";}});
+form.addEventListener("reset",()=>{setTimeout(()=>{tenure.max=30;calculate()},0)});
 calculate();
 })();
 
