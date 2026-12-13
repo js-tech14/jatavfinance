@@ -471,6 +471,8 @@ footer a:hover { color: var(--cyan); }
 
   .footer-grid { gap: 25px; }
 }
+/* Corporate About Us */
+body{background:#fff;color:#24364b;font-family:Arial,Helvetica,sans-serif}header{background:#fff;border-bottom:1px solid #e0e8ef;box-shadow:none}header .brand{color:#102b46}header .brand span{color:#087e91}header nav a{color:#24364b;font-size:13px}header nav .nav-btn{background:#123c60;color:white}.about-top{background:#102b46;color:#e1edf6;padding:8px max(5%,calc((100% - 1180px)/2));display:flex;justify-content:space-between;font-size:11px;gap:12px}.about-top a{color:white}.about-hero{background:linear-gradient(110deg,#f5f9fc,#e1edf4)}.about-hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:53% 47%;min-height:340px;align-items:stretch;padding:0 24px}.about-copy{padding:36px 22px 36px 0}.about-breadcrumb{font-size:11px;color:#64748b;margin-bottom:25px}.about-breadcrumb a{color:#176b88}.about-copy .eyebrow{font-size:11px;letter-spacing:1.5px;color:#176b88}.about-copy h1{font-size:clamp(32px,4vw,52px);line-height:1.12;letter-spacing:-1.5px;color:#102b46;margin:12px 0}.about-copy h1 span{color:#176b88}.about-copy p{font-size:14px;line-height:1.7;max-width:420px;margin-bottom:22px}.about-photo{background:linear-gradient(90deg,#eaf2f7,transparent 25%),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85') center/cover no-repeat}.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);background:#102b46;color:white;padding:18px max(5%,calc((100% - 1180px)/2));gap:15px}.about-pillars div{display:flex;flex-direction:column;gap:5px;border-right:1px solid #ffffff30;padding-left:14px}.about-pillars div:last-child{border:0}.about-pillars strong{font-size:15px}.about-pillars span{font-size:11px;color:#d4e4f0}.section{padding:44px 24px}.section-heading{margin-bottom:25px}.section-heading h2,.intro-content h2{font-size:28px;color:#102b46;letter-spacing:-.5px}.section-heading small,.intro-content small{color:#176b88}.intro{max-width:1130px;margin:auto;gap:35px}.intro-image img{max-height:300px;object-fit:cover}.intro-content p,.mv-card p,.why-card p,.service-content p{font-size:14px;line-height:1.7;color:#526477}.mv-section,.why-section{background:#f1f6fa}.mv-card,.why-card,.service-card{border:1px solid #dce6ef;border-radius:9px;box-shadow:none}.mv-icon,.number{color:#176b88}.service-card img{height:150px;object-fit:cover}.service-link{color:#176b88}.about-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:auto}.about-steps article{border-top:3px solid #176b88;background:#f5f8fb;padding:20px;border-radius:0 0 8px 8px}.about-steps b{color:#176b88;font-size:22px}.about-steps h3{margin:9px 0;color:#102b46}.about-steps p,.about-disclosure{font-size:13px;line-height:1.6;color:#526477}.about-disclosure{max-width:1100px;margin:22px auto 0;padding:12px 16px;border:1px solid #dce6ef;border-radius:6px}.cta{background:#e7f0f6;color:#102b46;padding:35px 20px}.cta h2,.cta p{color:#102b46}.btn-primary{background:#123c60;color:#fff}footer{background:#0a2037}@media(max-width:760px){.about-hero-inner{grid-template-columns:1fr}.about-copy{padding:25px 0}.about-photo{min-height:200px}.about-pillars{gap:6px;padding:14px 10px}.about-pillars div{padding-left:5px}.about-pillars strong{font-size:12px}.about-pillars span{font-size:10px}.about-steps{grid-template-columns:1fr}.section{padding:30px 18px}}
 </style>
 </head>
 
@@ -489,24 +491,9 @@ footer a:hover { color: var(--cyan); }
   </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">A Venture of Jatav Technologies</div>
-    <h1>Building a Better <span>Financial Future</span></h1>
-    <p>
-      Your journey towards better financial choices starts here.
-      Explore finance and insurance options with clear information
-      and customer-focused assistance.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="finance.html" class="btn btn-primary">Explore Finance</a>
-      <a href="insurance.html" class="btn btn-outline">Explore Insurance</a>
-    </div>
-  </div>
-</section>
-
+<div class="about-top"><span>The Powered by Jatav Technologies</span><a href="contact.html">Customer Support →</a></div>
+<section class="about-hero"><div class="about-hero-inner"><div class="about-copy"><div class="about-breadcrumb"><a href="index.html">Home</a> / About Us</div><div class="eyebrow">OUR COMPANY · OUR PURPOSE</div><h1>Better choices.<br><span>Brighter futures.</span></h1><p>Making finance and insurance easier to explore, understand and navigate.</p><a href="contact.html" class="btn btn-primary">Connect with us →</a></div><div class="about-photo" role="img" aria-label="Illustrative photograph of business professionals collaborating"></div></div></section>
+<div class="about-pillars"><div><strong>Clarity</strong><span>Information that makes sense</span></div><div><strong>Convenience</strong><span>Digital-first product exploration</span></div><div><strong>Customer focus</strong><span>Assistance at every step</span></div></div>
 <!-- WHO WE ARE -->
 <section class="section">
   <div class="intro">
@@ -514,16 +501,15 @@ footer a:hover { color: var(--cyan); }
       <img
         src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
         alt="Professional team working together">
-      <div class="image-label">Jatav Technologies</div>
+      <div class="image-label">Our approach: clarity and collaboration</div>
     </div>
 
     <div class="intro-content">
       <small>WHO WE ARE</small>
-      <h2>Welcome to Jatav Finance</h2>
+      <h2>Financial choices, made simpler.</h2>
 
       <p>
-        Jatav Finance is a customer-focused finance and insurance
-        assistance platform operated under Jatav Technologies.
+        Jatav Finance, powered by Jatav Technologies, is a digital platform focused on finance and insurance assistance. Our purpose is to help customers navigate financial choices with greater clarity.
       </p>
 
       <p>
@@ -676,6 +662,7 @@ footer a:hover { color: var(--cyan); }
   </div>
 </section>
 
+<section class="section about-process"><div class="section-heading"><small>HOW WE HELP</small><h2>Three steps toward informed decisions</h2></div><div class="about-steps"><article><b>01</b><h3>Explore</h3><p>Discover relevant finance and insurance categories.</p></article><article><b>02</b><h3>Understand</h3><p>Review product information, eligibility and applicable terms.</p></article><article><b>03</b><h3>Connect</h3><p>Contact our team for assistance with next steps.</p></article></div><p class="about-disclosure">Jatav Finance provides product information and assistance. It is not a bank, lender or insurer. Product approval, pricing and coverage are determined by the respective provider.</p></section>
 <!-- CTA -->
 <section class="cta">
   <h2>Let's Explore Your Options Together</h2>
@@ -719,7 +706,7 @@ footer a:hover { color: var(--cyan); }
   </div>
 
   <div class="footer-bottom">
-    © 2026 Jatav Finance | A Venture of Jatav Technologies
+    © 2026 Jatav Finance | The Powered by Jatav Technologies
   </div>
 </footer>
 
