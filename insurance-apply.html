@@ -54,13 +54,13 @@
 <section class="hero">
   <span>PROTECT WHAT MATTERS</span>
   <h1>Insurance Application</h1>
-  <p>Share your details and our team can review your insurance requirement.</p>
+  <p>Online insurance requests will be available once submission services are enabled.</p>
 </section>
 <main class="wrap">
   <form class="form-card" id="insuranceForm">
     <h2>Tell us what protection you need</h2>
     <p class="sub">Fields marked * are required.</p>
-    <div class="grid">
+    <fieldset disabled style="border:0;min-width:0"><div class="grid">
       <div class="section-title">PERSONAL DETAILS</div>
       <div class="field"><label for="name">Full Name *</label><input id="name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></div>
@@ -92,8 +92,8 @@
       <div class="field full"><label for="details">Additional Details</label><textarea id="details" name="details" placeholder="Tell us about your requirement (optional)"></textarea></div>
     </div>
     <label class="consent"><input type="checkbox" required> I agree that Jatav Finance may contact me regarding this insurance request. *</label>
-    <button type="submit">Submit Insurance Application →</button>
-    <div class="notice"><strong>Important:</strong> This is an initial request form, not an insurance policy or approval. Coverage, premium, underwriting and issuance are decided by the insurer under its terms. This demo form does not currently save or transmit your information.</div>
+    <button type="submit">Submit Insurance Application →</button></fieldset>
+    <div class="notice"><strong>Important:</strong> This is an initial request form, not an insurance policy or approval. Coverage, premium, underwriting and issuance are decided by the insurer under its terms. Online submissions are currently unavailable. Please contact our team for assistance.</div>
   </form>
 </main>
 <footer>© 2026 Jatav Finance. A venture of Jatav Technologies.</footer>
@@ -118,7 +118,7 @@
 
   document.getElementById('insuranceForm').addEventListener('submit', function(event){
     event.preventDefault();
-    alert('Thank you. The insurance form demo is working, but your details have not been saved or sent yet.');
+    alert('Online submissions are currently unavailable. No information has been saved or sent.');
     this.reset();
     typeSelect.value = product && allowed.includes(product) ? product : '';
     updateFields();
