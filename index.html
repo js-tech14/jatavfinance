@@ -338,6 +338,7 @@ nav a{font-size:14px;padding:5px 0}
 .popup-card small{display:block;color:#b58d43;margin-top:20px;letter-spacing:2px}
 @keyframes popupIn{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 
+.emi-pro{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #dce6ef;border-radius:20px;overflow:hidden;background:white;box-shadow:0 14px 40px #09234212}.emi-controls,.emi-summary{padding:clamp(20px,4vw,36px);min-width:0}.emi-controls h3{color:#092342;margin-bottom:24px}.emi-controls .calc-field{position:relative;margin-bottom:24px}.emi-controls .calc-field label{padding-right:125px;min-height:36px;align-items:center}.emi-number{position:absolute;right:0;top:0;width:120px;padding:8px;border:1px solid #cbd8e4;border-radius:8px;text-align:right;font:inherit;font-size:13px;color:#092342;background:#f5f9fc}.emi-limits{display:flex;justify-content:space-between;font-size:11px;color:#64748b}.emi-reset{background:white;border:1px solid #cbd8e4;border-radius:8px;padding:9px 15px;color:#092342;cursor:pointer}.emi-summary{background:#f1f6fb;display:flex;flex-direction:column;gap:20px}.emi-monthly{background:#092342;color:white;border-radius:12px;padding:20px}.emi-monthly span{font-size:11px;letter-spacing:1px;color:#c9d9e8}.emi-monthly h3{font-size:clamp(28px,4vw,40px);color:#e4c17b;margin:5px 0}.emi-monthly small{font-size:12px;color:#dce7f1}.emi-breakdown{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.emi-donut{width:125px;height:125px;flex:none;border-radius:50%;background:conic-gradient(#008fa2 75%,#d9b66f 0);display:grid;place-items:center}.emi-donut div{width:91px;height:91px;border-radius:50%;background:#f1f6fb;display:grid;place-content:center;text-align:center;font-size:11px;color:#475569}.emi-legend{flex:1;min-width:140px}.emi-legend div{margin:10px 0}.emi-legend span{display:block;font-size:12px;color:#475569}.emi-legend strong{font-size:17px;color:#092342}.emi-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#008fa2;margin-right:6px}.emi-legend i.interest{background:#d9b66f}.emi-total{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #cbd8e4;padding-top:16px;color:#092342;font-size:14px}.emi-cta{display:block;text-align:center;background:#092342;color:white!important;border-radius:8px;padding:12px;text-decoration:none;font-weight:600}.emi-disclaimer{font-size:11px;color:#64748b;margin-top:14px;text-align:center}@media(max-width:760px){.emi-pro{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -550,34 +551,24 @@ nav a{font-size:14px;padding:5px 0}
 </section>
 
 <section class="section" id="calculator">
-<div class="container calculator-wrap">
-<div class="calculator-info">
-<span class="tag">PLAN YOUR BUDGET</span>
-<h2>Personal Loan EMI Calculator</h2>
-<p>Estimate your monthly loan instalment by adjusting the loan amount, interest rate and repayment period. This is an illustrative calculator, not a loan offer or approval.</p>
+<div class="container">
+<div class="section-heading"><span class="tag">FINANCIAL PLANNING</span><h2>Loan EMI Calculator</h2><p>Plan your monthly repayments and understand the total cost of borrowing.</p></div>
+<div class="emi-pro">
+<div class="emi-controls">
+<h3>Customize your loan</h3>
+<div class="calc-field"><label for="loanAmount">Loan amount (₹)</label><input class="emi-number" type="number" id="amountNumber" aria-label="Loan amount in rupees" min="50000" max="5000000" step="10000" value="500000"><input type="range" id="loanAmount" aria-label="Loan amount slider" min="50000" max="5000000" step="10000" value="500000"><div class="emi-limits"><span>₹50,000</span><span>₹50 lakh</span></div></div>
+<div class="calc-field"><label for="interestRate">Annual interest rate (%)</label><input class="emi-number" type="number" id="rateNumber" aria-label="Annual interest rate" min="0" max="30" step="0.1" value="12"><input type="range" id="interestRate" aria-label="Interest rate slider" min="0" max="30" step="0.1" value="12"><div class="emi-limits"><span>0%</span><span>30%</span></div></div>
+<div class="calc-field"><label for="loanTenure">Loan tenure (months)</label><input class="emi-number" type="number" id="tenureNumber" aria-label="Loan tenure in months" min="1" max="360" step="1" value="60"><input type="range" id="loanTenure" aria-label="Loan tenure slider" min="1" max="360" step="1" value="60"><div class="emi-limits"><span>1 month</span><span>30 years</span></div></div>
+<button type="button" id="emiReset" class="emi-reset">Reset calculator</button>
 </div>
-
-<div class="calculator">
-<div class="calc-field">
-<label>Loan Amount <span class="calc-value" id="amountLabel">₹5,00,000</span></label>
-<input type="range" id="loanAmount" min="50000" max="5000000" step="10000" value="500000">
-</div>
-<div class="calc-field">
-<label>Annual Interest Rate <span class="calc-value" id="rateLabel">12%</span></label>
-<input type="range" id="interestRate" min="5" max="30" step="0.5" value="12">
-</div>
-<div class="calc-field">
-<label>Loan Tenure <span class="calc-value" id="tenureLabel">5 Years</span></label>
-<input type="range" id="loanTenure" min="1" max="30" step="1" value="5">
-</div>
-<div class="calc-result">
-<span>Estimated Monthly EMI</span>
-<h3 id="emiResult">₹11,122</h3>
-<p id="totalResult">Total payment: ₹6,67,320<br>Interest amount: ₹1,67,320</p>
-</div>
-</div>
-</div>
-</section>
+<div class="emi-summary">
+<div class="emi-monthly"><span>ESTIMATED MONTHLY EMI</span><h3 id="emiResult" aria-live="polite">₹11,122</h3><small id="emiPeriod">60 monthly instalments</small></div>
+<div class="emi-breakdown"><div id="emiDonut" class="emi-donut" aria-hidden="true"><div>Loan<br>breakdown</div></div><div class="emi-legend"><div><span><i></i>Principal amount</span><strong id="emiPrincipal">₹5,00,000</strong></div><div><span><i class="interest"></i>Total interest</span><strong id="emiInterest">₹1,67,333</strong></div></div></div>
+<div class="emi-total"><span>Total repayment</span><strong id="emiTotal">₹6,67,333</strong></div>
+<a class="emi-cta" href="contact.html">Enquire about a loan →</a>
+</div></div>
+<p class="emi-disclaimer">Indicative reducing-balance calculation only. Excludes fees, taxes and other charges. Actual rates and eligibility depend on the lender.</p>
+</div></section>
 
 <section class="section section-light">
 <div class="container">
@@ -829,45 +820,29 @@ navLinks.classList.remove("open");
 document.getElementById("year").textContent=new Date().getFullYear();
 
 /* EMI CALCULATOR */
-const amountInput=document.getElementById("loanAmount");
-const rateInput=document.getElementById("interestRate");
-const tenureInput=document.getElementById("loanTenure");
-
-function formatINR(value){
-return "₹"+Math.round(value).toLocaleString("en-IN");
+(function(){
+const pairs=[["loanAmount","amountNumber"],["interestRate","rateNumber"],["loanTenure","tenureNumber"]].map(ids=>ids.map(id=>document.getElementById(id)));
+const money=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+function calculate(){
+const [p,annual,n]=pairs.map(([r])=>Number(r.value));
+const rate=annual/1200;
+const emi=rate===0?p/n:p*rate/(-Math.expm1(-n*Math.log1p(rate)));
+const total=emi*n,interest=Math.max(0,total-p);
+document.getElementById("emiResult").textContent=money(emi);
+document.getElementById("emiPeriod").textContent=n+" monthly instalments";
+document.getElementById("emiPrincipal").textContent=money(p);
+document.getElementById("emiInterest").textContent=money(interest);
+document.getElementById("emiTotal").textContent=money(total);
+document.getElementById("emiDonut").style.background="conic-gradient(#008fa2 "+(p/total*100)+"%, #d9b66f 0)";
 }
-
-function calculateEMI(){
-const principal=Number(amountInput.value);
-const annualRate=Number(rateInput.value);
-const years=Number(tenureInput.value);
-const months=years*12;
-const monthlyRate=annualRate/12/100;
-
-let emi;
-if(monthlyRate===0){
-emi=principal/months;
-}else{
-const factor=Math.pow(1+monthlyRate,months);
-emi=principal*monthlyRate*factor/(factor-1);
-}
-
-const total=emi*months;
-const interest=total-principal;
-
-document.getElementById("amountLabel").textContent=formatINR(principal);
-document.getElementById("rateLabel").textContent=annualRate+"%";
-document.getElementById("tenureLabel").textContent=years+" Years";
-document.getElementById("emiResult").textContent=formatINR(emi);
-document.getElementById("totalResult").innerHTML=
-"Total payment: "+formatINR(total)+
-"<br>Interest amount: "+formatINR(interest);
-}
-
-[amountInput,rateInput,tenureInput].forEach(function(input){
-input.addEventListener("input",calculateEMI);
+pairs.forEach(([range,num])=>{
+range.addEventListener("input",()=>{num.value=range.value;calculate()});
+num.addEventListener("input",()=>{if(num.value!==""&&num.validity.valid){range.value=num.value;calculate()}});
+num.addEventListener("change",()=>{range.value=num.value===""?range.value:Math.max(Number(range.min),Math.min(Number(range.max),Number(num.value)));num.value=range.value;calculate()});
 });
-calculateEMI();
+document.getElementById("emiReset").addEventListener("click",()=>{pairs.forEach(([r,n],i)=>{r.value=[500000,12,60][i];n.value=r.value});calculate()});
+calculate();
+})();
 
 /* JATAV FINANCE LIVE ENQUIRY FORM */
 (function () {
