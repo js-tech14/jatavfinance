@@ -456,12 +456,14 @@
       .intro { margin-bottom: 30px; }
     }
     [hidden] { display: none !important; }
-  </style>
+  /* Unified corporate theme */
+:root{--navy:#102b46;--cyan:#176b88;--bg:#f5f8fb;--border:#dce6ef;--text:#24364b;--muted:#526477}body{font-family:Arial,Helvetica,sans-serif;background:#fff}.corporate-top{background:#102b46;color:#e1edf6;padding:8px 4%;display:flex;justify-content:space-between;gap:12px;font-size:11px}.corporate-top a{color:white}header{background:#fff;border-bottom:1px solid #e0e8ef;box-shadow:none;padding:12px 4%;gap:15px}.brand{color:#102b46}.brand-mark{width:40px;height:40px;border-radius:8px}.brand-name{font-size:19px}.brand small{color:#64748b;letter-spacing:.2px}.nav{gap:20px}.nav a{color:#24364b;font-size:13px;font-weight:600}.header-btn,.btn{background:#123c60;color:white;border-radius:6px}.header-btn:hover,.btn:hover{background:#176b88;color:white}.hero{background:linear-gradient(110deg,#f5f9fc,#e1edf4);padding:0;text-align:left;color:#102b46}.corporate-hero{display:grid;grid-template-columns:53% 47%;min-height:340px;align-items:stretch}.corporate-copy{padding:30px 24px 34px 0}.breadcrumb{font-size:11px;color:#64748b;margin-bottom:20px}.breadcrumb a{color:#176b88}.hero-tag{color:#176b88;font-size:11px;letter-spacing:1.5px}.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.13;letter-spacing:-1.3px;margin:0 0 12px}.hero h1 span{color:#176b88}.hero p{color:#526477;font-size:14px;max-width:440px;margin:0;line-height:1.7}.corporate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}.outline-btn{padding:10px 16px;border:1px solid #aebed0;border-radius:6px;color:#123c60;font-size:13px;font-weight:600}.corporate-photo{background:linear-gradient(90deg,#eaf2f7,transparent 25%),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85') center/cover no-repeat}.main-section{padding:40px 0}.intro{margin-bottom:24px}.intro h2{font-size:28px}.section-tag{color:#176b88}.cards{gap:18px}.card,.offer-card{border:1px solid #dce6ef;border-radius:9px;box-shadow:none;overflow:hidden}.card-image{height:155px;object-fit:cover}.card-content{padding:18px}.card-content h3{font-size:18px;color:#102b46}.card-content p{font-size:13px;line-height:1.65}.trust-section{background:#102b46;border-radius:8px}.trust-item strong{color:white}.trust-item span{color:#d4e4f0}.note{background:#f1f6fa;border-color:#dce6ef}footer{background:#0a2037}[hidden]{display:none!important}@media(max-width:760px){.corporate-hero{grid-template-columns:1fr}.corporate-copy{padding:24px 0}.corporate-photo{min-height:200px}.hero h1{font-size:34px}.main-section{padding:28px 0}.nav{gap:12px}.corporate-top{font-size:10px}.card-image{height:150px}}
+</style>
 </head>
 
 <body>
 
-  <header>
+  <div class="corporate-top"><span>The Powered by Jatav Technologies</span><a href="contact.html">Customer Support →</a></div><header>
     <a class="brand" href="index.html">
       <span class="brand-mark">JT</span>
       <span>
@@ -482,14 +484,9 @@
     <a class="header-btn" href="apply.html">Apply Now →</a>
   </header>
 
-  <section class="hero">
-    <div class="hero-tag">MOVE TOWARDS YOUR GOALS</div>
-    <h1>Finance Solutions</h1>
-    <p>Explore financial products with clear guidance. Understand available options based on your needs and eligibility.</p>
-    <div class="hero-line"></div>
-  </section>
+  <section class="hero"><div class="container corporate-hero"><div class="corporate-copy"><div class="breadcrumb"><a href="index.html">Home</a> / Finance</div><div class="hero-tag">FINANCE FOR YOUR GOALS</div><h1>Your ambitions.<br><span>More possibilities.</span></h1><p>Explore loans and credit cards with clear information and assistance for your next financial step.</p><div class="corporate-actions"><a class="btn" href="#product-options">Explore Finance →</a><a class="outline-btn" href="contact.html">Talk to Us</a></div></div><div class="corporate-photo" role="img" aria-label="Financial planning documents"></div></div></section>
 
-  <main class="main-section">
+  <main class="main-section" id="product-options">
     <div class="container">
 
       <div class="intro">
@@ -575,8 +572,7 @@
           <span>Understand different financial products</span>
         </div>
         <div class="trust-item">
-          <strong>Submit an Application</strong>
-          <span>Start your application on Jatav Finance</span>
+          <strong>Get Assistance</strong><span>Contact our team for next steps</span>
         </div>
         <div class="trust-item">
           <strong>Review Eligibility</strong>
@@ -593,7 +589,7 @@
 
   <footer>
     <div class="footer-brand">JATAV <span>FINANCE</span></div>
-    <p>A venture of Jatav Technologies</p>
+    <p>The Powered by Jatav Technologies</p>
     <p>© 2026 Jatav Finance. All rights reserved.</p>
 
     <div class="footer-links">
