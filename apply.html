@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Application Form | Jatav Finance</title>
+<title>Loan Assistance Request | Jatav Finance</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -228,8 +228,8 @@ footer a{color:#00c2d8;text-decoration:none}
 </header>
 
 <section class="hero">
- <h1>Loan Application Form</h1>
- <p>Apply for your financial needs with Jatav Finance</p>
+ <h1>Loan Assistance Request</h1>
+ <p>Request assistance with your financial needs</p>
 </section>
 
 <main class="container">
@@ -237,12 +237,12 @@ footer a{color:#00c2d8;text-decoration:none}
 
 <section class="intro">
  <h2>Your Financial Growth Partner</h2>
- <p>Complete your details to request loan application assistance.</p>
+ <p>Request assistance with your selected finance product. Our team can contact you about your request.</p>
 
  <div class="benefit">✓ Simple Application Process</div>
  <div class="benefit">✓ Product-based assistance</div>
  <div class="benefit">✓ Personal Assistance</div>
- <div class="benefit">✓ Application reference number</div>
+ <div class="benefit">✓ Enquiry reference number</div>
  <br>
  <p><strong>Jatav Finance</strong><br>A venture of Jatav Technologies</p>
 </section>
@@ -252,7 +252,7 @@ footer a{color:#00c2d8;text-decoration:none}
  <p class="subtext">Please provide accurate information in the following sections.</p>
 
  <form id="applicationForm">
- <p id="notice" style="font-size:12px;color:#64748b">Application assistance only. Mobile numbers are not verified. Full submissions will open after secure storage is confirmed.</p>
+ <p id="notice" style="font-size:12px;color:#64748b;margin:8px 0 12px">Request assistance with your selected product. This enquiry is not a submission to a lender.</p>
  <fieldset id="formFields" disabled style="border:0;min-width:0">
  <div class="section-title">01. Selected Offer</div>
  <label for="product">Bank / Finance Product *</label><select id="product" required></select>
@@ -261,17 +261,12 @@ footer a{color:#00c2d8;text-decoration:none}
  <div><label>Full Name *<input name="fullName" required maxlength="100"></label></div>
  <div><label>Mobile Number *<input name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required></label></div>
  <div><label>Email Address<input name="email" type="email" maxlength="150"></label></div>
- <div><label>City<input name="city" maxlength="100"></label></div>
- <div><label>State<input name="state" maxlength="100"></label></div>
- <div><label>PIN Code<input name="pincode" pattern="[1-9][0-9]{5}" maxlength="6"></label></div>
+ <div><label>City<input name="city" maxlength="100"></label></div><div><label>State<input name="state" maxlength="100"></label></div><div><label>District<input name="district" maxlength="100"></label></div><div><label>PIN Code<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6"></label></div>
+
  </div>
- <div class="section-title">03. Employment Information</div>
- <label>Employment Type *<select id="occupation" name="employmentType" required><option value="">Select</option><option>Salaried</option><option>Self Employed</option><option>Business Owner</option><option value="professional">Professional</option><option value="student">Student</option><option value="retired">Retired</option><option>Other</option></select></label>
- <div id="occupationFields" class="occupation-box hidden"></div>
- <div class="section-title">04. Loan Requirements</div>
- <div class="grid"><div><label>Required Amount / Limit (₹)<input name="loanAmount" type="number" min="1" max="1000000000"></label></div><div><label>Purpose<input name="loanPurpose" maxlength="250"></label></div></div>
- <label class="consent"><input name="consent" type="checkbox" required><span>I consent to Jatav Finance storing these details for application assistance and follow-up. I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. The selected partner handles the actual application.</span></label>
- <button id="submitButton" type="submit">Submit Application</button>
+ <div class="section-title">03. Employment and Loan Requirements</div><div class="grid"><div><label>Employment Type<select name="employmentType"><option value="">Select</option><option>Salaried</option><option>Self Employed</option><option>Business Owner</option><option>Student</option><option>Retired</option><option>Other</option></select></label></div><div><label>Occupation<input name="occupation" maxlength="100"></label></div><div><label>Required Loan Amount (₹)<input name="loanAmount" type="number" min="1" max="1000000000"></label></div><div><label>Loan Purpose<input name="loanPurpose" maxlength="250"></label></div></div>
+ <label class="consent"><input name="consent" type="checkbox" required><span>I consent to Jatav Finance storing these enquiry details and contacting me about this enquiry. I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. The selected partner handles the actual application.</span></label>
+ <button id="submitButton" type="submit">Submit Assistance Request</button>
  </fieldset>
  <p id="result" role="status" aria-live="polite" style="margin-top:12px;overflow-wrap:anywhere"></p>
  <a id="continueLink" hidden target="_blank" rel="noopener noreferrer">Continue to selected partner →</a>
@@ -290,51 +285,38 @@ footer a{color:#00c2d8;text-decoration:none}
 <script>
 const API = 'https://jatav-finance-backend.onrender.com/api';
 const form = document.getElementById('applicationForm');
-const occupation = document.getElementById('occupation');
-const fields = document.getElementById('occupationFields');
+
+
 const product = document.getElementById('product');
 const result = document.getElementById('result');
 const button = document.getElementById('submitButton');
 const link = document.getElementById('continueLink');
-const field = (label,name,type='text',required=false) => `<label>${label}${required?' *':''}<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" max="1000000000"':type==='date'?'max="'+new Date().toISOString().slice(0,10)+'"':'maxlength="150"'}></label>`;
-const select = (label,name,options) => `<label>${label}<select name="${name}"><option value="">Select</option>${options.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
-const self = field('Profession / Work Type','occupation','text',true)+field('Monthly Net Income (₹)','monthlyIncome','number',true)+field('Working Since','workingSince','date',true)+select('ITR Available?','itrAvailable',['Yes','No']);
-const other = field('Source of Income','incomeSource','text',true)+field('Monthly Income (₹)','monthlyIncome','number',true);
-const templates = {
-'Salaried':field('Company Name','companyName','text',true)+field('Designation','designation')+field('Monthly In-hand Salary (₹)','monthlySalary','number',true)+field('Joining Date','joiningDate','date',true)+select('Employment Sector','employmentSector',['Private','Government','Other'])+select('Salary Payment Mode','salaryPaymentMode',['Bank Transfer','Cash','Cheque']),
-'Self Employed':self, professional:self,
-'Business Owner':field('Business Name','businessName','text',true)+select('Business Type','businessType',['Proprietorship','Partnership','LLP','Private Limited','Other'])+field('Position (Owner / Director / Partner)','businessPosition','text',true)+field('Nature of Business','natureOfBusiness')+field('Established Since','businessStartDate','date',true)+field('Annual Turnover (₹)','annualTurnover','number')+field('Monthly Net Income (₹)','monthlyIncome','number',true)+select('GST Available?','gstAvailable',['Yes','No']),
-student:other, retired:other, Other:other
-};
-occupation.addEventListener('change',()=>{fields.innerHTML=templates[occupation.value]||'';fields.classList.toggle('hidden',!occupation.value);});
+let offers=[];
 async function loadProducts(){
  try {
  const response=await fetch(API+'/products'); const data=await response.json();
  if(!response.ok||!data.success||!Array.isArray(data.products))throw Error();
+ offers=data.products;
  product.replaceChildren(new Option('Select an offer',''));
  for(const item of data.products)product.add(new Option(item.name+' — '+item.category,item._id));
  const id=new URLSearchParams(location.search).get('productId');
  if(id&&data.products.some(x=>x._id===id))product.value=id;
  if(!data.products.length){result.textContent='No active offers available.';return;}
- // Customer submissions remain closed pending verification.
+ document.getElementById("formFields").disabled=false;
  }catch{result.textContent='Unable to load offers. Please refresh.';}
 }
 form.addEventListener('submit',async e=>{
- e.preventDefault();return; // Customer submissions remain closed pending verification.
- if(button.disabled)return;
+ e.preventDefault();
+ if(button.disabled||!form.reportValidity())return;
+ const selected=offers.find(p=>p._id===product.value);
+ if(!selected)return;
  const data=Object.fromEntries(new FormData(form));
- data.productId=product.value;data.consent=form.elements.consent.checked;
- if(data.employmentType==='professional')data.employmentType='Self Employed';
- if(['student','retired'].includes(data.employmentType)){data.occupation=data.employmentType;data.employmentType='Other';}
- for(const key of ['itrAvailable','gstAvailable'])if(data[key])data[key]=data[key]==='Yes';
- for(const key of Object.keys(data))if(data[key]==='')delete data[key];
- button.disabled=true;result.textContent='Saving application…';
+ button.disabled=true;result.textContent='Saving request…';
  try{
- const response=await fetch(API+'/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
- const saved=await response.json();if(!response.ok||!saved.success)throw Error(saved.message||'Unable to save');
- result.textContent='Application reference: '+saved.applicationId;
+ const response=await fetch(API+'/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.fullName,mobile:data.mobile,email:data.email,city:data.city,product:selected.category,message:['Requested offer: '+selected.name,...[['State','state'],['District','district'],['PIN Code','pincode'],['Employment Type','employmentType'],['Occupation','occupation'],['Loan Amount','loanAmount'],['Loan Purpose','loanPurpose']].filter(([label,key])=>data[key]).map(([label,key])=>label+': '+data[key])].join('\n'),consent:form.elements.consent.checked})});
+ const saved=await response.json();if(!response.ok||!saved.success)throw Error(saved.message||'Unable to save request');
+ result.textContent='Enquiry reference: '+saved.enquiryId;
  document.getElementById('formFields').disabled=true;
- try{const url=new URL(saved.referralLink);if(url.protocol==='https:'){link.href=url.href;link.hidden=false;}}catch{}
  }catch(error){result.textContent=error.message||'Submission failed.';button.disabled=false;}
 });
 loadProducts();
