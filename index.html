@@ -413,66 +413,7 @@ body{font-family:Arial,Helvetica,sans-serif}header{background:#fff;border-bottom
 <section class="section" id="insurance">
   
 <!-- FINANCIAL PARTNERS -->
-<section class="partners-section" id="partners">
-  <div class="container">
-    <div class="section-heading">
-      <span class="tag">OUR NETWORK</span>
-      <h2>Our Financial Partners</h2>
-      <p>Explore the banks and financial companies associated with our product network.</p>
-    </div>
 
-    <div class="partners-grid">
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=kreditbee.in&sz=128" alt="KreditBee logo">
-          <strong>KreditBee</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=bajajfinserv.in&sz=128" alt="Bajaj Finserv logo">
-          <strong>BAJAJ FINSERV</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=upstox.com&sz=128" alt="Upstox logo">
-          <strong>upstox</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=angelone.in&sz=128" alt="Angel One logo">
-          <strong>Angel One</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=dbs.com&sz=128" alt="DBS logo">
-          <strong>DBS</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=bharatpe.com&sz=128" alt="BharatPe logo">
-          <strong>BharatPe</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128" alt="HDFC Bank logo">
-          <strong>HDFC BANK</strong>
-        </div>
-      </div>
-      <div class="partner-card">
-        <div>
-          <img src="https://www.google.com/s2/favicons?domain=yesbank.in&sz=128" alt="YES Bank logo">
-          <strong>YES BANK</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="container">
 <div class="section-heading">
@@ -697,6 +638,7 @@ body{font-family:Arial,Helvetica,sans-serif}header{background:#fff;border-bottom
 <label for="customerMessage">Your Message</label>
 <textarea id="customerMessage" name="message" placeholder="Tell us briefly about your requirement"></textarea>
 </div>
+<div class="form-field full"><label style="display:flex;align-items:flex-start;gap:8px"><input type="checkbox" id="enquiryConsent" required style="width:auto;height:auto;margin-top:4px"> <span>I agree to the <a href="privacy.html">Privacy Policy</a> and consent to Jatav Finance contacting me about this enquiry. Do not enter Aadhaar, PAN, bank details or passwords.</span></label></div>
 <button class="submit-btn" type="submit" disabled>Submit Enquiry →</button>
 </div>
 </form>
@@ -763,7 +705,7 @@ body{font-family:Arial,Helvetica,sans-serif}header{background:#fff;border-bottom
 <a href="index.html">Home</a>
 <a href="insurance.html">Insurance</a>
 <a href="finance.html">Finance</a>
-  <a href="track-application.html">Track Application</a>
+  
 <a href="about.html">About Us</a>
 <a href="faq.html">FAQ</a>
 <a href="contact.html">Contact</a>
@@ -891,7 +833,8 @@ calculate();
       email: document.getElementById("customerEmail").value.trim(),
       city: document.getElementById("customerCity").value.trim(),
       product: document.getElementById("productSelect").value,
-      message: document.getElementById("customerMessage").value.trim()
+      message: document.getElementById("customerMessage").value.trim(),
+      consent: document.getElementById("enquiryConsent").checked
     };
 
     if (!/^[0-9]{10}$/.test(customerData.mobile)) {
