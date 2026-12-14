@@ -43,6 +43,22 @@ jobs:
                 finally{page.off('pageerror',listener);}
               }
               await page.goto(base+'index.html');
+              const consent=page.locator('#enquiryConsent');
+              await consent.waitFor({state:'visible'});
+              assert.equal(await consent.isChecked(),false);
+              assert.equal(await consent.evaluate(e=>e.required),true);
+              assert.equal(await page.locator('a[href="track-application.html"]').count(),0);
+              await page.locator('#customerName').fill('Synthetic browser check');
+              await page.locator('#customerPhone').fill('9000000001');
+              await page.locator('#productSelect').selectOption('Personal Loan');
+              assert.equal(await page.locator('#enquiryForm').evaluate(e=>e.checkValidity()),false);
+              await consent.check();
+              assert.equal(await page.locator('#enquiryForm').evaluate(e=>e.checkValidity()),true);
+              await page.route('**/api/enquiries',async route=>{assert.equal(route.request().postDataJSON().consent,true);await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({success:true})});});
+              await page.locator('#enquiryForm button[type=submit]').click();
+              await page.locator('#successPopup.is-open').waitFor();
+              await page.locator('#closeSuccessPopup').click();
+              console.log('PASS consent and intercepted submission',width);
               await page.locator('#amountNumber').fill('500000');
               await page.locator('#rateNumber').fill('12');
               await page.locator('#tenureNumber').fill('5');
