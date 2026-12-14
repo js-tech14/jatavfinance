@@ -68,6 +68,29 @@ jobs:
               await page.locator('#offers').waitFor({state:'visible'});
               await page.waitForFunction(()=>!document.querySelector('#offerStatus').textContent.includes('Loading'),{},{timeout:90000});
               console.log('Finance offer status:',await page.locator('#offerStatus').innerText());
+              await page.unroute('**/api/enquiries');
+              await page.route('**/api/products',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,products:[{_id:'synthetic',name:'Synthetic offer',category:'Personal Loan'}]})}));
+              let submitted=false;
+              await page.route('**/api/enquiries',async route=>{
+                const d=route.request().postDataJSON();
+                assert.equal(d.consent,true);
+                assert.equal(d.product,'Personal Loan');
+                assert.match(d.message,/PIN Code: 201301/);
+                assert.match(d.message,/Occupation: Test occupation/);
+                submitted=true;
+                await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({success:true,enquiryId:'synthetic-reference'})});
+              });
+              await page.goto(base+'apply.html?productId=synthetic');
+              await page.locator('#formFields').waitFor();
+              await page.locator('[name=fullName]').fill('Synthetic applicant');
+              await page.locator('[name=mobile]').fill('9000000001');
+              await page.locator('[name=pincode]').fill('201301');
+              await page.locator('[name=occupation]').fill('Test occupation');
+              await page.locator('[name=consent]').check();
+              await page.locator('#submitButton').click();
+              await page.waitForFunction(()=>document.querySelector('#result').textContent.includes('synthetic-reference'));
+              assert.equal(submitted,true);
+              console.log('PASS loan enquiry submission (intercepted)',width);
               await page.close();
             }
           }finally{await browser.close();}
