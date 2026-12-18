@@ -16,6 +16,20 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
+      - name: Check legacy admin routes contain only a login redirect
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const url='https://jatav-finance-backend.onrender.com/admin';
+          for(const path of ["admin.html","admin-login.html","admin-customers.html","admin-enquiries.html","admin-settings.html"]){
+            const html=readFileSync(path,'utf8');
+            assert.ok(html.includes('http-equiv="refresh" content="0; url='+url+'"'), path);
+            assert.ok(html.includes('href="'+url+'"'), path);
+            assert.ok(!/<(?:script|form|table|input)\b/i.test(html), path+' contains legacy UI');
+            console.log('PASS legacy login redirect',path);
+          }
+          JS
       - name: Check live pages and responsive behavior
         run: |
           node --input-type=module <<'JS'
