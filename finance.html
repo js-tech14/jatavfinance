@@ -1163,7 +1163,8 @@ header.site-header .site-menu-toggle{display:none!important;}
         const applicationParams = new URLSearchParams({
           category: category,
           partner: partnerName,
-          product: product.name || category
+          product: product.name || category,
+          productId: product._id
         });
         apply.href = "apply.html?" + applicationParams.toString();
         main.append(apply);
