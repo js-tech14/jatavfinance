@@ -507,6 +507,34 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(max-width:850px){header.site-header .site-header-inner{min-height:68px!important;padding:9px 18px!important;grid-template-columns:auto 1fr auto!important;gap:10px!important;}header.site-header .site-menu-toggle{display:block!important;grid-column:2!important;justify-self:end!important;}header.site-header .site-header-cta{grid-column:3!important;}header.site-header .site-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;padding:12px 20px!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;box-shadow:0 8px 16px rgba(9,35,66,.08)!important;}header.site-header .site-nav.is-open{display:flex!important;}header.site-header .site-nav a{display:flex!important;padding:11px 4px!important;}}
 @media(max-width:390px){header.site-header .site-header-inner{padding-left:12px!important;padding-right:12px!important;gap:6px!important;}header.site-header .site-brand-copy strong{font-size:12px!important;}header.site-header .site-brand-copy small{font-size:7px!important;}header.site-header .site-header-cta{font-size:10px!important;padding:8px 9px!important;}}
 </style>
+
+<style id="finance-offer-professional-layout">
+/* Professional layout for live partner offers */
+#offers{max-width:100%;margin:0 auto}
+#offerTitle{text-align:center!important;font-size:clamp(24px,3vw,32px)!important;font-weight:700;letter-spacing:-.4px;padding-top:8px}
+#offerStatus{max-width:1120px;margin:10px auto 0;padding:11px 16px;background:#f1f6fa;border:1px solid #e1e9f0;border-radius:8px;color:#36516a;font-size:13px;text-align:center}
+#offerCards.cards{width:100%;max-width:1120px;margin:24px auto!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+#offerCards .offer-card{width:100%;min-width:0;padding:25px 28px;border:1px solid #dce6ef;border-radius:12px;box-shadow:0 8px 26px rgba(9,35,66,.07);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;align-content:start;transition:box-shadow .2s,border-color .2s}
+#offerCards .offer-card:hover{border-color:#b8d4e1;box-shadow:0 13px 32px rgba(9,35,66,.11)}
+#offerCards .offer-partner{grid-column:1/-1;gap:16px;padding-bottom:18px;margin-bottom:18px}
+#offerCards .offer-logo{width:70px;height:64px;flex-basis:70px;padding:7px;border-radius:10px;background:#fff}
+#offerCards .offer-partner-name{font-size:17px}
+#offerCards .offer-product-name{grid-column:1/-1;font-size:19px;margin:0 0 12px}
+#offerCards .offer-details{font-size:13px;line-height:1.75;margin:0 0 12px;padding:10px 12px;background:#f7f9fc;border-radius:7px;color:#536579;overflow-wrap:anywhere}
+#offerCards .offer-details:first-of-type{grid-column:1/-1}
+#offerCards .btn{grid-column:1/-1;justify-self:start;margin-top:8px;padding:11px 20px;font-size:13px}
+#offers .offer-disclaimer{max-width:1120px;margin:20px auto 0;padding:14px 16px;background:#f7f9fc;border-left:3px solid #d9b66f;border-radius:6px}
+#offers>.btn{display:table;margin:16px auto 0!important}
+@media(max-width:600px){
+ #offerTitle{text-align:left!important;font-size:23px!important}
+ #offerStatus{text-align:left;margin-top:8px}
+ #offerCards.cards{grid-template-columns:minmax(0,1fr);gap:15px}
+ #offerCards .offer-card{padding:19px 17px;grid-template-columns:minmax(0,1fr);gap:0}
+ #offerCards .offer-partner,#offerCards .offer-product-name,#offerCards .offer-details,#offerCards .btn{grid-column:1}
+ #offerCards .offer-details:first-of-type{grid-column:1}
+}
+</style>
+
 </head>
 
 <body>
