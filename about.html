@@ -473,22 +473,40 @@ footer a:hover { color: var(--cyan); }
 }
 /* Corporate About Us */
 body{background:#fff;color:#24364b;font-family:Arial,Helvetica,sans-serif}header{background:#fff;border-bottom:1px solid #e0e8ef;box-shadow:none}header .brand{color:#102b46}header .brand span{color:#087e91}header nav a{color:#24364b;font-size:13px}header nav .nav-btn{background:#123c60;color:white}.about-top{background:#102b46;color:#e1edf6;padding:8px max(5%,calc((100% - 1180px)/2));display:flex;justify-content:space-between;font-size:11px;gap:12px}.about-top a{color:white}.about-hero{background:linear-gradient(110deg,#f5f9fc,#e1edf4)}.about-hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:53% 47%;min-height:340px;align-items:stretch;padding:0 24px}.about-copy{padding:36px 22px 36px 0}.about-breadcrumb{font-size:11px;color:#64748b;margin-bottom:25px}.about-breadcrumb a{color:#176b88}.about-copy .eyebrow{font-size:11px;letter-spacing:1.5px;color:#176b88}.about-copy h1{font-size:clamp(32px,4vw,52px);line-height:1.12;letter-spacing:-1.5px;color:#102b46;margin:12px 0}.about-copy h1 span{color:#176b88}.about-copy p{font-size:14px;line-height:1.7;max-width:420px;margin-bottom:22px}.about-photo{background:linear-gradient(90deg,#eaf2f7,transparent 25%),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85') center/cover no-repeat}.about-pillars{display:grid;grid-template-columns:repeat(3,1fr);background:#102b46;color:white;padding:18px max(5%,calc((100% - 1180px)/2));gap:15px}.about-pillars div{display:flex;flex-direction:column;gap:5px;border-right:1px solid #ffffff30;padding-left:14px}.about-pillars div:last-child{border:0}.about-pillars strong{font-size:15px}.about-pillars span{font-size:11px;color:#d4e4f0}.section{padding:44px 24px}.section-heading{margin-bottom:25px}.section-heading h2,.intro-content h2{font-size:28px;color:#102b46;letter-spacing:-.5px}.section-heading small,.intro-content small{color:#176b88}.intro{max-width:1130px;margin:auto;gap:35px}.intro-image img{max-height:300px;object-fit:cover}.intro-content p,.mv-card p,.why-card p,.service-content p{font-size:14px;line-height:1.7;color:#526477}.mv-section,.why-section{background:#f1f6fa}.mv-card,.why-card,.service-card{border:1px solid #dce6ef;border-radius:9px;box-shadow:none}.mv-icon,.number{color:#176b88}.service-card img{height:150px;object-fit:cover}.service-link{color:#176b88}.about-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:auto}.about-steps article{border-top:3px solid #176b88;background:#f5f8fb;padding:20px;border-radius:0 0 8px 8px}.about-steps b{color:#176b88;font-size:22px}.about-steps h3{margin:9px 0;color:#102b46}.about-steps p,.about-disclosure{font-size:13px;line-height:1.6;color:#526477}.about-disclosure{max-width:1100px;margin:22px auto 0;padding:12px 16px;border:1px solid #dce6ef;border-radius:6px}.cta{background:#e7f0f6;color:#102b46;padding:35px 20px}.cta h2,.cta p{color:#102b46}.btn-primary{background:#123c60;color:#fff}footer{background:#0a2037}@media(max-width:760px){.about-hero-inner{grid-template-columns:1fr}.about-copy{padding:25px 0}.about-photo{min-height:200px}.about-pillars{gap:6px;padding:14px 10px}.about-pillars div{padding-left:5px}.about-pillars strong{font-size:12px}.about-pillars span{font-size:10px}.about-steps{grid-template-columns:1fr}.section{padding:30px 18px}}
+
+/* JATAV FINANCE — shared brand theme */
+:root{--jf-navy:#092342;--jf-cyan:#00aebe;--jf-gold:#d9b66f;--jf-ink:#24364b;--jf-muted:#64748b;--jf-bg:#f4f8fc;--jf-border:#e1e9f0}
+html{scroll-behavior:smooth}body{font-family:'Poppins',Arial,sans-serif!important;color:var(--jf-ink)!important;background:#fff!important}
+.site-header{position:relative!important;z-index:100!important;width:100%;padding:0!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--jf-border)!important;box-shadow:0 3px 14px rgba(9,35,66,.06)!important}
+.site-header-inner{max-width:1200px;min-height:78px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{display:flex;align-items:center;gap:10px;text-decoration:none!important;color:var(--jf-navy)!important;flex:none}
+.site-brand-mark{width:42px;height:42px;border:2px solid var(--jf-cyan);border-radius:10px;display:grid;place-items:center;color:var(--jf-cyan);font-weight:800;font-size:17px}
+.site-brand-copy{display:flex;flex-direction:column;line-height:1.2}.site-brand-copy strong{font-size:17px;letter-spacing:.3px;color:var(--jf-navy)}.site-brand-copy em{font-style:normal;color:#087e91}.site-brand-copy small{font-size:9px;color:var(--jf-muted);letter-spacing:.35px;margin-top:4px}
+.site-nav{display:flex!important;align-items:center;gap:22px}.site-nav a{font-size:13px!important;font-weight:600!important;color:var(--jf-ink)!important;text-decoration:none!important;white-space:nowrap}.site-nav a:hover{color:#008fa2!important}
+.site-header-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--jf-navy);color:#fff!important;border-radius:7px;text-decoration:none!important;font-size:13px;font-weight:700;white-space:nowrap}.site-header-cta:hover{background:#0d526b}
+.site-menu-toggle{display:none;border:0;background:transparent;color:var(--jf-navy);font-size:25px;cursor:pointer}
+footer{background:#092342!important;color:#eaf2f8!important;padding:32px 24px 24px!important;text-align:center}footer a{color:#54d3df!important;text-decoration:none}footer a:hover{text-decoration:underline}footer p{color:#dce8f2}footer .footer-grid{max-width:1150px;margin:0 auto 22px;text-align:left}footer .footer-brand{color:#fff;font-weight:800;letter-spacing:.5px}footer .footer-brand span{color:#54d3df}footer h3{color:#fff}footer .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.editorial-top,.corporate-top,.about-top{display:none!important}
+@media(max-width:850px){.site-header-inner{min-height:68px;padding:9px 16px;gap:10px}.site-brand-mark{width:38px;height:38px}.site-brand-copy strong{font-size:15px}.site-brand-copy small{font-size:8px}.site-menu-toggle{display:block;margin-left:auto}.site-nav{display:none!important;position:absolute!important;left:0;right:0;top:100%;padding:14px 20px 18px;background:#fff!important;border-bottom:1px solid var(--jf-border);box-shadow:0 8px 16px rgba(9,35,66,.08);flex-direction:column!important;align-items:stretch!important;gap:0!important}.site-nav.is-open{display:flex!important}.site-nav a{padding:11px 4px;border-bottom:1px solid #edf1f5}.site-nav a:last-child{border:0}.site-header-cta{padding:10px 12px;font-size:11px}}
+@media(max-width:390px){.site-brand-copy strong{font-size:13px}.site-brand-mark{width:34px;height:34px}.site-header-cta{padding:9px 10px}}
+
 </style>
 </head>
 
 <body>
 
-<header>
-  <a class="brand" href="index.html">JATAV <span>FINANCE</span></a>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="insurance.html">Insurance</a>
-    <a href="finance.html">Finance</a>
-    <a href="about.html" class="active">About Us</a>
-    <a href="contact.html">Contact</a>
-    <a href="apply.html" class="nav-btn">Apply Now</a>
-  </nav>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html" aria-label="Jatav Finance Home">
+      <span class="site-brand-mark">JT</span>
+      <span class="site-brand-copy"><strong>JATAV <em>FINANCE</em></strong><small>Powered by Jatav Technologies</small></span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="insurance.html">Insurance</a><a href="finance.html">Finance</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
+  </div>
 </header>
 
 <div class="about-top"><span>Powered by Jatav Technologies</span><a href="contact.html">Customer Support →</a></div>
