@@ -575,6 +575,16 @@ header.site-header .site-menu-toggle{display:none!important;}
 }
 </style>
 
+
+<style id="finance-description-format">
+#offerCards .offer-description{width:100%;min-width:0;margin:2px 0 18px;padding:14px 16px;background:#f3f8fc;border:1px solid #e0eaf2;border-left:3px solid #00a9c0;border-radius:9px}
+#offerCards .offer-description-label{margin:0 0 8px;color:#087f91;font-size:10px;font-weight:800;letter-spacing:1.15px}
+#offerCards .offer-description-text{margin:0;color:#40566d;font-size:13px;line-height:1.8;overflow-wrap:anywhere;white-space:normal}
+#offerCards .offer-description-list{margin:0;padding:0 0 0 18px;color:#40566d;font-size:13px;line-height:1.8}
+#offerCards .offer-description-list li{padding:2px 0 2px 3px;overflow-wrap:anywhere}
+@media(max-width:600px){#offerCards .offer-description{padding:12px 13px;margin-bottom:14px}}
+</style>
+
 </head>
 
 <body>
@@ -791,7 +801,26 @@ header.site-header .site-menu-toggle{display:none!important;}
         const main = element("div", "", "offer-main");
         main.append(element("span", "AVAILABLE PARTNER OFFER", "offer-kicker"));
         main.append(element("h3", product.name || category, "offer-product-name"));
-        addDetail(main, "", product.description);
+        if (product.description) {
+          const descriptionBox = element("div", "", "offer-description");
+          descriptionBox.append(element("div", "ABOUT THIS OFFER", "offer-description-label"));
+          const descriptionText = String(product.description).trim();
+          const descriptionLines = descriptionText
+            .split(/\\n|\\r|\\s*[•▪]\s*/g)
+            .map(line => line.trim())
+            .filter(Boolean);
+          if (descriptionLines.length > 1) {
+            const descriptionList = element("ul", "", "offer-description-list");
+            descriptionLines.forEach(line => {
+              const item = element("li", line.replace(/^[-–]\s*/, ""), "");
+              descriptionList.append(item);
+            });
+            descriptionBox.append(descriptionList);
+          } else {
+            descriptionBox.append(element("p", descriptionText, "offer-description-text"));
+          }
+          main.append(descriptionBox);
+        }
 
         const benefits = element("aside", "", "offer-benefits");
         benefits.append(element("h4", "Key Information", "offer-benefits-title"));
