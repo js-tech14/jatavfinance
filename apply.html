@@ -430,7 +430,7 @@ function addDetail(label, value) {
 }
 
 function showSuccessPopup(saved, submitted, chosen) {
-  successApplicationId.textContent = saved.enquiryId || 'Generated';
+  successApplicationId.textContent = saved.applicationId || saved.enquiryId || 'Generated';
   successDetails.replaceChildren();
   const partnerName = chosen.partner || chosen.bankName || chosen.companyName || chosen.name || 'Finance Partner';
   addDetail('Applicant Name', submitted.fullName);
