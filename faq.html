@@ -29,19 +29,39 @@
     footer { background: #092342; color: white; text-align: center; padding: 25px 15px; }
     footer a { color: #00c2d8; text-decoration: none; }
     @media(max-width:600px) { header { justify-content: center; } .nav { justify-content: center; } }
-  </style>
+  
+/* JATAV FINANCE — shared brand theme */
+:root{--jf-navy:#092342;--jf-cyan:#00aebe;--jf-gold:#d9b66f;--jf-ink:#24364b;--jf-muted:#64748b;--jf-bg:#f4f8fc;--jf-border:#e1e9f0}
+html{scroll-behavior:smooth}body{font-family:'Poppins',Arial,sans-serif!important;color:var(--jf-ink)!important;background:#fff!important}
+.site-header{position:relative!important;z-index:100!important;width:100%;padding:0!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--jf-border)!important;box-shadow:0 3px 14px rgba(9,35,66,.06)!important}
+.site-header-inner{max-width:1200px;min-height:78px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{display:flex;align-items:center;gap:10px;text-decoration:none!important;color:var(--jf-navy)!important;flex:none}
+.site-brand-mark{width:42px;height:42px;border:2px solid var(--jf-cyan);border-radius:10px;display:grid;place-items:center;color:var(--jf-cyan);font-weight:800;font-size:17px}
+.site-brand-copy{display:flex;flex-direction:column;line-height:1.2}.site-brand-copy strong{font-size:17px;letter-spacing:.3px;color:var(--jf-navy)}.site-brand-copy em{font-style:normal;color:#087e91}.site-brand-copy small{font-size:9px;color:var(--jf-muted);letter-spacing:.35px;margin-top:4px}
+.site-nav{display:flex!important;align-items:center;gap:22px}.site-nav a{font-size:13px!important;font-weight:600!important;color:var(--jf-ink)!important;text-decoration:none!important;white-space:nowrap}.site-nav a:hover{color:#008fa2!important}
+.site-header-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--jf-navy);color:#fff!important;border-radius:7px;text-decoration:none!important;font-size:13px;font-weight:700;white-space:nowrap}.site-header-cta:hover{background:#0d526b}
+.site-menu-toggle{display:none;border:0;background:transparent;color:var(--jf-navy);font-size:25px;cursor:pointer}
+footer{background:#092342!important;color:#eaf2f8!important;padding:32px 24px 24px!important;text-align:center}footer a{color:#54d3df!important;text-decoration:none}footer a:hover{text-decoration:underline}footer p{color:#dce8f2}footer .footer-grid{max-width:1150px;margin:0 auto 22px;text-align:left}footer .footer-brand{color:#fff;font-weight:800;letter-spacing:.5px}footer .footer-brand span{color:#54d3df}footer h3{color:#fff}footer .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+.editorial-top,.corporate-top,.about-top{display:none!important}
+@media(max-width:850px){.site-header-inner{min-height:68px;padding:9px 16px;gap:10px}.site-brand-mark{width:38px;height:38px}.site-brand-copy strong{font-size:15px}.site-brand-copy small{font-size:8px}.site-menu-toggle{display:block;margin-left:auto}.site-nav{display:none!important;position:absolute!important;left:0;right:0;top:100%;padding:14px 20px 18px;background:#fff!important;border-bottom:1px solid var(--jf-border);box-shadow:0 8px 16px rgba(9,35,66,.08);flex-direction:column!important;align-items:stretch!important;gap:0!important}.site-nav.is-open{display:flex!important}.site-nav a{padding:11px 4px;border-bottom:1px solid #edf1f5}.site-nav a:last-child{border:0}.site-header-cta{padding:10px 12px;font-size:11px}}
+@media(max-width:390px){.site-brand-copy strong{font-size:13px}.site-brand-mark{width:34px;height:34px}.site-header-cta{padding:9px 10px}}
+
+</style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">JATAV FINANCE</a>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="insurance.html">Insurance</a>
-      <a href="finance.html">Finance</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
+  <header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html" aria-label="Jatav Finance Home">
+      <span class="site-brand-mark">JT</span>
+      <span class="site-brand-copy"><strong>JATAV <em>FINANCE</em></strong><small>Powered by Jatav Technologies</small></span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="insurance.html">Insurance</a><a href="finance.html">Finance</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
     </nav>
-  </header>
+    <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
+  </div>
+</header>
 
   <section class="hero">
     <p>WE ARE HERE TO HELP</p>
