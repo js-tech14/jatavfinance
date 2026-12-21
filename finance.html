@@ -998,6 +998,86 @@ header.site-header .site-menu-toggle{display:none!important;}
  .finance-trust-strip .container>div{justify-content:flex-start}
 }
 </style>
+
+<style id="jatav-finance-signature-branding">
+/* Jatav Finance signature look */
+:root{--jf-navy:#092342;--jf-cyan:#00c2d8;--jf-gold:#d9b66f;--jf-ink:#142d49}
+.finance-conversion-hero{
+ position:relative!important;text-align:left!important;color:#fff!important;
+ padding:0!important;isolation:isolate;
+ background:radial-gradient(ellipse at 78% 20%,rgba(0,194,216,.22),transparent 35%),linear-gradient(115deg,#06182e 0%,#092342 55%,#104b63 100%)!important;
+}
+.finance-conversion-hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;opacity:.15;
+ background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(90deg,black,transparent 90%);
+}
+.finance-conversion-hero:after{
+ content:"JF";position:absolute;right:5%;top:4%;z-index:-1;color:rgba(255,255,255,.045);
+ font-size:clamp(150px,24vw,300px);font-weight:800;line-height:1;letter-spacing:-.1em;pointer-events:none;
+}
+.finance-conversion-hero .corporate-hero{min-height:300px!important;grid-template-columns:54% 46%!important;position:relative}
+.finance-conversion-hero .corporate-copy{padding:27px 26px 25px 0!important}
+.finance-conversion-hero .breadcrumb,.finance-conversion-hero .breadcrumb a{color:#b9d4e2!important;font-size:11px}
+.finance-conversion-hero .hero-tag{
+ color:#f2d99f!important;background:rgba(217,182,111,.12)!important;border:1px solid rgba(217,182,111,.4);
+ border-radius:4px!important;padding:7px 11px!important;letter-spacing:1.7px!important;font-size:10px!important
+}
+.finance-conversion-hero h1{color:#fff!important;font-size:clamp(34px,4.1vw,49px)!important;line-height:1.1!important;max-width:560px;letter-spacing:-1.5px!important}
+.finance-conversion-hero h1 span{color:var(--jf-cyan)!important}
+.finance-conversion-hero p{color:#d6e5ee!important;max-width:510px;font-size:13px!important;line-height:1.8!important}
+.finance-conversion-hero .corporate-photo{
+ min-height:258px!important;border-radius:16px!important;border:1px solid rgba(217,182,111,.45);
+ background-image:linear-gradient(135deg,rgba(9,35,66,.08),rgba(9,35,66,.2)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85')!important;
+ background-position:center!important;box-shadow:0 20px 55px rgba(0,0,0,.28);position:relative;overflow:hidden
+}
+.finance-conversion-hero .corporate-photo:after{content:"JATAV FINANCE  •  YOUR FINANCIAL PARTNER";position:absolute;left:0;right:0;bottom:0;padding:13px 16px;background:linear-gradient(90deg,rgba(6,24,45,.94),rgba(6,24,45,.4));color:#f2d99f;font-size:9px;font-weight:700;letter-spacing:1.6px}
+.finance-primary-cta{background:var(--jf-gold)!important;color:var(--jf-navy)!important;border-radius:5px!important;padding:13px 20px!important;box-shadow:0 8px 22px rgba(217,182,111,.18)!important}
+.finance-primary-cta:hover{background:#f0d69c!important;color:var(--jf-navy)!important}
+.finance-secondary-cta{border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;background:rgba(255,255,255,.06)!important;border-radius:5px!important}
+.finance-secondary-cta:hover{background:rgba(255,255,255,.14)!important}
+.finance-hero-points{color:#d5e5ee!important;font-size:10px!important}
+.finance-hero-points b{background:rgba(0,194,216,.18)!important;color:var(--jf-cyan)!important}
+.finance-trust-strip{background:#fff!important;border-bottom:1px solid #e6edf2!important;box-shadow:0 7px 18px rgba(9,35,66,.035)}
+.finance-trust-strip .container{max-width:1000px;padding:13px 0!important}
+.finance-trust-strip strong{background:#092342!important;color:#d9b66f!important;border-radius:7px!important}
+.finance-trust-strip span{color:#193653!important;font-size:11px!important}
+#product-options{background:linear-gradient(180deg,#f4f7fa 0%,#fff 65%)!important;padding:30px 0 55px!important}
+#product-options .intro{max-width:760px!important;margin-bottom:22px!important}
+#product-options .section-tag{display:inline-block;color:#087f91!important;background:#e5f8fa;border:1px solid #c7eef1;border-radius:3px;padding:5px 10px;letter-spacing:1.5px}
+#product-options .intro h2{font-size:clamp(25px,3vw,34px)!important;letter-spacing:-.6px;color:#092342!important}
+#product-options .intro p{color:#65778a!important}
+#categoryCards{gap:17px!important}
+#categoryCards .card{border:1px solid #e0e8ef!important;border-radius:10px!important;box-shadow:0 8px 25px rgba(9,35,66,.07)!important;position:relative}
+#categoryCards .card:before{content:"";height:3px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,#00c2d8,#d9b66f);z-index:1}
+#categoryCards .card-image{height:145px!important;filter:saturate(.82)}
+#categoryCards .card-content{padding:16px 17px 18px!important}
+#categoryCards .card h3{font-size:17px!important;letter-spacing:-.2px;color:#092342!important}
+#categoryCards .card p{font-size:11.5px!important;line-height:1.7!important;color:#64768a!important}
+#categoryCards .btn{background:#092342!important;color:#fff!important;border-radius:5px!important;font-size:11px!important;padding:10px 14px!important}
+#categoryCards .btn:hover{background:#087e91!important}
+#offers{margin-top:25px!important}
+#offerTitle{font-size:clamp(22px,3vw,30px)!important;border-left:4px solid #d9b66f;padding-left:13px}
+#offerStatus{color:#60758a;font-size:13px}
+.offer-card{border:1px solid #e0e8ef!important;border-radius:11px!important;box-shadow:0 10px 28px rgba(9,35,66,.07)!important;padding:20px!important;position:relative;overflow:hidden}
+.offer-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00c2d8,#d9b66f)}
+.offer-logo{border-radius:8px!important;background:#fff!important}
+.offer-partner-name{color:#092342!important}
+.offer-kicker{color:#07889a!important;background:#e7f8fa!important;border-radius:3px!important;padding:4px 8px!important;font-size:9px!important;font-weight:800!important;letter-spacing:1px!important}
+.offer-product-name{color:#092342!important;font-size:17px!important}
+.offer-card .btn{background:#092342!important;color:#fff!important;border-radius:5px!important;padding:12px 16px!important}
+.offer-card .btn:hover{background:#087e91!important}
+.trust-section{border-radius:10px!important;border-top:3px solid #d9b66f!important;box-shadow:0 8px 25px rgba(9,35,66,.04)}
+.note{border-left-color:#d9b66f!important;background:#fffaf0!important}
+@media(max-width:760px){
+ .finance-conversion-hero .corporate-hero{grid-template-columns:1fr!important;min-height:0!important}
+ .finance-conversion-hero .corporate-copy{padding:22px 0 18px!important}
+ .finance-conversion-hero .corporate-photo{min-height:170px!important;margin:0 0 18px!important}
+ .finance-conversion-hero h1{font-size:34px!important}
+ .finance-trust-strip .container{grid-template-columns:1fr!important}
+ #categoryCards .card-image{height:170px!important}
+}
+</style>
 </head>
 
 <body>
