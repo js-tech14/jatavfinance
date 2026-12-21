@@ -1078,6 +1078,52 @@ header.site-header .site-menu-toggle{display:none!important;}
  #categoryCards .card-image{height:170px!important}
 }
 </style>
+
+<style id="finance-offer-card-compact-height">
+/* Reduce the height of each live partner offer card without hiding details */
+#offerCards .offer-card{
+  padding:12px!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+#offerCards .offer-visual{
+  min-height:205px!important;
+  padding:10px 8px!important;
+  gap:9px!important;
+}
+#offerCards .offer-logo{height:82px!important;width:min(100%,118px)!important}
+#offerCards .offer-main{padding:3px 0!important}
+#offerCards .offer-kicker{margin-bottom:6px!important;padding:5px 9px!important}
+#offerCards .offer-product-name{font-size:22px!important;margin:0 0 8px!important}
+#offerCards .offer-description{
+  margin:0 0 9px!important;
+  padding:10px 12px!important;
+}
+#offerCards .offer-description-label{margin-bottom:5px!important}
+#offerCards .offer-description-text{font-size:12px!important;line-height:1.5!important;margin-bottom:5px!important}
+#offerCards .offer-description-list{gap:5px 7px!important}
+#offerCards .offer-description-list li{
+  padding:6px 7px 6px 23px!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+#offerCards .offer-description-list li:before{left:7px!important;top:6px!important}
+#offerCards .offer-main .btn{padding:10px 19px!important;font-size:12px!important}
+#offerCards .offer-benefits{padding:0 12px 9px!important}
+#offerCards .offer-benefits-title{margin:0 -12px 7px!important;padding:11px 12px!important;font-size:14px!important}
+#offerCards .offer-benefits .offer-details{padding:6px 0!important;font-size:11px!important;line-height:1.45!important}
+@media(max-width:900px){
+ #offerCards .offer-card{gap:12px!important}
+ #offerCards .offer-visual{min-height:180px!important}
+}
+@media(max-width:600px){
+ #offerCards .offer-card{padding:11px!important;gap:10px!important}
+ #offerCards .offer-visual{min-height:115px!important}
+ #offerCards .offer-logo{height:65px!important;width:105px!important}
+ #offerCards .offer-product-name{font-size:20px!important}
+ #offerCards .offer-benefits-title{font-size:13px!important}
+}
+</style>
 </head>
 
 <body>
