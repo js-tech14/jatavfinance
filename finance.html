@@ -953,6 +953,51 @@ header.site-header .site-menu-toggle{display:none!important;}
 }
 </style>
 
+
+<style id="finance-apply-focused-design">
+.finance-conversion-hero{background:linear-gradient(115deg,#f3f8fc 0%,#e8f2f7 55%,#dcebf2 100%)!important;overflow:hidden}
+.finance-conversion-hero .corporate-hero{min-height:285px!important;grid-template-columns:56% 44%!important;align-items:center!important}
+.finance-conversion-hero .corporate-copy{padding:22px 28px 22px 0!important}
+.finance-conversion-hero .breadcrumb{margin-bottom:10px!important}
+.finance-conversion-hero .hero-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:9px!important;padding:6px 10px;border-radius:30px;background:#dff5f7;color:#087e91!important;font-size:10px!important;letter-spacing:1.1px!important}
+.finance-conversion-hero .hero h1,.finance-conversion-hero h1{max-width:590px;font-size:clamp(30px,3.7vw,45px)!important;line-height:1.12!important;letter-spacing:-1.2px!important;margin:0 0 10px!important;color:#092342!important}
+.finance-conversion-hero h1 span{color:#087e91!important}
+.finance-conversion-hero p{max-width:510px!important;font-size:13px!important;line-height:1.65!important;color:#526477!important}
+.finance-conversion-hero .corporate-photo{min-height:250px!important;border-radius:16px 0 0 16px;background-image:linear-gradient(90deg,rgba(232,242,247,.08),rgba(9,35,66,.04)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85')!important;background-position:center!important;box-shadow:0 14px 34px rgba(9,35,66,.12)}
+.finance-conversion-hero .corporate-actions{margin-top:16px!important;gap:10px}
+.finance-primary-cta,.finance-secondary-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.finance-primary-cta{background:#092342;color:#fff!important;box-shadow:0 7px 17px rgba(9,35,66,.18)}
+.finance-primary-cta:hover{background:#087e91;transform:translateY(-2px);box-shadow:0 10px 22px rgba(9,35,66,.2)}
+.finance-secondary-cta{border:1px solid #b9cbd8;color:#092342!important;background:rgba(255,255,255,.7)}
+.finance-secondary-cta:hover{background:#fff;transform:translateY(-2px)}
+.finance-hero-points{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:14px;color:#526477;font-size:10px;font-weight:600}
+.finance-hero-points span{display:inline-flex;align-items:center;gap:5px}
+.finance-hero-points b{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#d9f3ee;color:#087e67;font-size:10px}
+.finance-trust-strip{background:#fff;border-bottom:1px solid #e7eef3}
+.finance-trust-strip .container{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;gap:12px}
+.finance-trust-strip .container>div{display:flex;align-items:center;justify-content:center;gap:10px}
+.finance-trust-strip strong{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#edf5f8;color:#087e91;font-size:10px}
+.finance-trust-strip span{font-size:11px;font-weight:700;color:#344b60}
+#product-options{padding-top:25px!important}
+#product-options .intro{margin-bottom:18px!important}
+#product-options .intro h2{margin:5px 0 6px!important}
+#categoryCards .card{border-radius:13px!important;box-shadow:0 7px 22px rgba(9,35,66,.07)!important;transition:transform .22s,box-shadow .22s,border-color .22s!important}
+#categoryCards .card:hover{transform:translateY(-5px)!important;box-shadow:0 14px 28px rgba(9,35,66,.12)!important;border-color:#a8dce2!important}
+#categoryCards .card-content{padding:16px!important}
+#categoryCards .card h3{font-size:17px!important}
+#categoryCards .card p{font-size:12px!important;line-height:1.65!important}
+#categoryCards .btn{display:inline-flex!important;align-items:center;gap:7px;background:#092342!important;color:#fff!important;padding:11px 15px!important;border-radius:7px!important}
+#categoryCards .btn:hover{background:#087e91!important}
+@media(max-width:760px){
+ .finance-conversion-hero .corporate-hero{grid-template-columns:1fr!important;min-height:0!important}
+ .finance-conversion-hero .corporate-copy{padding:18px 0 16px!important}
+ .finance-conversion-hero .corporate-photo{min-height:155px!important;border-radius:12px;margin-bottom:16px}
+ .finance-conversion-hero h1{font-size:32px!important}
+ .finance-hero-points{gap:7px 10px}
+ .finance-trust-strip .container{grid-template-columns:1fr;padding:10px 0;gap:8px}
+ .finance-trust-strip .container>div{justify-content:flex-start}
+}
+</style>
 </head>
 
 <body>
@@ -971,15 +1016,16 @@ header.site-header .site-menu-toggle{display:none!important;}
   </div>
 </header>
 
-  <section class="hero"><div class="container corporate-hero"><div class="corporate-copy"><div class="breadcrumb"><a href="index.html">Home</a> / Finance</div><div class="hero-tag">FINANCE FOR YOUR GOALS</div><h1>Your ambitions.<br><span>More possibilities.</span></h1><p>Explore loans and credit cards with clear information and assistance for your next financial step.</p><div class="corporate-actions"><a class="btn" href="#product-options">Explore Finance →</a><a class="outline-btn" href="contact.html">Talk to Us</a></div></div><div class="corporate-photo" role="img" aria-label="Financial planning documents"></div></div></section>
+  <section class="hero finance-conversion-hero"><div class="container corporate-hero"><div class="corporate-copy"><div class="breadcrumb"><a href="index.html">Home</a> / Finance</div><div class="hero-tag">YOUR NEXT FINANCIAL STEP STARTS HERE</div><h1>Find the right finance option for <span>your goals.</span></h1><p>Explore loan and credit card offers from our listed partners. Compare the available options, understand the details and apply when you find the one that suits your needs.</p><div class="corporate-actions"><a class="finance-primary-cta" href="#product-options">Explore Offers <span aria-hidden="true">→</span></a><a class="finance-secondary-cta" href="contact.html">Get Assistance</a></div><div class="finance-hero-points"><span><b>✓</b> Multiple finance categories</span><span><b>✓</b> Clear offer details</span><span><b>✓</b> Guided application process</span></div></div><div class="corporate-photo" role="img" aria-label="People reviewing financial options together"></div></div></section>
+<section class="finance-trust-strip" aria-label="How Jatav Finance helps"><div class="container"><div><strong>01</strong><span>Choose a product</span></div><div><strong>02</strong><span>Explore partner offers</span></div><div><strong>03</strong><span>Review details and apply</span></div></div></section>
 
   <main class="main-section" id="product-options">
     <div class="container">
 
       <div class="intro">
-        <span class="section-tag">FINANCIAL PRODUCTS</span>
-        <h2>Explore Your Finance Options</h2>
-        <p>Discover different finance options and understand the application process based on your needs and eligibility.</p>
+        <span class="section-tag">CHOOSE WHAT YOU NEED</span>
+        <h2>Explore offers made for your next move</h2>
+        <p>Select a category to see the currently available partner offers, key details and application options.</p>
       </div>
 
       <div class="cards" id="categoryCards">
@@ -992,7 +1038,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           <div class="card-content">
             <h3>Personal Loan</h3>
             <p>Explore personal loan options for eligible needs such as planned expenses, emergencies and other personal requirements.</p>
-            <a class="btn" href="finance.html?category=Personal%20Loan">View Offers →</a>
+            <a class="btn" href="finance.html?category=Personal%20Loan">Explore Offers <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
