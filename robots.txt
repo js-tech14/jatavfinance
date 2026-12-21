@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /admin-customers.html
+Disallow: /admin-enquiries.html
+Disallow: /admin-settings.html
+
+Sitemap: https://js-tech14.github.io/jatavfinance/sitemap.xml
