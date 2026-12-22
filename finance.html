@@ -1124,6 +1124,53 @@ header.site-header .site-menu-toggle{display:none!important;}
  #offerCards .offer-benefits-title{font-size:13px!important}
 }
 </style>
+<style id="jatav-finance-mega-menu">
+.site-nav{position:static!important}
+.jf-finance-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-finance-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-finance-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-finance-mega:hover .jf-finance-trigger,.jf-finance-mega.is-open .jf-finance-trigger{color:#07899a}
+.jf-finance-mega:hover .jf-finance-trigger span,.jf-finance-mega.is-open .jf-finance-trigger span{transform:rotate(180deg)}
+.jf-mega-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:310px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #00c2d8;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-finance-mega:hover .jf-mega-panel,.jf-finance-mega:focus-within .jf-mega-panel,.jf-finance-mega.is-open .jf-mega-panel{display:grid}
+.jf-mega-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-mega-eyebrow{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.jf-mega-sidebar>strong{font-size:17px;color:#fff;margin:1px 0 12px}
+.jf-mega-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:6px;color:#e8f3f8!important;font-size:12px!important;font-weight:600!important;white-space:normal!important}
+.jf-mega-sidebar>a span{color:#00c2d8;font-size:20px}
+.jf-mega-sidebar>a:hover{background:rgba(255,255,255,.12);color:#fff!important}
+.jf-mega-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-mega-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-mega-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-mega-heading>a,.jf-mega-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-mega-heading>a:hover,.jf-mega-footer>a:hover{color:#07899a!important}
+.jf-mega-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:20px 0;flex:1}
+.jf-mega-column h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-mega-column>a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-mega-column>a:hover{color:#07899a!important}
+.jf-mega-column small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-mega-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-mega-footer>span{font-size:10px;color:#718096}
+.jf-mega-footer>a{color:#087e91!important}
+@media(max-width:850px){
+ .jf-finance-mega{height:auto;display:block;width:100%}
+ .jf-finance-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-mega-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-mega-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-mega-sidebar>strong{grid-column:1/-1;margin-bottom:5px}
+ .jf-mega-eyebrow{grid-column:1/-1}
+ .jf-mega-sidebar>a{font-size:11px!important;padding:8px}
+ .jf-mega-content{padding:14px}
+ .jf-mega-columns{gap:10px;padding:14px 0}
+ .jf-mega-column h4{font-size:8px}
+ .jf-mega-column>a{font-size:10px!important}
+ .jf-mega-column small{font-size:9px}
+ .jf-mega-footer{align-items:flex-start;flex-direction:column}
+ .jf-finance-mega:hover .jf-mega-panel{display:none}
+ .jf-finance-mega.is-open .jf-mega-panel,.jf-finance-mega:focus-within .jf-mega-panel{display:grid}
+}
+@media(max-width:420px){.jf-mega-columns{grid-template-columns:1fr 1fr}.jf-mega-column:last-child{grid-column:1/-1}}
+</style>
 </head>
 
 <body>
@@ -1136,7 +1183,40 @@ header.site-header .site-menu-toggle{display:none!important;}
     </a>
     <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="insurance.html">Insurance</a><a href="finance.html">Finance</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><a href="insurance.html">Insurance</a>
+      <div class="jf-finance-mega">
+        <button class="jf-finance-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Finance <span aria-hidden="true">⌄</span></button>
+        <div class="jf-mega-panel">
+          <div class="jf-mega-sidebar">
+            <span class="jf-mega-eyebrow">FINANCE PRODUCTS</span>
+            <strong>Find the right option</strong>
+            <a href="finance.html?category=Personal%20Loan">Personal Loan <span>›</span></a>
+            <a href="finance.html?category=Business%20Loan">Business Loan <span>›</span></a>
+            <a href="finance.html?category=Home%20Loan">Home Loan <span>›</span></a>
+            <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <span>›</span></a>
+            <a href="finance.html?category=Credit%20Card">Credit Card <span>›</span></a>
+          </div>
+          <div class="jf-mega-content">
+            <div class="jf-mega-heading"><span>JATAV FINANCE</span><a href="finance.html">View all finance offers <b>→</b></a></div>
+            <div class="jf-mega-columns">
+              <div class="jf-mega-column"><h4>PERSONAL FINANCE</h4>
+                <a href="finance.html?category=Personal%20Loan">Personal Loan <small>For planned and urgent needs</small></a>
+                <a href="finance.html?category=Credit%20Card">Credit Cards <small>Explore card options</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>PROPERTY & BUSINESS</h4>
+                <a href="finance.html?category=Home%20Loan">Home Loan <small>For your dream home</small></a>
+                <a href="finance.html?category=Business%20Loan">Business Loan <small>Funding for business needs</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>VEHICLE & SUPPORT</h4>
+                <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <small>Finance for your vehicle</small></a>
+                <a href="contact.html">Talk to our team <small>Get help choosing an option</small></a>
+              </div>
+            </div>
+            <div class="jf-mega-footer"><span>Compare available partner offers before applying.</span><a href="finance.html">Explore Finance <b>→</b></a></div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
     </nav>
     <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
   </div>
