@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking Services | Jatav Finance</title>
+<meta name="description" content="Explore savings accounts, current accounts, fixed deposits, recurring deposits, salary accounts and business banking with Jatav Finance.">
+<meta name="theme-color" content="#092342">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#092342;--cyan:#00c2d8;--gold:#d9b66f;--ink:#17324d;--muted:#687b8e;--line:#e3ebf1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--ink);background:#f5f8fb;line-height:1.65}a{text-decoration:none}
+.site-header{position:relative;z-index:100;width:100%;padding:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(9,35,66,.06)}
+.site-header-inner{max-width:1200px;min-height:78px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{display:flex;align-items:center;gap:10px;color:var(--navy);flex:none}.site-brand-mark{width:42px;height:42px;border:2px solid var(--cyan);border-radius:10px;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:17px}.site-brand-copy{display:flex;flex-direction:column;line-height:1.2}.site-brand-copy strong{font-size:17px;letter-spacing:.3px}.site-brand-copy em{font-style:normal;color:#087e91}.site-brand-copy small{font-size:9px;color:#718096;letter-spacing:.35px;margin-top:4px}
+.site-nav{display:flex;align-items:center;gap:22px}.site-nav>a{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}.site-nav>a:hover{color:#008fa2}.site-header-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--navy);color:#fff;border-radius:7px;font-size:13px;font-weight:700;white-space:nowrap}.site-menu-toggle{display:none;border:0;background:transparent;color:var(--navy);font-size:25px;cursor:pointer}
+<style id="jatav-finance-mega-menu">
+.site-nav{position:static!important}
+.jf-finance-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-finance-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-finance-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-finance-mega:hover .jf-finance-trigger,.jf-finance-mega.is-open .jf-finance-trigger{color:#07899a}
+.jf-finance-mega:hover .jf-finance-trigger span,.jf-finance-mega.is-open .jf-finance-trigger span{transform:rotate(180deg)}
+.jf-mega-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:310px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #00c2d8;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-finance-mega:hover .jf-mega-panel,.jf-finance-mega:focus-within .jf-mega-panel,.jf-finance-mega.is-open .jf-mega-panel{display:grid}
+.jf-mega-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-mega-eyebrow{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.jf-mega-sidebar>strong{font-size:17px;color:#fff;margin:1px 0 12px}
+.jf-mega-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:6px;color:#e8f3f8!important;font-size:12px!important;font-weight:600!important;white-space:normal!important}
+.jf-mega-sidebar>a span{color:#00c2d8;font-size:20px}
+.jf-mega-sidebar>a:hover{background:rgba(255,255,255,.12);color:#fff!important}
+.jf-mega-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-mega-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-mega-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-mega-heading>a,.jf-mega-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-mega-heading>a:hover,.jf-mega-footer>a:hover{color:#07899a!important}
+.jf-mega-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:20px 0;flex:1}
+.jf-mega-column h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-mega-column>a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-mega-column>a:hover{color:#07899a!important}
+.jf-mega-column small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-mega-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-mega-footer>span{font-size:10px;color:#718096}
+.jf-mega-footer>a{color:#087e91!important}
+@media(max-width:850px){
+ .jf-finance-mega{height:auto;display:block;width:100%}
+ .jf-finance-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-mega-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-mega-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-mega-sidebar>strong{grid-column:1/-1;margin-bottom:5px}
+ .jf-mega-eyebrow{grid-column:1/-1}
+ .jf-mega-sidebar>a{font-size:11px!important;padding:8px}
+ .jf-mega-content{padding:14px}
+ .jf-mega-columns{gap:10px;padding:14px 0}
+ .jf-mega-column h4{font-size:8px}
+ .jf-mega-column>a{font-size:10px!important}
+ .jf-mega-column small{font-size:9px}
+ .jf-mega-footer{align-items:flex-start;flex-direction:column}
+ .jf-finance-mega:hover .jf-mega-panel{display:none}
+ .jf-finance-mega.is-open .jf-mega-panel,.jf-finance-mega:focus-within .jf-mega-panel{display:grid}
+}
+@media(max-width:420px){.jf-mega-columns{grid-template-columns:1fr 1fr}.jf-mega-column:last-child{grid-column:1/-1}}
+</style>
+<style id="jatav-insurance-mega-menu">
+.jf-insurance-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-insurance-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-insurance-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-insurance-mega:hover .jf-insurance-trigger,.jf-insurance-mega.is-open .jf-insurance-trigger{color:#07899a}
+.jf-insurance-mega:hover .jf-insurance-trigger span,.jf-insurance-mega.is-open .jf-insurance-trigger span{transform:rotate(180deg)}
+.jf-insurance-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:300px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #d9b66f;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-insurance-mega:hover .jf-insurance-panel,.jf-insurance-mega:focus-within .jf-insurance-panel,.jf-insurance-mega.is-open .jf-insurance-panel{display:grid}
+.jf-insurance-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-insurance-sidebar>span{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.jf-insurance-sidebar>strong{font-size:17px;color:#fff;margin:1px 0 12px}
+.jf-insurance-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:6px;color:#e8f3f8!important;font-size:12px!important;font-weight:600!important;white-space:normal!important}
+.jf-insurance-sidebar>a b{color:#00c2d8;font-size:19px}
+.jf-insurance-sidebar>a:hover{background:rgba(255,255,255,.12)}
+.jf-insurance-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-insurance-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-insurance-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-insurance-heading>a,.jf-insurance-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-insurance-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:20px 0;flex:1}
+.jf-insurance-columns h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-insurance-columns a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-insurance-columns a:hover{color:#07899a!important}
+.jf-insurance-columns small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-insurance-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-insurance-footer>span{font-size:10px;color:#718096}
+@media(max-width:850px){
+ .jf-insurance-mega{height:auto;display:block;width:100%}
+ .jf-insurance-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-insurance-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-insurance-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-insurance-sidebar>span,.jf-insurance-sidebar>strong{grid-column:1/-1}
+ .jf-insurance-sidebar>strong{margin-bottom:5px}
+ .jf-insurance-sidebar>a{font-size:11px!important;padding:8px}
+ .jf-insurance-content{padding:14px}
+ .jf-insurance-columns{gap:10px;padding:14px 0}
+ .jf-insurance-columns h4{font-size:8px}
+ .jf-insurance-columns a{font-size:10px!important}
+ .jf-insurance-columns small{font-size:9px}
+ .jf-insurance-footer{align-items:flex-start;flex-direction:column}
+ .jf-insurance-mega:hover .jf-insurance-panel{display:none}
+ .jf-insurance-mega.is-open .jf-insurance-panel,.jf-insurance-mega:focus-within .jf-insurance-panel{display:grid}
+}
+@media(max-width:420px){.jf-insurance-columns{grid-template-columns:1fr 1fr}.jf-insurance-columns>div:last-child{grid-column:1/-1}}
+</style>
+<style id="jatav-banking-mega-menu">
+.jf-banking-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-banking-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-banking-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-banking-mega:hover .jf-banking-trigger,.jf-banking-mega.is-open .jf-banking-trigger{color:#07899a}
+.jf-banking-mega:hover .jf-banking-trigger span,.jf-banking-mega.is-open .jf-banking-trigger span{transform:rotate(180deg)}
+.jf-banking-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:310px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #d9b66f;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-banking-mega:hover .jf-banking-panel,.jf-banking-mega:focus-within .jf-banking-panel,.jf-banking-mega.is-open .jf-banking-panel{display:grid}
+.jf-banking-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-banking-sidebar>span{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.jf-banking-sidebar>strong{font-size:16px;color:#fff;margin:1px 0 10px}
+.jf-banking-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:6px;color:#e8f3f8!important;font-size:11px!important;font-weight:600!important;white-space:normal!important}
+.jf-banking-sidebar>a b{color:#00c2d8;font-size:19px}
+.jf-banking-sidebar>a:hover{background:rgba(255,255,255,.12)}
+.jf-banking-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-banking-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-banking-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-banking-heading>a,.jf-banking-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-banking-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0;flex:1}
+.jf-banking-columns h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-banking-columns a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-banking-columns a:hover{color:#07899a!important}
+.jf-banking-columns small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-banking-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-banking-footer>span{font-size:10px;color:#718096}
+@media(max-width:850px){
+ .jf-banking-mega{height:auto;display:block;width:100%}
+ .jf-banking-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-banking-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-banking-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-banking-sidebar>span,.jf-banking-sidebar>strong{grid-column:1/-1}
+ .jf-banking-sidebar>strong{margin-bottom:5px}
+ .jf-banking-sidebar>a{font-size:10px!important;padding:8px}
+ .jf-banking-content{padding:14px}
+ .jf-banking-columns{gap:10px;padding:14px 0}
+ .jf-banking-columns h4{font-size:8px}
+ .jf-banking-columns a{font-size:10px!important}
+ .jf-banking-columns small{font-size:9px}
+ .jf-banking-footer{align-items:flex-start;flex-direction:column}
+ .jf-banking-mega:hover .jf-banking-panel{display:none}
+ .jf-banking-mega.is-open .jf-banking-panel,.jf-banking-mega:focus-within .jf-banking-panel{display:grid}
+}
+@media(max-width:420px){.jf-banking-columns{grid-template-columns:1fr 1fr}.jf-banking-columns>div:last-child{grid-column:1/-1}}
+</style>
+@media(max-width:850px){.site-header-inner{min-height:68px;padding:9px 16px;gap:10px;flex-wrap:wrap}.site-menu-toggle{display:block;order:3;margin-left:auto}.site-header-cta{order:2;padding:10px 12px;font-size:11px}.site-nav{display:none;order:4;width:100%;align-items:stretch;flex-direction:column;gap:0;padding:8px 0 12px}.site-nav.is-open{display:flex}.site-nav>a{padding:11px 4px;border-bottom:1px solid #edf1f5}.site-header-inner{position:relative}}
+.banking-hero{background:radial-gradient(circle at 82% 20%,rgba(0,194,216,.2),transparent 30%),linear-gradient(115deg,#06182e,#092342 58%,#10516b);color:#fff;padding:62px 20px 58px;position:relative;overflow:hidden}.banking-hero:after{content:"JT";position:absolute;right:7%;top:-45px;font-size:250px;font-weight:800;color:rgba(255,255,255,.04);line-height:1}.banking-wrap{max-width:1120px;margin:auto;position:relative;z-index:1}.eyebrow{display:inline-block;color:#f0d69c;background:rgba(217,182,111,.12);border:1px solid rgba(217,182,111,.35);padding:6px 11px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1.6px}.banking-hero h1{font-size:clamp(32px,4.8vw,50px);line-height:1.15;letter-spacing:-1px;margin:17px 0 12px;max-width:720px}.banking-hero h1 span{color:var(--cyan)}.banking-hero p{max-width:650px;color:#d8e7f0;font-size:14px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero-actions a{padding:11px 17px;border-radius:5px;font-size:12px;font-weight:700}.hero-primary{background:var(--gold);color:var(--navy)}.hero-secondary{border:1px solid rgba(255,255,255,.45);color:#fff}
+main{max-width:1120px;margin:auto;padding:42px 20px 70px}.section-intro{text-align:center;max-width:720px;margin:0 auto 28px}.section-intro span{color:#07899a;font-size:10px;font-weight:800;letter-spacing:1.6px}.section-intro h2{color:var(--navy);font-size:clamp(24px,3.4vw,34px);margin:8px 0}.section-intro p{color:var(--muted);font-size:13px;margin:0}
+.bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.bank-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:22px;box-shadow:0 7px 22px rgba(9,35,66,.045);position:relative;overflow:hidden;scroll-margin-top:100px;transition:.2s}.bank-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold))}.bank-card:hover{transform:translateY(-4px);box-shadow:0 13px 28px rgba(9,35,66,.09);border-color:#b8e9ed}.bank-icon{width:44px;height:44px;border-radius:10px;background:#e8f8fa;color:#087f91;display:grid;place-items:center;font-size:22px;margin-bottom:14px}.bank-card h3{color:var(--navy);font-size:17px;margin:0 0 7px}.bank-card p{font-size:12px;color:var(--muted);margin:0 0 16px;min-height:58px}.bank-card a{display:inline-flex;align-items:center;gap:7px;color:#087f91;font-size:11px;font-weight:800}.banking-note{margin-top:25px;padding:15px 17px;background:#fff;border-left:3px solid var(--gold);border-radius:7px;color:#65778a;font-size:11px}
+.bank-cta{margin-top:35px;padding:27px 28px;border-radius:12px;background:linear-gradient(110deg,#092342,#10516b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px}.bank-cta h2{font-size:21px;margin:0 0 5px}.bank-cta p{font-size:12px;color:#d6e5ee;margin:0}.bank-cta a{background:var(--gold);color:var(--navy);padding:11px 16px;border-radius:5px;font-size:11px;font-weight:800;white-space:nowrap}
+footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font-size:11px}footer strong{color:#fff}footer a{color:#54d3df}
+@media(max-width:800px){.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-cta{align-items:flex-start;flex-direction:column}.banking-hero{padding:45px 20px}}
+@media(max-width:520px){.bank-grid{grid-template-columns:1fr}.bank-card p{min-height:0}.banking-hero h1{font-size:33px}.bank-cta{padding:22px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html" aria-label="Jatav Finance Home">
+      <span class="site-brand-mark">JT</span>
+      <span class="site-brand-copy"><strong>JATAV <em>FINANCE</em></strong><small>Powered by Jatav Technologies</small></span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="index.html">Home</a><div class="jf-insurance-mega">
+        <button class="jf-insurance-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Insurance <span aria-hidden="true">⌄</span></button>
+        <div class="jf-insurance-panel">
+          <div class="jf-insurance-sidebar">
+            <span>INSURANCE SOLUTIONS</span><strong>Protect what matters</strong>
+            <a href="insurance.html#health-insurance">Health Insurance <b>›</b></a>
+            <a href="insurance.html#life-insurance">Life Insurance <b>›</b></a>
+            <a href="insurance.html#motor-insurance">Motor Insurance <b>›</b></a>
+            <a href="insurance.html#term-insurance">Term Insurance <b>›</b></a>
+          </div>
+          <div class="jf-insurance-content">
+            <div class="jf-insurance-heading"><span>JATAV FINANCE</span><a href="insurance.html">Explore all insurance options →</a></div>
+            <div class="jf-insurance-columns">
+              <div><h4>HEALTH & WELLNESS</h4><a href="insurance.html#health-insurance">Health Insurance<small>Explore medical and hospitalisation cover</small></a></div>
+              <div><h4>LIFE & FAMILY</h4><a href="insurance.html#life-insurance">Life Insurance<small>Financial protection for your loved ones</small></a><a href="insurance.html#term-insurance">Term Insurance<small>Explore term protection plans</small></a></div>
+              <div><h4>VEHICLE PROTECTION</h4><a href="insurance.html#motor-insurance">Motor Insurance<small>Cover options for cars and two-wheelers</small></a><a href="contact.html">Talk to our team<small>Get help choosing an option</small></a></div>
+            </div>
+            <div class="jf-insurance-footer"><span>Explore available insurance options and policy details.</span><a href="insurance.html">View Insurance Options →</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="jf-finance-mega">
+        <button class="jf-finance-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Finance <span aria-hidden="true">⌄</span></button>
+        <div class="jf-mega-panel">
+          <div class="jf-mega-sidebar">
+            <span class="jf-mega-eyebrow">FINANCE PRODUCTS</span>
+            <strong>Find the right option</strong>
+            <a href="finance.html?category=Personal%20Loan">Personal Loan <span>›</span></a>
+            <a href="finance.html?category=Business%20Loan">Business Loan <span>›</span></a>
+            <a href="finance.html?category=Home%20Loan">Home Loan <span>›</span></a>
+            <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <span>›</span></a>
+            <a href="finance.html?category=Credit%20Card">Credit Card <span>›</span></a>
+          </div>
+          <div class="jf-mega-content">
+            <div class="jf-mega-heading"><span>JATAV FINANCE</span><a href="finance.html">View all finance offers <b>→</b></a></div>
+            <div class="jf-mega-columns">
+              <div class="jf-mega-column"><h4>PERSONAL FINANCE</h4>
+                <a href="finance.html?category=Personal%20Loan">Personal Loan <small>For planned and urgent needs</small></a>
+                <a href="finance.html?category=Credit%20Card">Credit Cards <small>Explore card options</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>PROPERTY & BUSINESS</h4>
+                <a href="finance.html?category=Home%20Loan">Home Loan <small>For your dream home</small></a>
+                <a href="finance.html?category=Business%20Loan">Business Loan <small>Funding for business needs</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>VEHICLE & SUPPORT</h4>
+                <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <small>Finance for your vehicle</small></a>
+                <a href="contact.html">Talk to our team <small>Get help choosing an option</small></a>
+              </div>
+            </div>
+            <div class="jf-mega-footer"><span>Compare available partner offers before applying.</span><a href="finance.html">Explore Finance <b>→</b></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="jf-banking-mega">
+        <button class="jf-banking-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Banking <span aria-hidden="true">⌄</span></button>
+        <div class="jf-banking-panel">
+          <div class="jf-banking-sidebar">
+            <span>BANKING SERVICES</span><strong>Everyday banking, made simple</strong>
+            <a href="banking.html#savings-account">Savings Account <b>›</b></a>
+            <a href="banking.html#current-account">Current Account <b>›</b></a>
+            <a href="banking.html#fixed-deposit">Fixed Deposit (FD) <b>›</b></a>
+            <a href="banking.html#recurring-deposit">Recurring Deposit (RD) <b>›</b></a>
+            <a href="banking.html#salary-account">Salary Account <b>›</b></a>
+            <a href="banking.html#business-banking">Business Banking <b>›</b></a>
+          </div>
+          <div class="jf-banking-content">
+            <div class="jf-banking-heading"><span>JATAV FINANCE</span><a href="banking.html">Explore all banking services →</a></div>
+            <div class="jf-banking-columns">
+              <div><h4>PERSONAL BANKING</h4>
+                <a href="banking.html#savings-account">Savings Account<small>Everyday banking and savings</small></a>
+                <a href="banking.html#salary-account">Salary Account<small>Banking for salaried professionals</small></a>
+              </div>
+              <div><h4>SAVE & GROW</h4>
+                <a href="banking.html#fixed-deposit">Fixed Deposit (FD)<small>Explore fixed-term deposit options</small></a>
+                <a href="banking.html#recurring-deposit">Recurring Deposit (RD)<small>Build savings through regular deposits</small></a>
+              </div>
+              <div><h4>BUSINESS BANKING</h4>
+                <a href="banking.html#current-account">Current Account<small>For day-to-day business transactions</small></a>
+                <a href="banking.html#business-banking">Business Banking<small>Explore banking for your business</small></a>
+              </div>
+            </div>
+            <div class="jf-banking-footer"><span>Compare product features and check eligibility with the bank.</span><a href="banking.html">View Banking Services →</a></div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<section class="banking-hero"><div class="banking-wrap"><span class="eyebrow">BANKING SERVICES</span><h1>Banking that fits your <span>everyday needs.</span></h1><p>Explore everyday banking, savings and deposit options, and business banking solutions. Jatav Finance helps you understand available options and connect with the right banking partner.</p><div class="hero-actions"><a class="hero-primary" href="#banking-options">Explore Banking Options →</a><a class="hero-secondary" href="contact.html">Talk to Our Team</a></div></div></section>
+<main id="banking-options">
+<div class="section-intro"><span>EXPLORE BANKING</span><h2>Choose the banking service you need</h2><p>Compare the basic purpose of each banking option and contact our team for assistance with partner products, eligibility and documentation.</p></div>
+<div class="bank-grid">
+<article class="bank-card" id="savings-account"><div class="bank-icon">▤</div><h3>Savings Account</h3><p>For everyday deposits, withdrawals, digital payments and building personal savings.</p><a href="contact.html?service=Savings%20Account">Explore options <b>→</b></a></article>
+<article class="bank-card" id="current-account"><div class="bank-icon">▣</div><h3>Current Account</h3><p>Banking for businesses that need regular transactions and payment collections.</p><a href="contact.html?service=Current%20Account">Explore options <b>→</b></a></article>
+<article class="bank-card" id="fixed-deposit"><div class="bank-icon">◈</div><h3>Fixed Deposit (FD)</h3><p>Explore deposit options where funds are placed for a selected tenure at bank-defined rates.</p><a href="contact.html?service=Fixed%20Deposit">Explore options <b>→</b></a></article>
+<article class="bank-card" id="recurring-deposit"><div class="bank-icon">◷</div><h3>Recurring Deposit (RD)</h3><p>A regular deposit option designed to help you build savings over a chosen period.</p><a href="contact.html?service=Recurring%20Deposit">Explore options <b>→</b></a></article>
+<article class="bank-card" id="salary-account"><div class="bank-icon">₹</div><h3>Salary Account</h3><p>Banking accounts offered through employers for salary credits and everyday use.</p><a href="contact.html?service=Salary%20Account">Explore options <b>→</b></a></article>
+<article class="bank-card" id="business-banking"><div class="bank-icon">▦</div><h3>Business Banking</h3><p>Explore banking services that can support business payments and day-to-day operations.</p><a href="contact.html?service=Business%20Banking">Explore options <b>→</b></a></article>
+</div>
+<div class="banking-note">Banking products, interest rates, charges, features and eligibility are determined by the respective bank. Jatav Finance provides information and assistance with partner options; final approval and terms are subject to the bank.</div>
+<div class="bank-cta"><div><h2>Need help choosing a banking option?</h2><p>Share what you are looking for and our team can guide you to the next step.</p></div><a href="contact.html">Contact Jatav Finance →</a></div>
+</main>
+<footer><strong>JATAV FINANCE</strong> · Powered by Jatav Technologies · <a href="contact.html">Contact Us</a></footer>
+</body></html>
