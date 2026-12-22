@@ -303,9 +303,43 @@ header.site-header .site-menu-toggle{display:none!important;}
       </section>
 
       <section class="form-box">
-        <h2>Send an Enquiry</h2>
+        <h2>Start Your Enquiry</h2>
+        <p>Tell us what you are looking for. Our team can guide you through the next steps.</p>
+        <form id="enquiryForm" method="post">
+          <label for="customerName">Full Name *</label>
+          <input id="customerName" name="name" type="text" placeholder="Enter your name" required>
 
-        <p>Use our secure enquiry page to send your finance or insurance request to our team.</p><p><a href="index.html#enquiryForm">Open Customer Enquiry Form</a></p><p class="note">Please do not share sensitive financial information.</p>
+          <label for="customerPhone">Mobile Number *</label>
+          <input id="customerPhone" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+
+          <label for="customerEmail">Email Address</label>
+          <input id="customerEmail" name="email" type="email" placeholder="Enter your email">
+
+          <label for="customerCity">City</label>
+          <input id="customerCity" name="city" type="text" placeholder="Enter your city">
+
+          <label for="productSelect">Select Product *</label>
+          <select id="productSelect" name="product" required>
+            <option value="">Choose a product</option>
+            <optgroup label="Insurance">
+              <option>Health Insurance</option><option>Life Insurance</option><option>Motor Insurance</option><option>Term Insurance</option>
+            </optgroup>
+            <optgroup label="Finance">
+              <option>Personal Loan</option><option>Credit Card</option><option>Home Loan</option><option>Business Loan</option><option>Vehicle Loan</option>
+            </optgroup>
+            <optgroup label="Banking">
+              <option>Savings Account</option><option>Current Account</option><option>Fixed Deposit (FD)</option><option>Recurring Deposit (RD)</option><option>Salary Account</option><option>Business Banking</option>
+            </optgroup>
+          </select>
+
+          <label for="customerMessage">Your Message</label>
+          <textarea id="customerMessage" name="message" placeholder="Tell us briefly about your requirement"></textarea>
+
+          <label style="display:flex;align-items:flex-start;gap:8px;font-weight:400"><input type="checkbox" id="enquiryConsent" required style="width:auto;margin-top:6px"> <span>I agree to the <a href="privacy.html">Privacy Policy</a> and consent to Jatav Finance contacting me about this enquiry. Do not enter Aadhaar, PAN, bank details or passwords.</span></label>
+          <button type="submit" id="enquirySubmit">Submit Enquiry →</button>
+        </form>
+        <p class="note">By submitting, you agree that your details may be used to respond to your enquiry, subject to the Privacy Policy. Your enquiry will be sent securely to our team for follow-up.</p>
+        <p id="formMessage" class="note" role="status" aria-live="polite"></p>
       </section>
 
     </div>
@@ -313,5 +347,50 @@ header.site-header .site-menu-toggle{display:none!important;}
 
   <footer id="jf-site-footer"><div class="jf-footer-main"><div><div class="jf-footer-brand"><span class="jf-mark">JT</span><div class="jf-brand-name">JATAV <span>FINANCE</span><small class="jf-brand-sub">Powered by Jatav Technologies</small></div></div><p class="jf-footer-about">Explore finance, insurance and banking options with clear information and convenient customer assistance.</p></div><div class="jf-footer-col"><h3>Jatav Finance</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="apply.html">Apply Now</a></div><div class="jf-footer-col"><h3>Our Services</h3><a href="finance.html">Finance Solutions</a><a href="insurance.html">Insurance Solutions</a><a href="banking.html">Banking Services</a></div><div class="jf-footer-col"><h3>Help &amp; Resources</h3><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="jf-footer-bottom"><div class="jf-footer-legal"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Customer Support</a></div><p class="jf-copyright">© 2026 Jatav Finance. All rights reserved. | Powered by Jatav Technologies</p></div></footer>
 
+<script>
+(function () {
+  const form = document.getElementById("enquiryForm");
+  const messageBox = document.getElementById("formMessage");
+  const submitButton = document.getElementById("enquirySubmit");
+  const API_URL = "https://jatav-finance-backend.onrender.com/api/enquiries";
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = {
+      name: document.getElementById("customerName").value.trim(),
+      mobile: document.getElementById("customerPhone").value.trim(),
+      email: document.getElementById("customerEmail").value.trim(),
+      city: document.getElementById("customerCity").value.trim(),
+      product: document.getElementById("productSelect").value,
+      message: document.getElementById("customerMessage").value.trim(),
+      consent: document.getElementById("enquiryConsent").checked
+    };
+    if (!/^[0-9]{10}$/.test(data.mobile)) {
+      messageBox.textContent = "Please enter a valid 10-digit mobile number.";
+      return;
+    }
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    messageBox.textContent = "";
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error(result.message || "Enquiry could not be submitted. Please try again.");
+      form.reset();
+      messageBox.textContent = "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
+    } catch (error) {
+      messageBox.textContent = error.message || "Unable to connect. Please try again later.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+})();
+</script>
 </body>
 </html>
