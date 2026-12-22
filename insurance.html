@@ -750,5 +750,40 @@ header.site-header .site-menu-toggle{display:none!important;}
 
   <footer id="jf-site-footer"><div class="jf-footer-main"><div><div class="jf-footer-brand"><span class="jf-mark">JT</span><div class="jf-brand-name">JATAV <span>FINANCE</span><small class="jf-brand-sub">Powered by Jatav Technologies</small></div></div><p class="jf-footer-about">Explore finance, insurance and banking options with clear information and convenient customer assistance.</p></div><div class="jf-footer-col"><h3>Jatav Finance</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="apply.html">Apply Now</a></div><div class="jf-footer-col"><h3>Our Services</h3><a href="finance.html">Finance Solutions</a><a href="insurance.html">Insurance Solutions</a><a href="banking.html">Banking Services</a></div><div class="jf-footer-col"><h3>Help &amp; Resources</h3><a href="track-application.html">Track Application</a><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="jf-footer-bottom"><div class="jf-footer-legal"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Customer Support</a></div><p class="jf-copyright">© 2026 Jatav Finance. All rights reserved. | Powered by Jatav Technologies</p></div></footer>
 
+<script id="jf-site-settings">
+(async function(){
+const endpoint="https://jatav-finance-backend.onrender.com/api/site-settings/public";
+const path=location.pathname.split("/").pop()||"index.html";
+const pageMap={"index.html":"home","finance.html":"finance","insurance.html":"insurance","banking.html":"banking","about.html":"about","contact.html":"contact","apply.html":"apply","insurance-apply.html":"apply","faq.html":"faq","privacy.html":"privacy","disclaimer.html":"disclaimer","track-application.html":"track"};
+const page=pageMap[path]||"home";
+function hide(el){if(el)el.style.setProperty("display","none","important")}
+function unavailable(status,message){
+document.querySelectorAll("main,.banking-hero,.hero,.page-hero,footer").forEach(hide);
+const header=document.querySelector("header");const box=document.createElement("section");
+box.id="jf-managed-page-state";box.innerHTML='<div class="jf-managed-card"><span>JATAV FINANCE</span><h1></h1><p></p><a href="contact.html">Contact Us →</a></div>';
+box.querySelector("h1").textContent=status==="off"?"This page is temporarily unavailable":"Coming Soon";
+box.querySelector("p").textContent=message||"We are preparing this page. Please check back soon.";
+const style=document.createElement("style");style.textContent="#jf-managed-page-state{min-height:62vh;display:grid;place-items:center;padding:48px 18px;background:#f4f7fa}.jf-managed-card{width:min(100%,650px);text-align:center;padding:48px 28px;background:#fff;border:1px solid #e2eaf0;border-radius:16px;box-shadow:0 14px 38px #09234212}.jf-managed-card span{font-size:10px;letter-spacing:2px;color:#07899a;font-weight:800}.jf-managed-card h1{color:#092342;font-size:clamp(30px,5vw,42px);margin:14px 0}.jf-managed-card p{color:#687b8e}.jf-managed-card a{display:inline-block;margin-top:14px;background:#092342;color:#fff;padding:12px 18px;border-radius:6px;font-weight:700;font-size:12px}";
+document.head.append(style);if(header)header.after(box);else document.body.prepend(box);
+if(status==="off"&&header){hide(header);hide(document.querySelector("footer"))}
+}
+try{
+const response=await fetch(endpoint,{cache:"no-store"});if(!response.ok)return;const data=await response.json();if(!data.success)return;
+const s=data.settings||{},status=s.pages?.[page]||"active";
+if(status!=="active"){unavailable(status,s.display?.comingSoonText);return}
+const nav=s.navigation||{};
+const selectors={home:['.site-nav a[href="index.html"]','.site-nav a[href="./"]','#navLinks a[href="index.html"]'],insurance:['.jf-insurance-mega','.site-nav a[href="insurance.html"]','#navLinks a[href="insurance.html"]'],finance:['.jf-finance-mega','.site-nav a[href="finance.html"]','#navLinks a[href="finance.html"]'],banking:['.jf-banking-mega','.site-nav a[href="banking.html"]','#navLinks a[href="banking.html"]'],about:['.site-nav a[href="about.html"]','#navLinks a[href="about.html"]'],contact:['.site-nav a[href="contact.html"]','#navLinks a[href="contact.html"]'],apply:['.site-header-cta']};
+Object.entries(selectors).forEach(([key,list])=>{if(nav[key]===false)list.forEach(sel=>document.querySelectorAll(sel).forEach(hide))});
+const d=s.display||{};
+if(d.footerEnabled===false)document.querySelectorAll("footer,#jf-site-footer").forEach(hide);
+if(d.applyButtonEnabled===false)document.querySelectorAll(".site-header-cta,.apply-now,.apply-button").forEach(hide);
+if(d.heroEnabled===false)document.querySelectorAll(".banking-hero,.hero,.page-hero,.finance-hero,.insurance-hero,.about-hero").forEach(hide);
+if(d.productsEnabled===false)document.querySelectorAll(".bank-grid,.finance-grid,.insurance-grid,.product-grid,.products-grid,.offers-grid,#product-list,#productGrid").forEach(hide);
+if(d.enquiryEnabled===false)document.querySelectorAll("#enquiry,.enquiry-form,form[data-enquiry],.contact-form").forEach(hide);
+if(d.ctaEnabled===false)document.querySelectorAll(".cta,.bank-cta,.banking-cta,.apply-cta").forEach(hide);
+if(d.announcementEnabled&&d.announcementText){const bar=document.createElement("div");bar.textContent=d.announcementText;bar.style.cssText="padding:9px 16px;text-align:center;background:#092342;color:#fff;font:600 12px Arial,sans-serif;border-bottom:2px solid #d9b66f";const h=document.querySelector("header");if(h)h.after(bar);else document.body.prepend(bar)}
+}catch(e){console.warn("Website settings could not be loaded",e)}
+})();
+</script>
 </body>
 </html>
