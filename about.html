@@ -522,6 +522,27 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(max-width:850px){header.site-header .site-header-inner{min-height:68px!important;padding:9px 18px!important;grid-template-columns:auto 1fr auto!important;gap:10px!important;}header.site-header .site-menu-toggle{display:block!important;grid-column:2!important;justify-self:end!important;}header.site-header .site-header-cta{grid-column:3!important;}header.site-header .site-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;padding:12px 20px!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;box-shadow:0 8px 16px rgba(9,35,66,.08)!important;}header.site-header .site-nav.is-open{display:flex!important;}header.site-header .site-nav a{display:flex!important;padding:11px 4px!important;}}
 @media(max-width:390px){header.site-header .site-header-inner{padding-left:12px!important;padding-right:12px!important;gap:6px!important;}header.site-header .site-brand-copy strong{font-size:12px!important;}header.site-header .site-brand-copy small{font-size:7px!important;}header.site-header .site-header-cta{font-size:10px!important;padding:8px 9px!important;}}
 </style>
+<style id="jatav-unified-footer">
+#jf-site-footer{background:#071426!important;color:#d7e1ec!important;padding:42px 6% 0!important;text-align:left!important;font-family:'Poppins',Arial,sans-serif!important}
+#jf-site-footer *{box-sizing:border-box}
+#jf-site-footer .jf-footer-main{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:38px;padding-bottom:34px}
+#jf-site-footer .jf-footer-brand{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+#jf-site-footer .jf-mark{width:43px;height:43px;border:2px solid #00c2d8;border-radius:9px;display:grid;place-items:center;color:#00c2d8;font-size:17px;font-weight:800}
+#jf-site-footer .jf-brand-name{font-size:20px;font-weight:800;line-height:1.2;color:#fff;letter-spacing:.3px}
+#jf-site-footer .jf-brand-name span{color:#00c2d8}
+#jf-site-footer .jf-brand-sub{display:block;color:#b8c7d8;font-size:10px;font-weight:400;margin-top:4px;letter-spacing:.3px}
+#jf-site-footer .jf-footer-about{max-width:300px;color:#aebdce!important;font-size:12px!important;line-height:1.8;margin:0}
+#jf-site-footer h3{font-size:12px!important;font-weight:700!important;letter-spacing:.55px;color:#fff!important;margin:3px 0 18px!important;text-transform:uppercase}
+#jf-site-footer .jf-footer-col a{display:block;color:#aebdce!important;text-decoration:none!important;font-size:12px!important;line-height:1.5;margin:0 0 12px!important;transition:color .2s}
+#jf-site-footer .jf-footer-col a:hover{color:#00c2d8!important}
+#jf-site-footer .jf-footer-bottom{border-top:1px solid rgba(255,255,255,.12);max-width:none;padding:17px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+#jf-site-footer .jf-footer-legal{display:flex;gap:20px;flex-wrap:wrap}
+#jf-site-footer .jf-footer-legal a{color:#aebdce!important;text-decoration:none!important;font-size:11px!important}
+#jf-site-footer .jf-footer-legal a:hover{color:#00c2d8!important}
+#jf-site-footer .jf-copyright{font-size:11px!important;color:#aebdce!important;margin:0!important}
+@media(max-width:800px){#jf-site-footer{padding:34px 6% 0!important}#jf-site-footer .jf-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
+@media(max-width:480px){#jf-site-footer .jf-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}#jf-site-footer .jf-footer-main>div:first-child{grid-column:1/-1}#jf-site-footer .jf-footer-bottom{align-items:flex-start;flex-direction:column}#jf-site-footer .jf-footer-legal{gap:12px 17px}}
+</style>
 </head>
 
 <body>
@@ -724,38 +745,19 @@ header.site-header .site-menu-toggle{display:none!important;}
 </section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-
+<footer id="jf-site-footer">
+  <div class="jf-footer-main">
     <div>
-      <div class="footer-brand">JATAV <span>FINANCE</span></div>
-      <p>
-        A finance and insurance assistance platform operated under
-        Jatav Technologies. Helping customers explore available
-        financial options with clarity and convenience.
-      </p>
+      <div class="jf-footer-brand"><span class="jf-mark">JT</span><div class="jf-brand-name">JATAV <span>FINANCE</span><small class="jf-brand-sub">Powered by Jatav Technologies</small></div></div>
+      <p class="jf-footer-about">Explore finance, insurance and banking options with clear information and convenient customer assistance.</p>
     </div>
-
-    <div>
-      <h3>Quick Links</h3>
-      <a href="index.html">Home</a>
-      <a href="finance.html">Finance</a>
-      <a href="insurance.html">Insurance</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
-    </div>
-
-    <div>
-      <h3>Information</h3>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="apply.html">Application</a>
-    </div>
-
+    <div class="jf-footer-col"><h3>Jatav Finance</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="apply.html">Apply Now</a></div>
+    <div class="jf-footer-col"><h3>Our Services</h3><a href="finance.html">Finance Solutions</a><a href="insurance.html">Insurance Solutions</a><a href="banking.html">Banking Services</a></div>
+    <div class="jf-footer-col"><h3>Help &amp; Resources</h3><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
   </div>
-
-  <div class="footer-bottom">
-    © 2026 Jatav Finance | Powered by Jatav Technologies
+  <div class="jf-footer-bottom">
+    <div class="jf-footer-legal"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Customer Support</a></div>
+    <p class="jf-copyright">© 2026 Jatav Finance. All rights reserved. | Powered by Jatav Technologies</p>
   </div>
 </footer>
 
