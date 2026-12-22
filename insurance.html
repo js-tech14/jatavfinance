@@ -477,6 +477,50 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(max-width:850px){header.site-header .site-header-inner{min-height:68px!important;padding:9px 18px!important;grid-template-columns:auto 1fr auto!important;gap:10px!important;}header.site-header .site-menu-toggle{display:block!important;grid-column:2!important;justify-self:end!important;}header.site-header .site-header-cta{grid-column:3!important;}header.site-header .site-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;padding:12px 20px!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;box-shadow:0 8px 16px rgba(9,35,66,.08)!important;}header.site-header .site-nav.is-open{display:flex!important;}header.site-header .site-nav a{display:flex!important;padding:11px 4px!important;}}
 @media(max-width:390px){header.site-header .site-header-inner{padding-left:12px!important;padding-right:12px!important;gap:6px!important;}header.site-header .site-brand-copy strong{font-size:12px!important;}header.site-header .site-brand-copy small{font-size:7px!important;}header.site-header .site-header-cta{font-size:10px!important;padding:8px 9px!important;}}
 </style>
+<style id="jatav-insurance-mega-menu">
+.jf-insurance-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-insurance-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-insurance-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-insurance-mega:hover .jf-insurance-trigger,.jf-insurance-mega.is-open .jf-insurance-trigger{color:#07899a}
+.jf-insurance-mega:hover .jf-insurance-trigger span,.jf-insurance-mega.is-open .jf-insurance-trigger span{transform:rotate(180deg)}
+.jf-insurance-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:300px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #d9b66f;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-insurance-mega:hover .jf-insurance-panel,.jf-insurance-mega:focus-within .jf-insurance-panel,.jf-insurance-mega.is-open .jf-insurance-panel{display:grid}
+.jf-insurance-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-insurance-sidebar>span{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.jf-insurance-sidebar>strong{font-size:17px;color:#fff;margin:1px 0 12px}
+.jf-insurance-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:6px;color:#e8f3f8!important;font-size:12px!important;font-weight:600!important;white-space:normal!important}
+.jf-insurance-sidebar>a b{color:#00c2d8;font-size:19px}
+.jf-insurance-sidebar>a:hover{background:rgba(255,255,255,.12)}
+.jf-insurance-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-insurance-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-insurance-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-insurance-heading>a,.jf-insurance-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-insurance-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:20px 0;flex:1}
+.jf-insurance-columns h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-insurance-columns a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-insurance-columns a:hover{color:#07899a!important}
+.jf-insurance-columns small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-insurance-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-insurance-footer>span{font-size:10px;color:#718096}
+@media(max-width:850px){
+ .jf-insurance-mega{height:auto;display:block;width:100%}
+ .jf-insurance-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-insurance-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-insurance-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-insurance-sidebar>span,.jf-insurance-sidebar>strong{grid-column:1/-1}
+ .jf-insurance-sidebar>strong{margin-bottom:5px}
+ .jf-insurance-sidebar>a{font-size:11px!important;padding:8px}
+ .jf-insurance-content{padding:14px}
+ .jf-insurance-columns{gap:10px;padding:14px 0}
+ .jf-insurance-columns h4{font-size:8px}
+ .jf-insurance-columns a{font-size:10px!important}
+ .jf-insurance-columns small{font-size:9px}
+ .jf-insurance-footer{align-items:flex-start;flex-direction:column}
+ .jf-insurance-mega:hover .jf-insurance-panel{display:none}
+ .jf-insurance-mega.is-open .jf-insurance-panel,.jf-insurance-mega:focus-within .jf-insurance-panel{display:grid}
+}
+@media(max-width:420px){.jf-insurance-columns{grid-template-columns:1fr 1fr}.jf-insurance-columns>div:last-child{grid-column:1/-1}}
+</style>
 </head>
 
 <body>
@@ -489,7 +533,27 @@ header.site-header .site-menu-toggle{display:none!important;}
     </a>
     <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="insurance.html">Insurance</a><a href="finance.html">Finance</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><div class="jf-insurance-mega">
+        <button class="jf-insurance-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Insurance <span aria-hidden="true">⌄</span></button>
+        <div class="jf-insurance-panel">
+          <div class="jf-insurance-sidebar">
+            <span>INSURANCE SOLUTIONS</span><strong>Protect what matters</strong>
+            <a href="insurance.html#health-insurance">Health Insurance <b>›</b></a>
+            <a href="insurance.html#life-insurance">Life Insurance <b>›</b></a>
+            <a href="insurance.html#motor-insurance">Motor Insurance <b>›</b></a>
+            <a href="insurance.html#term-insurance">Term Insurance <b>›</b></a>
+          </div>
+          <div class="jf-insurance-content">
+            <div class="jf-insurance-heading"><span>JATAV FINANCE</span><a href="insurance.html">Explore all insurance options →</a></div>
+            <div class="jf-insurance-columns">
+              <div><h4>HEALTH & WELLNESS</h4><a href="insurance.html#health-insurance">Health Insurance<small>Explore medical and hospitalisation cover</small></a></div>
+              <div><h4>LIFE & FAMILY</h4><a href="insurance.html#life-insurance">Life Insurance<small>Financial protection for your loved ones</small><a href="insurance.html#term-insurance">Term Insurance<small>Explore term protection plans</small></a></a></div>
+              <div><h4>VEHICLE PROTECTION</h4><a href="insurance.html#motor-insurance">Motor Insurance<small>Cover options for cars and two-wheelers</small></a><a href="contact.html">Talk to our team<small>Get help choosing an option</small></a></div>
+            </div>
+            <div class="jf-insurance-footer"><span>Explore available insurance options and policy details.</span><a href="insurance.html">View Insurance Options →</a></div>
+          </div>
+        </div>
+      </div><a href="finance.html">Finance</a><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
     </nav>
     <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
   </div>
@@ -508,7 +572,7 @@ header.site-header .site-menu-toggle{display:none!important;}
 
       <div class="cards">
 
-        <article class="card">
+        <article class="card" id="health-insurance">
           <img
             class="card-image"
             src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80"
@@ -522,7 +586,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" id="life-insurance">
           <img
             class="card-image"
             src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80"
@@ -536,7 +600,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" id="motor-insurance">
           <img
             class="card-image"
             src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
@@ -550,7 +614,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" id="term-insurance">
           <img
             class="card-image"
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
