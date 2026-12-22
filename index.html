@@ -537,6 +537,50 @@ header.site-header .site-menu-toggle{display:none!important;}
 }
 @media(max-width:420px){.jf-insurance-columns{grid-template-columns:1fr 1fr}.jf-insurance-columns>div:last-child{grid-column:1/-1}}
 </style>
+<style id="jatav-banking-mega-menu">
+.jf-banking-mega{position:relative;display:flex;align-items:center;height:78px}
+.jf-banking-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:#24364b;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.jf-banking-trigger span{color:#07899a;font-size:16px;transition:transform .2s}
+.jf-banking-mega:hover .jf-banking-trigger,.jf-banking-mega.is-open .jf-banking-trigger{color:#07899a}
+.jf-banking-mega:hover .jf-banking-trigger span,.jf-banking-mega.is-open .jf-banking-trigger span{transform:rotate(180deg)}
+.jf-banking-panel{display:none;position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 40px));min-height:310px;background:#fff;border:1px solid #e2eaf0;border-top:3px solid #d9b66f;border-radius:0 0 12px 12px;box-shadow:0 22px 48px rgba(6,24,45,.18);z-index:2000;grid-template-columns:235px 1fr;overflow:hidden}
+.jf-banking-mega:hover .jf-banking-panel,.jf-banking-mega:focus-within .jf-banking-panel,.jf-banking-mega.is-open .jf-banking-panel{display:grid}
+.jf-banking-sidebar{padding:22px 17px;background:linear-gradient(160deg,#092342,#104b63);display:flex;flex-direction:column;gap:5px}
+.jf-banking-sidebar>span{color:#d9b66f;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.jf-banking-sidebar>strong{font-size:16px;color:#fff;margin:1px 0 10px}
+.jf-banking-sidebar>a{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:6px;color:#e8f3f8!important;font-size:11px!important;font-weight:600!important;white-space:normal!important}
+.jf-banking-sidebar>a b{color:#00c2d8;font-size:19px}
+.jf-banking-sidebar>a:hover{background:rgba(255,255,255,.12)}
+.jf-banking-content{padding:22px 25px 16px;display:flex;flex-direction:column;min-width:0}
+.jf-banking-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e8eef3}
+.jf-banking-heading>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#07899a}
+.jf-banking-heading>a,.jf-banking-footer>a{font-size:11px!important;font-weight:800!important;color:#092342!important}
+.jf-banking-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0;flex:1}
+.jf-banking-columns h4{font-size:9px;color:#8291a0;letter-spacing:1px;margin-bottom:11px}
+.jf-banking-columns a{display:block;padding:7px 0;color:#092342!important;font-size:12px!important;font-weight:700!important;white-space:normal!important;line-height:1.4}
+.jf-banking-columns a:hover{color:#07899a!important}
+.jf-banking-columns small{display:block;color:#718096;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}
+.jf-banking-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #e8eef3}
+.jf-banking-footer>span{font-size:10px;color:#718096}
+@media(max-width:850px){
+ .jf-banking-mega{height:auto;display:block;width:100%}
+ .jf-banking-trigger{width:100%;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #edf1f5}
+ .jf-banking-panel{position:static;transform:none;width:100%;min-height:0;grid-template-columns:1fr;border:1px solid #e2eaf0;border-radius:8px;box-shadow:none;margin:8px 0 10px}
+ .jf-banking-sidebar{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .jf-banking-sidebar>span,.jf-banking-sidebar>strong{grid-column:1/-1}
+ .jf-banking-sidebar>strong{margin-bottom:5px}
+ .jf-banking-sidebar>a{font-size:10px!important;padding:8px}
+ .jf-banking-content{padding:14px}
+ .jf-banking-columns{gap:10px;padding:14px 0}
+ .jf-banking-columns h4{font-size:8px}
+ .jf-banking-columns a{font-size:10px!important}
+ .jf-banking-columns small{font-size:9px}
+ .jf-banking-footer{align-items:flex-start;flex-direction:column}
+ .jf-banking-mega:hover .jf-banking-panel{display:none}
+ .jf-banking-mega.is-open .jf-banking-panel,.jf-banking-mega:focus-within .jf-banking-panel{display:grid}
+}
+@media(max-width:420px){.jf-banking-columns{grid-template-columns:1fr 1fr}.jf-banking-columns>div:last-child{grid-column:1/-1}}
+</style>
 </head>
 
 <body>
@@ -599,6 +643,38 @@ header.site-header .site-menu-toggle{display:none!important;}
               </div>
             </div>
             <div class="jf-mega-footer"><span>Compare available partner offers before applying.</span><a href="finance.html">Explore Finance <b>→</b></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="jf-banking-mega">
+        <button class="jf-banking-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Banking <span aria-hidden="true">⌄</span></button>
+        <div class="jf-banking-panel">
+          <div class="jf-banking-sidebar">
+            <span>BANKING SERVICES</span><strong>Everyday banking, made simple</strong>
+            <a href="banking.html#savings-account">Savings Account <b>›</b></a>
+            <a href="banking.html#current-account">Current Account <b>›</b></a>
+            <a href="banking.html#fixed-deposit">Fixed Deposit (FD) <b>›</b></a>
+            <a href="banking.html#recurring-deposit">Recurring Deposit (RD) <b>›</b></a>
+            <a href="banking.html#salary-account">Salary Account <b>›</b></a>
+            <a href="banking.html#business-banking">Business Banking <b>›</b></a>
+          </div>
+          <div class="jf-banking-content">
+            <div class="jf-banking-heading"><span>JATAV FINANCE</span><a href="banking.html">Explore all banking services →</a></div>
+            <div class="jf-banking-columns">
+              <div><h4>PERSONAL BANKING</h4>
+                <a href="banking.html#savings-account">Savings Account<small>Everyday banking and savings</small></a>
+                <a href="banking.html#salary-account">Salary Account<small>Banking for salaried professionals</small></a>
+              </div>
+              <div><h4>SAVE & GROW</h4>
+                <a href="banking.html#fixed-deposit">Fixed Deposit (FD)<small>Explore fixed-term deposit options</small></a>
+                <a href="banking.html#recurring-deposit">Recurring Deposit (RD)<small>Build savings through regular deposits</small></a>
+              </div>
+              <div><h4>BUSINESS BANKING</h4>
+                <a href="banking.html#current-account">Current Account<small>For day-to-day business transactions</small></a>
+                <a href="banking.html#business-banking">Business Banking<small>Explore banking for your business</small></a>
+              </div>
+            </div>
+            <div class="jf-banking-footer"><span>Compare product features and check eligibility with the bank.</span><a href="banking.html">View Banking Services →</a></div>
           </div>
         </div>
       </div>
