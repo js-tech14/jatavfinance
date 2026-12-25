@@ -1848,7 +1848,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           descriptionBox.append(element("div", "ABOUT THIS OFFER", "offer-description-label"));
           const descriptionText = String(product.description).trim();
           const descriptionLines = descriptionText
-            .split(/\r?\n|(?=[⚡📄🏢💰🔄💳🛡️])/u)
+            .split(/\r?\n|(?=[\p{Extended_Pictographic}])/u)
             .map(line => line.replace(/^[•▪]\s*/, "").trim())
             .filter(Boolean);
           if (descriptionLines.length > 1) {
