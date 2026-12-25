@@ -596,7 +596,7 @@ header.site-header .site-menu-toggle{display:none!important;}
 #offerCards .offer-description{margin:0 0 15px;padding:15px 17px;background:#f7f9fc;border:1px solid #e6edf4;border-radius:10px}
 #offerCards .offer-description-label{font-size:10px;margin-bottom:9px}
 #offerCards .offer-description-text{font-size:13px;line-height:1.65;color:#344b63;margin:0 0 9px}
-#offerCards .offer-description-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#offerCards .offer-description-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 #offerCards .offer-description-list li{position:relative;padding:8px 9px 8px 27px;background:#fff;border:1px solid #e8eef4;border-radius:7px;font-size:12px;line-height:1.5;color:#40566d}
 #offerCards .offer-description-list li:before{content:"✓";position:absolute;left:9px;top:8px;color:#0795a7;font-weight:800}
 @media(max-width:900px){#offerCards .offer-card{grid-template-columns:minmax(130px,25%) minmax(0,1fr);gap:16px}#offerCards .offer-visual{grid-row:1/3}#offerCards .offer-benefits{grid-column:2}}
@@ -1848,7 +1848,7 @@ header.site-header .site-menu-toggle{display:none!important;}
           descriptionBox.append(element("div", "ABOUT THIS OFFER", "offer-description-label"));
           const descriptionText = String(product.description).trim();
           const descriptionLines = descriptionText
-            .split(/(?=[⚡📄🏢💰🔄💳🛡️])/u)
+            .split(/\r?\n|(?=[⚡📄🏢💰🔄💳🛡️])/u)
             .map(line => line.replace(/^[•▪]\s*/, "").trim())
             .filter(Boolean);
           if (descriptionLines.length > 1) {
