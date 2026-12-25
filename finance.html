@@ -1424,6 +1424,48 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(prefers-reduced-motion:reduce){#offerCards .offer-card{transition:none!important}}
 </style>
 
+<style id="finance-offer-uniform-desktop">
+/* Compact, consistent desktop offer cards without clipping product details */
+@media (min-width:761px){
+  #offerCards.cards{
+    max-width:1040px!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px!important;
+    align-items:stretch!important;
+  }
+  #offerCards .offer-card{
+    box-sizing:border-box!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:430px!important;
+    min-height:0!important;
+    padding:12px!important;
+    gap:8px!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+  }
+  #offerCards .offer-visual{
+    min-height:66px!important;
+    padding:0 0 8px!important;
+    gap:9px!important;
+  }
+  #offerCards .offer-logo{
+    width:60px!important;
+    height:48px!important;
+    flex-basis:60px!important;
+  }
+  #offerCards .offer-partner-name{font-size:13px!important}
+  #offerCards .offer-product-name{font-size:16px!important;line-height:1.3!important;margin-bottom:6px!important}
+  #offerCards .offer-description{padding:8px 9px!important}
+  #offerCards .offer-description-text{font-size:10px!important;line-height:1.45!important}
+  #offerCards .offer-description-list{gap:4px!important}
+  #offerCards .offer-description-list li{font-size:10px!important;padding-top:5px!important;padding-bottom:5px!important}
+  #offerCards .offer-benefits-title{font-size:11px!important;padding:7px 0!important}
+  #offerCards .offer-benefits .offer-details{font-size:10px!important;padding:5px 0!important}
+  #offerCards .offer-benefits .btn{font-size:10px!important;padding:8px 10px!important}
+}
+</style>
+
 </head>
 
 <body>
