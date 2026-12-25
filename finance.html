@@ -1466,6 +1466,92 @@ header.site-header .site-menu-toggle{display:none!important;}
 }
 </style>
 
+
+<style id="finance-offer-standard-grid">
+/* Standardized offer layout: partner header, details, key information and anchored CTA */
+#offerCards.cards{
+  max-width:1080px!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:16px!important;
+}
+#offerCards .offer-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  align-items:stretch!important;
+  align-content:stretch!important;
+  height:auto!important;
+  min-height:320px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:14px!important;
+  gap:12px!important;
+}
+#offerCards .offer-visual{
+  grid-column:1/-1!important;
+  grid-row:1!important;
+  min-height:58px!important;
+  padding:0 0 9px!important;
+  margin:0!important;
+  border-bottom:1px solid #e8eef3!important;
+}
+#offerCards .offer-main{
+  grid-column:1!important;
+  grid-row:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  padding:2px 0!important;
+}
+#offerCards .offer-description{margin:2px 0 0!important}
+#offerCards .offer-benefits{
+  grid-column:2!important;
+  grid-row:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-self:stretch!important;
+  min-width:0!important;
+  padding:0 11px 11px!important;
+  border:1px solid #e5ebf1!important;
+  border-radius:8px!important;
+  background:#fff!important;
+}
+#offerCards .offer-benefits-title{
+  margin:0 -11px 7px!important;
+  padding:9px 11px!important;
+  border-radius:7px 7px 0 0!important;
+}
+#offerCards .offer-benefits .btn{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  margin:auto 0 0!important;
+  padding:9px 10px!important;
+}
+@media(min-width:761px) and (max-width:980px){
+  #offerCards.cards{grid-template-columns:minmax(0,1fr)!important;max-width:700px!important}
+}
+@media(max-width:760px){
+  #offerCards .offer-card{
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    max-height:none!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  #offerCards .offer-visual,#offerCards .offer-main,#offerCards .offer-benefits{
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:100%!important;
+  }
+  #offerCards .offer-benefits .btn{margin:10px 0 0!important}
+}
+</style>
+
 </head>
 
 <body>
