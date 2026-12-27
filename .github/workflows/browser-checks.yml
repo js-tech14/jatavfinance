@@ -94,7 +94,7 @@ jobs:
               await page.locator('#email').fill('synthetic@example.com');
               await page.route('**/api/enquiries/track/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,tracking:{applicationId:'JF4400002',product:'Health Insurance',status:'New',submittedAt:'2026-12-27T09:00:00.000Z',lastUpdatedAt:'2026-12-27T09:00:00.000Z'}})}));
               await page.locator('#trackButton').click();
-              await page.locator('#result[hidden]').waitFor({state:'detached'}).catch(()=>{});
+              await page.locator('#result:not([hidden])').waitFor();
               assert.equal(await page.locator('#resultId').innerText(),'JF4400002');
               console.log('PASS enquiry tracking lookup (intercepted)',width);
               await page.goto(base+'index.html');
