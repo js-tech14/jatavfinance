@@ -273,7 +273,21 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 .bank-offer-apply{display:flex;align-items:center;justify-content:center;margin:auto 10px 10px;padding:11px 12px;min-height:39px;background:#092342;color:#fff;border-radius:7px;font-size:11px;font-weight:800;text-align:center}
 .bank-offer-apply:hover{background:#087f91}
 @media(max-width:650px){.bank-offer-grid{grid-template-columns:1fr}.bank-offer-card{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:11px;padding:13px}.bank-offer-visual{grid-column:1;grid-row:1;padding:9px}.bank-offer-main{grid-column:1;grid-row:2;padding:1px}.bank-offer-benefits{grid-column:1;grid-row:3;min-height:0}.bank-offer-kicker{font-size:7px;padding:6px 7px}.bank-offer-logo,.bank-offer-logo-fallback{width:54px;height:46px;flex-basis:54px}.bank-offer-apply{width:auto;margin:12px 10px 10px}}
-</style>
+ 
+/* Keep bank identity clearly at the top of each offer card */
+.bank-offer-card{grid-template-columns:minmax(0,1fr) minmax(180px,.82fr);grid-template-rows:auto 1fr}
+.bank-offer-visual{grid-column:1/-1;grid-row:1;justify-content:flex-start;min-height:76px;padding:10px 14px}
+.bank-offer-partner{flex-direction:row;align-items:center}
+.bank-offer-logo,.bank-offer-logo-fallback{width:70px;height:54px;flex:0 0 70px}
+.bank-offer-main{grid-column:1;grid-row:2}
+.bank-offer-benefits{grid-column:2;grid-row:2}
+@media(max-width:650px){
+ .bank-offer-card{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+ .bank-offer-visual{grid-column:1;grid-row:1;min-height:68px}
+ .bank-offer-main{grid-column:1;grid-row:2}
+ .bank-offer-benefits{grid-column:1;grid-row:3}
+ .bank-offer-logo,.bank-offer-logo-fallback{width:60px;height:48px;flex-basis:60px}
+}</style>
 </head>
 <body>
 <header class="site-header">
