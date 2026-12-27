@@ -114,6 +114,23 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(max-width:800px){#jf-site-footer{padding:34px 6% 0!important}#jf-site-footer .jf-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
 @media(max-width:480px){#jf-site-footer .jf-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}#jf-site-footer .jf-footer-main>div:first-child{grid-column:1/-1}#jf-site-footer .jf-footer-bottom{align-items:flex-start;flex-direction:column}#jf-site-footer .jf-footer-legal{gap:12px 17px}}
 </style>
+<style id="jf-professional-mega-dropdown">
+@media(min-width:851px){
+  .site-header-inner{position:relative}
+  .site-nav{position:static!important}
+  .jf-insurance-mega,.jf-finance-mega,.jf-banking-mega{position:static!important}
+  .jf-insurance-panel,.jf-mega-panel,.jf-banking-panel{
+    top:calc(100% - 1px)!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;width:min(820px,calc(100vw - 64px))!important;
+    min-height:0!important;grid-template-columns:205px minmax(0,1fr)!important;
+    border-radius:0 0 14px 14px!important;box-shadow:0 18px 42px rgba(6,24,45,.16)!important;
+  }
+  .jf-insurance-sidebar,.jf-mega-sidebar,.jf-banking-sidebar{padding:19px 15px!important}
+  .jf-insurance-content,.jf-mega-content,.jf-banking-content{padding:19px 22px 15px!important}
+  .jf-insurance-columns,.jf-mega-columns,.jf-banking-columns{gap:16px!important;padding:16px 0!important}
+  .jf-insurance-footer,.jf-mega-footer,.jf-banking-footer{padding-top:10px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
