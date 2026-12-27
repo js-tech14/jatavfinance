@@ -254,6 +254,31 @@ header.site-header .site-menu-toggle{display:none!important;}
 @media(max-width:800px){#jf-site-footer{padding:34px 6% 0!important}#jf-site-footer .jf-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
 @media(max-width:480px){#jf-site-footer .jf-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}#jf-site-footer .jf-footer-main>div:first-child{grid-column:1/-1}#jf-site-footer .jf-footer-bottom{align-items:flex-start;flex-direction:column}#jf-site-footer .jf-footer-legal{gap:12px 17px}}
 </style>
+
+<style id="contact-compact-layout">
+/* Compact contact page sizing without changing enquiry behaviour */
+.contact-page, .container { max-width: 1120px; }
+.hero { padding: 34px 18px !important; }
+.hero h1 { font-size: clamp(25px, 3vw, 32px) !important; margin: 6px 0 !important; }
+.hero p { font-size: 13px !important; }
+.container { padding: 30px 20px 42px !important; }
+.contact-layout { grid-template-columns: minmax(250px,.82fr) minmax(0,1.35fr) !important; gap: 18px !important; align-items:start; }
+.info, .form-box { padding: 22px !important; border-radius: 12px !important; }
+.info h2, .form-box h2 { font-size: 18px !important; margin-bottom: 10px !important; }
+.info p, .form-box > p { font-size: 13px !important; margin-bottom: 12px !important; line-height:1.55 !important; }
+label { margin: 9px 0 5px !important; font-size: 12px !important; }
+input, select, textarea { padding: 10px 11px !important; font-size: 13px !important; border-radius:7px !important; }
+textarea { min-height: 82px !important; }
+#enquirySubmit { margin-top: 12px !important; padding: 11px 14px !important; font-size: 13px !important; }
+.note { font-size: 11px !important; line-height:1.5 !important; }
+@media(max-width:760px) {
+ .hero { padding: 28px 16px !important; }
+ .container { padding: 22px 14px 30px !important; }
+ .contact-layout { grid-template-columns:1fr !important; gap:14px !important; }
+ .info, .form-box { padding:18px !important; }
+}
+</style>
+
 </head>
 
 <body>
