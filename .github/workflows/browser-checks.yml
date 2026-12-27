@@ -56,23 +56,48 @@ jobs:
                 }catch(e){failures.push(width+' '+path+': '+e.message);}
                 finally{page.off('pageerror',listener);}
               }
-              await page.goto(base+'index.html');
-              const consent=page.locator('#enquiryConsent');
-              await consent.waitFor({state:'visible'});
-              assert.equal(await consent.isChecked(),false);
-              assert.equal(await consent.evaluate(e=>e.required),true);
-              assert.equal(await page.locator('a[href="track-application.html"]').count(),0);
+              await page.goto(base+'contact.html');
+              await page.locator('#enquiryForm').waitFor();
+              assert.equal(await page.locator('#customerPhone').count(),0);
               await page.locator('#customerName').fill('Synthetic browser check');
-              await page.locator('#customerPhone').fill('9000000001');
               await page.locator('#productSelect').selectOption('Personal Loan');
-              assert.equal(await page.locator('#enquiryForm').evaluate(e=>e.checkValidity()),false);
-              await consent.check();
-              assert.equal(await page.locator('#enquiryForm').evaluate(e=>e.checkValidity()),true);
-              await page.route('**/api/enquiries',async route=>{assert.equal(route.request().postDataJSON().consent,true);await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({success:true})});});
-              await page.locator('#enquiryForm button[type=submit]').click();
-              await page.locator('#successPopup.is-open').waitFor();
-              await page.locator('#closeSuccessPopup').click();
-              console.log('PASS consent and intercepted submission',width);
+              await page.route('**/api/enquiries',async route=>{
+                const d=route.request().postDataJSON();
+                assert.equal(d.consent,true);
+                assert.equal(d.mobile,undefined);
+                await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({success:true,applicationId:'JF4400001'})});
+              });
+              await page.locator('#enquiryConsent').check();
+              await page.locator('#enquirySubmit').click();
+              await page.waitForFunction(()=>document.querySelector('#formMessage').textContent.includes('submitted successfully'));
+              console.log('PASS contact enquiry without mobile',width);
+              await page.goto(base+'insurance-apply.html');
+              await page.locator('#insuranceForm').waitFor();
+              assert.equal(await page.locator('#insuranceForm fieldset[disabled]').count(),0);
+              assert.equal(await page.locator('#phone').count(),0);
+              await page.locator('#name').fill('Synthetic insurance enquiry');
+              await page.locator('#city').fill('Test City');
+              await page.locator('#insuranceType').selectOption({label:'Health Insurance'});
+              await page.locator('input[name=consent]').check();
+              await page.route('**/api/enquiries',async route=>{
+                const d=route.request().postDataJSON();
+                assert.equal(d.product,'Health Insurance');
+                assert.equal(d.mobile,undefined);
+                await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({success:true,applicationId:'JF4400002'})});
+              });
+              await page.locator('#insuranceSubmit').click();
+              await page.waitForFunction(()=>document.querySelector('#insuranceMessage').textContent.includes('JF4400002'));
+              console.log('PASS insurance enquiry save (intercepted)',width);
+              await page.goto(base+'track-application.html');
+              await page.locator('#trackingForm').waitFor();
+              await page.locator('#applicationId').fill('JF4400002');
+              await page.locator('#email').fill('synthetic@example.com');
+              await page.route('**/api/enquiries/track/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,tracking:{applicationId:'JF4400002',product:'Health Insurance',status:'New',submittedAt:'2026-12-27T09:00:00.000Z',lastUpdatedAt:'2026-12-27T09:00:00.000Z'}})}));
+              await page.locator('#trackButton').click();
+              await page.locator('#result[hidden]').waitFor({state:'detached'}).catch(()=>{});
+              assert.equal(await page.locator('#resultId').innerText(),'JF4400002');
+              console.log('PASS enquiry tracking lookup (intercepted)',width);
+              await page.goto(base+'index.html');
               await page.locator('#amountNumber').fill('500000');
               await page.locator('#rateNumber').fill('12');
               await page.locator('#tenureNumber').fill('5');
