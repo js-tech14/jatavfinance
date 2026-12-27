@@ -594,7 +594,7 @@ header.site-header .site-menu-toggle{display:none!important;}
   <div class="site-header-inner">
     <a class="site-brand" href="index.html" aria-label="Jatav Finance Home">
       <span class="site-brand-mark">JT</span>
-      <span class="site-brand-copy"><strong>JATAV <em>FINANCE</em></strong><small><a href="https://js-tech14.github.io/jatavtechnologies/" target="_blank" rel="noopener noreferrer">Jatav Technologies ↗</a></small></span>
+      <span class="site-brand-copy"><strong>JATAV <em>FINANCE</em></strong></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" onclick="document.getElementById('siteNav').classList.toggle('is-open')">☰</button>
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
@@ -618,7 +618,40 @@ header.site-header .site-menu-toggle{display:none!important;}
             <div class="jf-insurance-footer"><span>Explore available insurance options and policy details.</span><a href="insurance.html">View Insurance Options →</a></div>
           </div>
         </div>
-      </div><a href="finance.html">Finance</a><a href="banking.html">Banking</a><div class="jf-banking-mega">
+      </div>
+      <div class="jf-finance-mega">
+        <button class="jf-finance-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Finance <span aria-hidden="true">⌄</span></button>
+        <div class="jf-mega-panel">
+          <div class="jf-mega-sidebar">
+            <span class="jf-mega-eyebrow">FINANCE PRODUCTS</span>
+            <strong>Find the right option</strong>
+            <a href="finance.html?category=Personal%20Loan">Personal Loan <span>›</span></a>
+            <a href="finance.html?category=Business%20Loan">Business Loan <span>›</span></a>
+            <a href="finance.html?category=Home%20Loan">Home Loan <span>›</span></a>
+            <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <span>›</span></a>
+            <a href="finance.html?category=Credit%20Card">Credit Card <span>›</span></a>
+          </div>
+          <div class="jf-mega-content">
+            <div class="jf-mega-heading"><span>JATAV FINANCE</span><a href="finance.html">View all finance offers <b>→</b></a></div>
+            <div class="jf-mega-columns">
+              <div class="jf-mega-column"><h4>PERSONAL FINANCE</h4>
+                <a href="finance.html?category=Personal%20Loan">Personal Loan <small>For planned and urgent needs</small></a>
+                <a href="finance.html?category=Credit%20Card">Credit Cards <small>Explore card options</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>PROPERTY & BUSINESS</h4>
+                <a href="finance.html?category=Home%20Loan">Home Loan <small>For your dream home</small></a>
+                <a href="finance.html?category=Business%20Loan">Business Loan <small>Funding for business needs</small></a>
+              </div>
+              <div class="jf-mega-column"><h4>VEHICLE & SUPPORT</h4>
+                <a href="finance.html?category=Vehicle%20Loan">Vehicle Loan <small>Finance for your vehicle</small></a>
+                <a href="contact.html">Talk to our team <small>Get help choosing an option</small></a>
+              </div>
+            </div>
+            <div class="jf-mega-footer"><span>Compare available partner offers before applying.</span><a href="finance.html">Explore Finance <b>→</b></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="jf-banking-mega">
         <button class="jf-banking-trigger" type="button" aria-expanded="false" onclick="const m=this.parentElement;m.classList.toggle('is-open');this.setAttribute('aria-expanded',m.classList.contains('is-open'))">Banking <span aria-hidden="true">⌄</span></button>
         <div class="jf-banking-panel">
           <div class="jf-banking-sidebar">
