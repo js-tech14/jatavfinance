@@ -142,93 +142,26 @@ footer {
 <main class="container">
 
   <section class="card">
-
-    <h2>Application Tracking</h2>
-
-    <div class="notice">
-      Tracking portal is currently in preview mode.
-      Secure mobile verification is not yet available.
-      Please do not enter real customer information.
-    </div>
-
+    <h2>Track Your Enquiry</h2>
+    <p class="muted">Enter the tracking ID shown after submitting your enquiry and the same email address you provided.</p>
     <form id="trackingForm">
-
-      <label for="applicationId">
-        Application Tracking ID
-      </label>
-
-      <input id="applicationId"
-        placeholder="Enter your JF Tracking ID"
-        disabled>
-
-      <label for="mobile">
-        Registered Mobile Number
-      </label>
-
-      <input id="mobile"
-        type="tel"
-        maxlength="10"
-        placeholder="Enter registered mobile number"
-        disabled>
-
-      <button type="button" id="previewButton">
-        View Demo Status
-      </button>
-
+      <label for="applicationId">Enquiry Tracking ID</label>
+      <input id="applicationId" name="applicationId" autocomplete="off" placeholder="Example: JF4400001" required pattern="JF44[0-9]{5}">
+      <label for="email">Registered Email Address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your enquiry email" required>
+      <button type="submit" id="trackButton">Track Enquiry</button>
     </form>
-
+    <p id="trackingMessage" class="notice" role="status" aria-live="polite"></p>
   </section>
-
   <section class="card" id="result" hidden>
-
-    <h2>Application Status</h2>
-
-    <p class="muted">
-      Demonstration only — not a real application.
-    </p>
-
-    <div class="status-box">
-      <strong>Tracking ID</strong>
-      <p>JF-DEMO-001</p>
-    </div>
-
-    <div class="status-box">
-      <strong>Jatav Finance Service Status</strong>
-      <p>Application Received</p>
-    </div>
-
-    <div class="status-box">
-      <strong>Bank / NBFC Status</strong>
-      <p>Not Available</p>
-    </div>
-
-    <div class="status-box">
-      <strong>Last Status Update</strong>
-      <p>Awaiting verified partner information</p>
-    </div>
-
-    <p class="muted">
-      Loan approval, rejection and disbursement
-      decisions are made solely by the respective
-      Bank or NBFC. Jatav Finance provides
-      referral and application assistance.
-    </p>
-
+    <h2>Enquiry Status</h2>
+    <div class="status-box"><strong>Tracking ID</strong><p id="resultId"></p></div>
+    <div class="status-box"><strong>Product</strong><p id="resultProduct"></p></div>
+    <div class="status-box"><strong>Jatav Finance Status</strong><p id="resultStatus"></p></div>
+    <div class="status-box"><strong>Submitted</strong><p id="resultSubmitted"></p></div>
+    <div class="status-box"><strong>Last Updated</strong><p id="resultUpdated"></p></div>
+    <p class="muted">This shows the enquiry handling status at Jatav Finance. It does not represent a bank, NBFC or insurer approval decision.</p>
   </section>
-
-  <section class="card">
-    <h2>Need Assistance?</h2>
-
-    <p class="muted">
-      Contact our support team for assistance
-      regarding your finance application.
-    </p>
-
-    <a class="support" href="contact.html">
-      Contact Customer Support
-    </a>
-  </section>
-
 </main>
 
 <footer>
@@ -240,21 +173,39 @@ footer {
 </footer>
 
 <script>
-
-document.getElementById("previewButton")
-  .addEventListener("click", function () {
-
-    const result = document.getElementById("result");
-
-    result.hidden = false;
-
-    result.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  });
-
+const trackingForm = document.getElementById('trackingForm');
+const trackingMessage = document.getElementById('trackingMessage');
+const trackButton = document.getElementById('trackButton');
+const resultCard = document.getElementById('result');
+trackingForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!trackingForm.reportValidity()) return;
+  const id = document.getElementById('applicationId').value.trim().toUpperCase();
+  const email = document.getElementById('email').value.trim();
+  trackButton.disabled = true;
+  trackButton.textContent = 'Checking…';
+  trackingMessage.textContent = 'Looking up your enquiry…';
+  resultCard.hidden = true;
+  try {
+    const url = 'https://jatav-finance-backend.onrender.com/api/enquiries/track/' + encodeURIComponent(id) + '?email=' + encodeURIComponent(email);
+    const response = await fetch(url, {cache:'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || 'Unable to find this enquiry.');
+    const t = data.tracking;
+    document.getElementById('resultId').textContent = t.applicationId;
+    document.getElementById('resultProduct').textContent = t.product;
+    document.getElementById('resultStatus').textContent = t.status;
+    document.getElementById('resultSubmitted').textContent = t.submittedAt ? new Date(t.submittedAt).toLocaleString('en-IN') : 'Not available';
+    document.getElementById('resultUpdated').textContent = t.lastUpdatedAt ? new Date(t.lastUpdatedAt).toLocaleString('en-IN') : 'Not available';
+    resultCard.hidden = false;
+    trackingMessage.textContent = 'Enquiry found successfully.';
+  } catch (error) {
+    trackingMessage.textContent = error.message || 'Tracking failed. Please try again.';
+  } finally {
+    trackButton.disabled = false;
+    trackButton.textContent = 'Track Enquiry';
+  }
+});
 </script>
 
 <script id="jf-site-settings">(async function(){const endpoint="https://jatav-finance-backend.onrender.com/api/site-settings/public";const path=location.pathname.split("/").pop()||"index.html";const pageMap={"index.html":"home","finance.html":"finance","insurance.html":"insurance","banking.html":"banking","about.html":"about","contact.html":"contact","apply.html":"apply","insurance-apply.html":"apply","faq.html":"faq","privacy.html":"privacy","disclaimer.html":"disclaimer","track-application.html":"track"};const page=pageMap[path]||"home";const hide=e=>e&&e.style.setProperty("display","none","important");function statePage(status,msg){document.querySelectorAll("main,.banking-hero,.hero,.page-hero,footer").forEach(hide);const h=document.querySelector("header"),b=document.createElement("section");b.id="jf-managed-page-state";b.innerHTML='<div class="jf-managed-card"><span>JATAV FINANCE</span><h1></h1><p></p><a href="contact.html">Contact Us →</a></div>';b.querySelector("h1").textContent=status==="off"?"This page is temporarily unavailable":"Coming Soon";b.querySelector("p").textContent=msg||"We are preparing this page. Please check back soon.";const st=document.createElement("style");st.textContent="#jf-managed-page-state{min-height:62vh;display:grid;place-items:center;padding:48px 18px;background:#f4f7fa}.jf-managed-card{width:min(100%,650px);text-align:center;padding:48px 28px;background:#fff;border:1px solid #e2eaf0;border-radius:16px;box-shadow:0 14px 38px #09234212}.jf-managed-card span{font-size:10px;letter-spacing:2px;color:#07899a;font-weight:800}.jf-managed-card h1{color:#092342;font-size:clamp(30px,5vw,42px);margin:14px 0}.jf-managed-card p{color:#687b8e}.jf-managed-card a{display:inline-block;margin-top:14px;background:#092342;color:#fff;padding:12px 18px;border-radius:6px;font-weight:700;font-size:12px}";document.head.append(st);if(h)h.after(b);else document.body.prepend(b);if(status==="off"){hide(h);hide(document.querySelector("footer"))}}try{const r=await fetch(endpoint,{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(!d.success)return;const s=d.settings||{},status=s.pages?.[page]||"active";if(status!=="active"){statePage(status,s.display?.comingSoonText);return}const n=s.navigation||{},sels={home:['.site-nav a[href="index.html"]','.site-nav a[href="./"]','#navLinks a[href="index.html"]'],insurance:['.jf-insurance-mega','.site-nav a[href="insurance.html"]','#navLinks a[href="insurance.html"]'],finance:['.jf-finance-mega','.site-nav a[href="finance.html"]','#navLinks a[href="finance.html"]'],banking:['.jf-banking-mega','.site-nav a[href="banking.html"]','#navLinks a[href="banking.html"]'],about:['.site-nav a[href="about.html"]','#navLinks a[href="about.html"]'],contact:['.site-nav a[href="contact.html"]','#navLinks a[href="contact.html"]'],apply:['.site-header-cta']};Object.entries(sels).forEach(([k,a])=>{if(n[k]===false)a.forEach(q=>document.querySelectorAll(q).forEach(hide))});const x=s.display||{};if(x.footerEnabled===false)document.querySelectorAll("footer,#jf-site-footer").forEach(hide);if(x.applyButtonEnabled===false)document.querySelectorAll(".site-header-cta,.apply-now,.apply-button").forEach(hide);if(x.heroEnabled===false)document.querySelectorAll(".banking-hero,.hero,.page-hero,.finance-hero,.insurance-hero,.about-hero").forEach(hide);if(x.productsEnabled===false)document.querySelectorAll(".bank-grid,.finance-grid,.insurance-grid,.product-grid,.products-grid,.offers-grid,#product-list,#productGrid").forEach(hide);if(x.enquiryEnabled===false)document.querySelectorAll("#enquiry,.enquiry-form,form[data-enquiry],.contact-form").forEach(hide);if(x.ctaEnabled===false)document.querySelectorAll(".cta,.bank-cta,.banking-cta,.apply-cta").forEach(hide);if(x.announcementEnabled&&x.announcementText){const bar=document.createElement("div");bar.textContent=x.announcementText;bar.style.cssText="padding:9px 16px;text-align:center;background:#092342;color:#fff;font:600 12px Arial,sans-serif;border-bottom:2px solid #d9b66f";const h=document.querySelector("header");if(h)h.after(bar);else document.body.prepend(bar)}}catch(e){console.warn("Website settings could not be loaded",e)}})();</script></body>
