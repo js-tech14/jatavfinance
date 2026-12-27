@@ -1957,6 +1957,43 @@ if(d.announcementEnabled&&d.announcementText){const bar=document.createElement("
 }catch(e){console.warn("Website settings could not be loaded",e)}
 })();
 </script>
-<style id="jf-mega-dropdown-position-final">@media(min-width:851px){header.site-header{position:relative!important;overflow:visible!important;z-index:5000!important}header.site-header .site-header-inner{position:static!important;overflow:visible!important}header.site-header .site-nav{position:static!important;overflow:visible!important}header.site-header .jf-insurance-mega,header.site-header .jf-finance-mega,header.site-header .jf-banking-mega{position:static!important}header.site-header .jf-insurance-panel,header.site-header .jf-mega-panel,header.site-header .jf-banking-panel{position:absolute!important;top:100%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:min(820px,calc(100vw - 48px))!important;max-width:calc(100vw - 48px)!important;min-height:0!important;margin:0!important;grid-template-columns:205px minmax(0,1fr)!important;border-radius:0 0 14px 14px!important;box-shadow:0 18px 42px rgba(6,24,45,.18)!important}}</style>
+<style id="jf-mega-dropdown-position-final">
+/* Correct desktop mega-menu anchoring: panels belong to the full header. */
+@media (min-width:851px){
+  header.site-header{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+    z-index:5000!important;overflow:visible!important;
+  }
+  header.site-header .site-header-inner{position:static!important;overflow:visible!important}
+  header.site-header .site-nav{position:static!important;overflow:visible!important}
+  header.site-header .jf-insurance-mega,
+  header.site-header .jf-finance-mega,
+  header.site-header .jf-banking-mega{position:static!important}
+  header.site-header .jf-insurance-panel,
+  header.site-header .jf-mega-panel,
+  header.site-header .jf-banking-panel{
+    display:none;
+    position:absolute!important;
+    top:100%!important;left:50%!important;right:auto!important;bottom:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(820px,calc(100vw - 48px))!important;
+    max-width:calc(100vw - 48px)!important;
+    min-height:0!important;margin:0!important;
+    grid-template-columns:205px minmax(0,1fr)!important;
+    border-radius:0 0 14px 14px!important;
+    box-shadow:0 18px 42px rgba(6,24,45,.18)!important;
+    z-index:5100!important;
+  }
+  header.site-header .jf-insurance-mega:hover .jf-insurance-panel,
+  header.site-header .jf-insurance-mega:focus-within .jf-insurance-panel,
+  header.site-header .jf-insurance-mega.is-open .jf-insurance-panel,
+  header.site-header .jf-finance-mega:hover .jf-mega-panel,
+  header.site-header .jf-finance-mega:focus-within .jf-mega-panel,
+  header.site-header .jf-finance-mega.is-open .jf-mega-panel,
+  header.site-header .jf-banking-mega:hover .jf-banking-panel,
+  header.site-header .jf-banking-mega:focus-within .jf-banking-panel,
+  header.site-header .jf-banking-mega.is-open .jf-banking-panel{display:grid!important}
+}
+</style>
 </body>
 </html>
