@@ -132,16 +132,15 @@ header.site-header .site-menu-toggle{display:none!important;}
 <section class="hero">
   <span>PROTECT WHAT MATTERS</span>
   <h1>Insurance Application</h1>
-  <p>Online insurance requests will be available once submission services are enabled.</p>
+  <p>Share your insurance requirement and our team will contact you by email or through the details you provide.</p>
 </section>
 <main class="wrap">
   <form class="form-card" id="insuranceForm">
     <h2>Tell us what protection you need</h2>
     <p class="sub">Fields marked * are required.</p>
-    <fieldset disabled style="border:0;min-width:0"><div class="grid">
+    <div class="grid">
       <div class="section-title">PERSONAL DETAILS</div>
       <div class="field"><label for="name">Full Name *</label><input id="name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></div>
       <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email"></div>
       <div class="field"><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div>
       <div class="section-title">INSURANCE REQUIREMENT</div>
@@ -169,9 +168,10 @@ header.site-header .site-menu-toggle{display:none!important;}
       </div>
       <div class="field full"><label for="details">Additional Details</label><textarea id="details" name="details" placeholder="Tell us about your requirement (optional)"></textarea></div>
     </div>
-    <label class="consent"><input type="checkbox" required> I agree that Jatav Finance may contact me regarding this insurance request. *</label>
-    <button type="submit">Submit Insurance Application →</button></fieldset>
-    <div class="notice"><strong>Important:</strong> This is an initial request form, not an insurance policy or approval. Coverage, premium, underwriting and issuance are decided by the insurer under its terms. Online submissions are currently unavailable. Please contact our team for assistance.</div>
+    <label class="consent"><input type="checkbox" name="consent" required> I agree that Jatav Finance may contact me regarding this insurance request. *</label>
+    <button type="submit" id="insuranceSubmit">Submit Insurance Enquiry →</button>
+    <p id="insuranceMessage" class="notice" role="status" aria-live="polite"></p>
+    <div class="notice"><strong>Important:</strong> This is an enquiry only, not an insurance policy or approval. Coverage, premium, underwriting and issuance are decided by the insurer under its terms.</div>
   </form>
 </main>
 <footer id="jf-site-footer"><div class="jf-footer-main"><div><div class="jf-footer-brand"><span class="jf-mark">JT</span><div class="jf-brand-name">JATAV <span>FINANCE</span></div></div><p class="jf-footer-about">Explore finance, insurance and banking options with clear information and convenient customer assistance.</p></div><div class="jf-footer-col"><h3>Jatav Finance</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div><div class="jf-footer-col"><h3>Our Services</h3><a href="finance.html">Finance Solutions</a><a href="insurance.html">Insurance Solutions</a><a href="banking.html">Banking Services</a></div><div class="jf-footer-col"><h3>Help &amp; Resources</h3><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="jf-footer-bottom"><div class="jf-footer-legal"><a href="contact.html">Customer Support</a></div><p class="jf-copyright">© 2026 Jatav Finance. All rights reserved.</p></div></footer>
@@ -194,12 +194,47 @@ header.site-header .site-menu-toggle{display:none!important;}
   typeSelect.addEventListener('change', updateFields);
   updateFields();
 
-  document.getElementById('insuranceForm').addEventListener('submit', function(event){
+  const insuranceForm = document.getElementById('insuranceForm');
+  const insuranceMessage = document.getElementById('insuranceMessage');
+  const insuranceButton = document.getElementById('insuranceSubmit');
+  insuranceForm.addEventListener('submit', async function(event){
     event.preventDefault();
-    alert('Online submissions are currently unavailable. No information has been saved or sent.');
-    this.reset();
-    typeSelect.value = product && allowed.includes(product) ? product : '';
-    updateFields();
+    if (!insuranceForm.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(insuranceForm));
+    const details = [
+      'Insurance type: ' + data.insuranceType,
+      ...[['Family members','members'],['Life cover','lifeCover'],['Term cover','termCover'],['Vehicle type','vehicle'],['Additional details','details']]
+        .filter(([label,key]) => data[key])
+        .map(([label,key]) => label + ': ' + data[key])
+    ];
+    insuranceButton.disabled = true;
+    insuranceButton.textContent = 'Submitting…';
+    insuranceMessage.textContent = 'Saving your insurance enquiry…';
+    try {
+      const response = await fetch('https://jatav-finance-backend.onrender.com/api/enquiries', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:data.name,
+          email:data.email,
+          city:data.city,
+          product:data.insuranceType,
+          message:details.join('\\n'),
+          consent:insuranceForm.elements.consent.checked
+        })
+      });
+      const saved = await response.json();
+      if (!response.ok || !saved.success) throw new Error(saved.message || 'Unable to submit your enquiry.');
+      insuranceMessage.textContent = 'Thank you. Your enquiry has been saved. Tracking ID: ' + saved.applicationId + '. Keep this ID and the email address you provided.';
+      insuranceForm.reset();
+      typeSelect.value = product && allowed.includes(product) ? product : '';
+      updateFields();
+    } catch (error) {
+      insuranceMessage.textContent = error.message || 'Submission failed. Please try again.';
+    } finally {
+      insuranceButton.disabled = false;
+      insuranceButton.textContent = 'Submit Insurance Enquiry →';
+    }
   });
 </script>
 <script id="jf-site-settings">
