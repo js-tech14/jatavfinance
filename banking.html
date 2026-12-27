@@ -283,6 +283,29 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 @media(max-width:900px){.bank-offer-card{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:14px}.bank-offer-main{grid-column:1;grid-row:2}.bank-offer-benefits{grid-column:2;grid-row:2}.bank-offer-action{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.55fr);align-items:stretch}.bank-offer-art{min-height:110px}}
 @media(max-width:600px){.bank-offer-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:18px auto}.bank-offer-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:12px;padding:13px}.bank-offer-visual{grid-column:1;grid-row:1;gap:9px;padding:9px}.bank-offer-logo,.bank-offer-logo-fallback{width:52px;height:46px;flex-basis:52px}.bank-offer-partner-name{font-size:12px}.bank-offer-name{font-size:16px;text-align:right}.bank-offer-main{grid-column:1;grid-row:2;padding:1px}.bank-offer-benefits{grid-column:1;grid-row:3;min-height:0;padding:0 12px 11px}.bank-offer-benefits h4{margin:0 -12px 8px;padding:11px 12px}.bank-offer-action{grid-column:1;grid-row:4;display:flex;padding:9px}.bank-offer-art{min-height:100px;padding:14px}.bank-offer-art-name{font-size:16px}.bank-offer-apply{margin-top:0}}
 </style>
+<style id="jf-professional-mega-dropdown">
+/* Keep desktop mega menus aligned to the full header, not the narrow nav item. */
+@media(min-width:851px){
+  .site-header-inner{position:relative}
+  .site-nav{position:static!important}
+  .jf-insurance-mega,.jf-finance-mega,.jf-banking-mega{position:static!important}
+  .jf-insurance-panel,.jf-mega-panel,.jf-banking-panel{
+    top:calc(100% - 1px)!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(820px,calc(100vw - 64px))!important;
+    min-height:0!important;
+    grid-template-columns:205px minmax(0,1fr)!important;
+    border-radius:0 0 14px 14px!important;
+    box-shadow:0 18px 42px rgba(6,24,45,.16)!important;
+  }
+  .jf-insurance-sidebar,.jf-mega-sidebar,.jf-banking-sidebar{padding:19px 15px!important}
+  .jf-insurance-content,.jf-mega-content,.jf-banking-content{padding:19px 22px 15px!important}
+  .jf-insurance-columns,.jf-mega-columns,.jf-banking-columns{gap:16px!important;padding:16px 0!important}
+  .jf-insurance-footer,.jf-mega-footer,.jf-banking-footer{padding-top:10px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
