@@ -194,6 +194,60 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 @media(max-width:800px){#jf-site-footer{padding:34px 6% 0!important}#jf-site-footer .jf-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
 @media(max-width:480px){#jf-site-footer .jf-footer-main{grid-template-columns:1fr 1fr;gap:24px 16px}#jf-site-footer .jf-footer-main>div:first-child{grid-column:1/-1}#jf-site-footer .jf-footer-bottom{align-items:flex-start;flex-direction:column}#jf-site-footer .jf-footer-legal{gap:12px 17px}}
 </style>
+<style id="banking-finance-page-design">
+/* Banking page aligned with Jatav Finance offer experience */
+.site-brand-copy small{display:none!important}
+.banking-hero{padding:0!important;background:linear-gradient(110deg,#f4f8fc,#e4eef5)!important;color:#092342!important}
+.banking-wrap{max-width:1200px!important;min-height:370px;margin:auto!important;padding:0 24px!important;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}
+.banking-hero .eyebrow{color:#087f91;background:#e5f7f8;border:1px solid #c5ecef}
+.banking-hero h1{color:#092342!important;font-size:clamp(34px,4.3vw,52px)!important;max-width:620px}
+.banking-hero h1 span{color:#07899a!important}
+.banking-hero p{color:#5d7084!important;max-width:590px!important}
+.banking-hero .hero-primary{background:#092342!important;color:#fff!important}
+.banking-hero .hero-secondary{border-color:#aebdca!important;color:#123c60!important}
+.banking-wrap:after{content:"";display:block;min-height:285px;border-radius:14px;background:linear-gradient(90deg,rgba(9,35,66,.05),rgba(9,35,66,.02)),url("https://images.unsplash.com/photo- bank-placeholder?auto=format&fit=crop&w=1100&q=85") center/cover no-repeat}
+.banking-main{max-width:1200px!important;margin:0 auto!important;padding:48px 24px 70px!important}
+.section-intro{text-align:left!important;max-width:760px!important;margin:0 0 25px!important}
+.section-intro span{color:#07899a!important;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.section-intro h2{color:#092342!important;font-size:clamp(25px,3vw,34px)!important;margin:7px 0}
+.section-intro p{color:#687b8e!important;font-size:13px!important}
+.bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+.bank-card{display:flex;flex-direction:column;min-height:210px;padding:22px!important;border:1px solid #e1e9f0!important;border-radius:11px!important;background:#fff!important;box-shadow:0 6px 20px rgba(9,35,66,.045)!important;text-decoration:none!important}
+.bank-card:hover{transform:translateY(-4px);border-color:#b8e9ed!important;box-shadow:0 12px 26px rgba(9,35,66,.09)!important}
+.bank-card:before{height:3px!important}
+.bank-icon{width:43px!important;height:43px!important;margin-bottom:13px!important}
+.bank-card h3{color:#092342!important;font-size:17px!important;margin:0 0 7px!important}
+.bank-card p{color:#687b8e!important;font-size:12px!important;line-height:1.7!important;min-height:0!important;margin:0 0 15px!important;flex:1}
+.bank-card b{color:#087f91;font-size:11px;font-weight:800}
+.banking-note{margin-top:23px!important;padding:15px 17px!important;background:#f1f6fa!important;border-left:3px solid #d9b66f!important;border-radius:7px;color:#65778a!important;font-size:11px;line-height:1.7}
+.bank-cta{margin-top:26px!important;border-radius:10px!important;padding:24px 26px!important;background:linear-gradient(110deg,#092342,#10516b)!important}
+.bank-cta h2{color:#fff!important}.bank-cta a{background:#d9b66f!important;color:#092342!important}
+.banking-offers{padding-top:6px}
+.back-categories{display:inline-flex;margin-bottom:22px;color:#087f91;font-size:12px;font-weight:750}
+.banking-offer-intro{margin-bottom:14px!important}
+.offer-status{margin:0 0 17px;color:#687b8e;font-size:12px}
+.bank-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bank-offer-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e1e9f0;border-radius:11px;padding:20px;box-shadow:0 6px 20px rgba(9,35,66,.045)}
+.bank-offer-partner{display:flex;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #e8edf2}
+.bank-offer-logo{width:58px;height:50px;object-fit:contain;flex:0 0 58px;border:1px solid #e1e9f0;border-radius:8px;padding:5px;background:#fff}
+.bank-offer-logo-fallback{width:58px;height:50px;display:grid;place-items:center;flex:0 0 58px;border:1px solid #e1e9f0;border-radius:8px;background:#edf7fa;color:#087f91;font-weight:800}
+.bank-offer-partner-name{font-size:14px;font-weight:750;color:#092342}
+.bank-offer-kicker{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#087f91}
+.bank-offer-name{font-size:16px;color:#092342;margin:5px 0 10px}
+.bank-offer-description{padding:12px;background:#f7fafc;border:1px solid #e8eef3;border-radius:8px;margin:0 0 13px}
+.bank-offer-description-label,.bank-offer-benefits h4{font-size:10px;font-weight:800;letter-spacing:.8px;color:#087f91;margin:0 0 7px}
+.bank-offer-description p,.bank-offer-details{font-size:11px;color:#65778a;line-height:1.7;margin:0 0 7px}
+.bank-offer-description ul{list-style:none;padding:0;margin:7px 0 0;display:grid;gap:6px}
+.bank-offer-description li{position:relative;padding:7px 9px 7px 27px;background:#fff;border:1px solid #e7edf2;border-radius:6px;color:#53677b;font-size:11px;line-height:1.5}
+.bank-offer-description li:before{content:"✓";position:absolute;left:10px;color:#078f79;font-weight:900}
+.bank-offer-benefits{margin-top:auto;padding-top:12px;border-top:1px solid #e8edf2}
+.bank-offer-benefits h4{color:#092342;font-size:11px;letter-spacing:.3px}
+.bank-offer-benefits .bank-offer-details{margin:0 0 6px}
+.bank-offer-apply{display:inline-flex;margin-top:12px;align-items:center;justify-content:center;padding:10px 15px;background:#092342;color:#fff;border-radius:6px;font-size:11px;font-weight:750}
+.bank-offer-apply:hover{background:#087f91}
+@media(max-width:850px){.banking-wrap{grid-template-columns:1fr;gap:20px;padding:28px 20px!important}.banking-wrap:after{min-height:210px}.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bank-offer-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.banking-main{padding:34px 16px 50px!important}.banking-wrap{padding:26px 16px!important}.banking-hero h1{font-size:34px!important}.banking-wrap:after{min-height:175px}.bank-grid{grid-template-columns:1fr!important}.bank-card{min-height:0}.bank-cta{padding:20px!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -295,17 +349,80 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
   </div>
 </header>
 <section class="banking-hero"><div class="banking-wrap"><span class="eyebrow">BANKING SERVICES</span><h1>Banking that fits your <span>everyday needs.</span></h1><p>Explore everyday banking, savings and deposit options, and business banking solutions. Jatav Finance helps you understand available options and connect with the right banking partner.</p><div class="hero-actions"><a class="hero-primary" href="#banking-options">Explore Banking Options →</a><a class="hero-secondary" href="contact.html">Talk to Our Team</a></div></div></section>
-<main class="banking-coming-soon">
-  <section class="coming-soon-card">
-    <span class="coming-soon-tag">BANKING SERVICES</span>
-    <div class="coming-soon-icon" aria-hidden="true">⌛</div>
-    <h2>Banking Services <span>Coming Soon</span></h2>
-    <p>We are working on bringing banking options to Jatav Finance. Our banking section will be available soon.</p>
-    <a href="contact.html">Contact Us for Assistance <b>→</b></a>
-    <small><a href="https://js-tech14.github.io/jatavtechnologies/" target="_blank" rel="noopener noreferrer">Jatav Technologies ↗</a></small>
+<main class="banking-main" id="banking-options">
+  <section class="banking-categories" id="bankingCategories">
+    <div class="section-intro"><span>EXPLORE BANKING</span><h2>Banking solutions for every need</h2><p>Choose a category to explore available bank products and partner offers.</p></div>
+    <div class="bank-grid">
+      <a class="bank-card" id="savings-account" href="banking.html?category=Savings%20Account#banking-offers"><span class="bank-icon">▣</span><h3>Savings Account</h3><p>Explore everyday savings accounts, digital banking and convenient account features.</p><b>Explore offers →</b></a>
+      <a class="bank-card" id="current-account" href="banking.html?category=Current%20Account#banking-offers"><span class="bank-icon">▤</span><h3>Current Account</h3><p>Banking options designed for businesses, professionals and regular transactions.</p><b>Explore offers →</b></a>
+      <a class="bank-card" id="fixed-deposit" href="banking.html?category=Fixed%20Deposit%20(FD)#banking-offers"><span class="bank-icon">◈</span><h3>Fixed Deposit (FD)</h3><p>Compare fixed-term deposit options, interest rates and available tenures.</p><b>Explore offers →</b></a>
+      <a class="bank-card" id="recurring-deposit" href="banking.html?category=Recurring%20Deposit%20(RD)#banking-offers"><span class="bank-icon">◷</span><h3>Recurring Deposit (RD)</h3><p>Explore regular monthly deposit options to build savings over time.</p><b>Explore offers →</b></a>
+      <a class="bank-card" id="salary-account" href="banking.html?category=Salary%20Account#banking-offers"><span class="bank-icon">▧</span><h3>Salary Account</h3><p>Discover salary account options and banking benefits for working professionals.</p><b>Explore offers →</b></a>
+      <a class="bank-card" id="business-banking" href="banking.html?category=Business%20Banking#banking-offers"><span class="bank-icon">⌂</span><h3>Business Banking</h3><p>Explore banking services and account options for growing businesses.</p><b>Explore offers →</b></a>
+    </div>
+    <div class="banking-note"><strong>Note:</strong> Product availability, interest rates, fees, eligibility and account terms are set by the respective bank and may change. Please verify details with the bank before applying.</div>
+    <section class="bank-cta"><div><h2>Need help choosing a banking option?</h2><p>Our team can help you understand available products and next steps.</p></div><a href="contact.html">Talk to Our Team →</a></section>
+  </section>
+  <section class="banking-offers" id="bankingOffers" hidden>
+    <a class="back-categories" href="banking.html#banking-options">← All Banking Categories</a>
+    <div class="section-intro banking-offer-intro"><span>AVAILABLE BANK PARTNERS</span><h2 id="bankingOfferTitle">Banking Offers</h2><p>Review product information and check eligibility with the respective bank.</p></div>
+    <p id="bankingOfferStatus" class="offer-status" role="status" aria-live="polite">Loading banking offers…</p>
+    <div class="bank-offer-grid" id="bankingOfferCards"></div>
+    <div class="banking-note"><strong>Important:</strong> Account opening, approval, interest rates, minimum balance, charges and other terms are determined by the respective bank. Jatav Finance does not guarantee account opening or approval.</div>
   </section>
 </main>
 <footer id="jf-site-footer"><div class="jf-footer-main"><div><div class="jf-footer-brand"><span class="jf-mark">JT</span><div class="jf-brand-name">JATAV <span>FINANCE</span><small class="jf-brand-sub"><a href="https://js-tech14.github.io/jatavtechnologies/" target="_blank" rel="noopener noreferrer">Jatav Technologies ↗</a></small></div></div><p class="jf-footer-about">Explore finance, insurance and banking options with clear information and convenient customer assistance.</p></div><div class="jf-footer-col"><h3>Jatav Finance</h3><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="apply.html">Apply Now</a></div><div class="jf-footer-col"><h3>Our Services</h3><a href="finance.html">Finance Solutions</a><a href="insurance.html">Insurance Solutions</a><a href="banking.html">Banking Services</a></div><div class="jf-footer-col"><h3>Help &amp; Resources</h3><a href="track-application.html">Track Application</a><a href="faq.html">Frequently Asked Questions</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="jf-footer-bottom"><div class="jf-footer-legal"><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="contact.html">Customer Support</a></div><p class="jf-copyright">© 2026 Jatav Finance. All rights reserved. | <a href="https://js-tech14.github.io/jatavtechnologies/" target="_blank" rel="noopener noreferrer">Jatav Technologies ↗</a></p></div></footer>
+<script id="banking-live-offers">
+(() => {
+ const categories=["Savings Account","Current Account","Fixed Deposit (FD)","Recurring Deposit (RD)","Salary Account","Business Banking"];
+ const params=new URLSearchParams(location.search);
+ const hashMap={"#savings-account":"Savings Account","#current-account":"Current Account","#fixed-deposit":"Fixed Deposit (FD)","#recurring-deposit":"Recurring Deposit (RD)","#salary-account":"Salary Account","#business-banking":"Business Banking"};
+ const category=params.get("category")||hashMap[location.hash]||"";
+ const categorySection=document.getElementById("bankingCategories");
+ const offersSection=document.getElementById("bankingOffers");
+ if(!categories.includes(category))return;
+ categorySection.hidden=true;offersSection.hidden=false;
+ document.getElementById("bankingOfferTitle").textContent=category+" – Available Bank Offers";
+ const status=document.getElementById("bankingOfferStatus"),cards=document.getElementById("bankingOfferCards");
+ function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}}
+ function node(tag,value,cls){const el=document.createElement(tag);if(value!==undefined&&value!==null)el.textContent=value;if(cls)el.className=cls;return el}
+ function detail(parent,label,value){if(value)parent.append(node("p",label+value,"bank-offer-details"))}
+ async function load(){
+  status.textContent="Loading available banking offers…";cards.replaceChildren();
+  try{
+   const response=await fetch("https://jatav-finance-backend.onrender.com/api/products?category="+encodeURIComponent(category),{cache:"no-store"});
+   const data=await response.json();
+   if(!response.ok||!data.success||!Array.isArray(data.products))throw new Error("Unable to load banking offers");
+   const active=data.products.filter(p=>p&&p.category===category&&p.isActive===true&&safeURL(p.referralLink));
+   active.forEach(product=>{
+    const card=node("article","","bank-offer-card"),partner=node("div","","bank-offer-partner");
+    const partnerName=product.partner||product.bankName||product.companyName||product.name||"Banking Partner",logo=safeURL(product.logo);
+    if(logo){const img=node("img");img.className="bank-offer-logo";img.src=logo;img.alt=partnerName+" logo";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();partner.append(img)}
+    else partner.append(node("div",partnerName.slice(0,2).toUpperCase(),"bank-offer-logo-fallback"));
+    partner.append(node("div",partnerName,"bank-offer-partner-name"));card.append(partner);
+    card.append(node("span","AVAILABLE BANK OFFER","bank-offer-kicker"));
+    card.append(node("h3",product.name&&product.name!==partnerName?product.name:partnerName+" "+category,"bank-offer-name"));
+    if(product.description){
+     const box=node("div","","bank-offer-description");box.append(node("div","ABOUT THIS OFFER","bank-offer-description-label"));
+     const lines=String(product.description).trim().split(/\r?\n|(?=[\p{Extended_Pictographic}])/u).map(x=>x.replace(/^[•▪]\s*/,"").trim()).filter(Boolean);
+     if(lines.length>1){box.append(node("p",lines.shift()));const ul=node("ul");lines.forEach(line=>ul.append(node("li",line)));box.append(ul)}
+     else box.append(node("p",String(product.description).trim()));
+     card.append(box);
+    }
+    const info=node("aside","","bank-offer-benefits");info.append(node("h4","Key Information"));
+    detail(info,"Interest rate: ",product.interestRate);detail(info,"Minimum balance / deposit: ",product.loanAmount);detail(info,"Eligibility: ",product.eligibility);
+    if(!product.interestRate&&!product.loanAmount&&!product.eligibility)detail(info,"","Please contact our team for product details.");
+    const apply=node("a","Apply Now →","bank-offer-apply");
+    apply.href="apply.html?"+new URLSearchParams({category,partner:partnerName,product:product.name||category,productId:product._id}).toString();
+    apply.setAttribute("aria-label","Apply for "+(product.name||category)+" with "+partnerName);
+    info.append(apply);card.append(info);cards.append(card);
+   });
+   status.textContent=active.length?active.length+" active banking offer(s) found for "+category+".":"No active offers are available in this category yet. Please check back soon.";
+  }catch(error){status.textContent="Banking offers could not be loaded. Please refresh the page or try again later."}
+ }
+ load();
+})();
+</script>
 <script id="jf-site-settings">
 (async function(){
 const endpoint="https://jatav-finance-backend.onrender.com/api/site-settings/public";
