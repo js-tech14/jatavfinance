@@ -198,14 +198,14 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 /* Banking page aligned with Jatav Finance offer experience */
 .site-brand-copy small{display:none!important}
 .banking-hero{padding:0!important;background:linear-gradient(110deg,#f4f8fc,#e4eef5)!important;color:#092342!important}
-.banking-wrap{max-width:1200px!important;min-height:370px;margin:auto!important;padding:0 24px!important;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}
+.banking-wrap{max-width:1200px!important;min-height:370px;margin:auto!important;padding:34px 24px!important;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}.banking-copy{min-width:0}.banking-visual{width:100%;min-height:285px;border-radius:14px;background:linear-gradient(90deg,rgba(9,35,66,.06),rgba(9,35,66,.02)),url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85") center/cover no-repeat;box-shadow:0 12px 28px rgba(9,35,66,.10)}
 .banking-hero .eyebrow{color:#087f91;background:#e5f7f8;border:1px solid #c5ecef}
 .banking-hero h1{color:#092342!important;font-size:clamp(34px,4.3vw,52px)!important;max-width:620px}
 .banking-hero h1 span{color:#07899a!important}
 .banking-hero p{color:#5d7084!important;max-width:590px!important}
 .banking-hero .hero-primary{background:#092342!important;color:#fff!important}
 .banking-hero .hero-secondary{border-color:#aebdca!important;color:#123c60!important}
-.banking-wrap:after{content:"";display:block;min-height:285px;border-radius:14px;background:linear-gradient(90deg,rgba(9,35,66,.05),rgba(9,35,66,.02)),url("https://images.unsplash.com/photo- bank-placeholder?auto=format&fit=crop&w=1100&q=85") center/cover no-repeat}
+
 .banking-main{max-width:1200px!important;margin:0 auto!important;padding:48px 24px 70px!important}
 .section-intro{text-align:left!important;max-width:760px!important;margin:0 0 25px!important}
 .section-intro span{color:#07899a!important;font-size:10px;font-weight:800;letter-spacing:1.6px}
@@ -245,8 +245,8 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 .bank-offer-benefits .bank-offer-details{margin:0 0 6px}
 .bank-offer-apply{display:inline-flex;margin-top:12px;align-items:center;justify-content:center;padding:10px 15px;background:#092342;color:#fff;border-radius:6px;font-size:11px;font-weight:750}
 .bank-offer-apply:hover{background:#087f91}
-@media(max-width:850px){.banking-wrap{grid-template-columns:1fr;gap:20px;padding:28px 20px!important}.banking-wrap:after{min-height:210px}.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bank-offer-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.banking-main{padding:34px 16px 50px!important}.banking-wrap{padding:26px 16px!important}.banking-hero h1{font-size:34px!important}.banking-wrap:after{min-height:175px}.bank-grid{grid-template-columns:1fr!important}.bank-card{min-height:0}.bank-cta{padding:20px!important}}
+@media(max-width:850px){.banking-wrap{grid-template-columns:1fr;gap:20px;padding:28px 20px!important}.banking-visual{min-height:210px}.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bank-offer-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.banking-main{padding:34px 16px 50px!important}.banking-wrap{padding:26px 16px!important}.banking-hero h1{font-size:34px!important}.banking-visual{min-height:175px}.bank-grid{grid-template-columns:1fr!important}.bank-card{min-height:0}.bank-cta{padding:20px!important}}
 </style>
 </head>
 <body>
@@ -348,7 +348,7 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
     <a class="site-header-cta" href="apply.html">Apply Now <span aria-hidden="true">→</span></a>
   </div>
 </header>
-<section class="banking-hero"><div class="banking-wrap"><span class="eyebrow">BANKING SERVICES</span><h1>Banking that fits your <span>everyday needs.</span></h1><p>Explore everyday banking, savings and deposit options, and business banking solutions. Jatav Finance helps you understand available options and connect with the right banking partner.</p><div class="hero-actions"><a class="hero-primary" href="#banking-options">Explore Banking Options →</a><a class="hero-secondary" href="contact.html">Talk to Our Team</a></div></div></section>
+<section class="banking-hero"><div class="banking-wrap"><div class="banking-copy"><span class="eyebrow">BANKING SERVICES</span><h1>Banking that fits your <span>everyday needs.</span></h1><p>Explore everyday banking, savings and deposit options, and business banking solutions. Jatav Finance helps you understand available options and connect with the right banking partner.</p><div class="hero-actions"><a class="hero-primary" href="#banking-options">Explore Banking Options →</a><a class="hero-secondary" href="contact.html">Talk to Our Team</a></div></div><div class="banking-visual" role="img" aria-label="Professional banking and financial services"></div></div></section>
 <main class="banking-main" id="banking-options">
   <section class="banking-categories" id="bankingCategories">
     <div class="section-intro"><span>EXPLORE BANKING</span><h2>Banking solutions for every need</h2><p>Choose a category to explore available bank products and partner offers.</p></div>
