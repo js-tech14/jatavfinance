@@ -249,10 +249,11 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 @media(max-width:560px){.banking-main{padding:34px 16px 50px!important}.banking-wrap{padding:26px 16px!important}.banking-hero h1{font-size:34px!important}.banking-visual{min-height:175px}.bank-grid{grid-template-columns:1fr!important}.bank-card{min-height:0}.bank-cta{padding:20px!important}}
 </style>
 <style id="banking-finance-style-offer-cards">
-/* Match Finance partner-offer card layout */
+/* Premium single-column banking offer cards */
 .bank-offer-grid{width:100%;max-width:1160px;margin:26px auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.bank-offer-card{position:relative;isolation:isolate;width:100%;min-width:0;min-height:0;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,25%);grid-template-rows:auto 1fr;align-items:stretch;gap:18px;border:1px solid rgba(0,194,216,.34);border-radius:14px;background:linear-gradient(125deg,#fff 0%,#f7fbff 52%,#fffaf0 100%);box-shadow:0 12px 30px rgba(9,35,66,.09);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.bank-offer-card{position:relative;isolation:isolate;width:100%;min-width:0;min-height:285px;padding:18px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.95fr) minmax(190px,.78fr);grid-template-rows:auto 1fr;align-items:stretch;gap:17px;border:1px solid rgba(0,194,216,.34);border-radius:16px;background:linear-gradient(125deg,#fff 0%,#f7fbff 54%,#fffaf0 100%);box-shadow:0 12px 30px rgba(9,35,66,.09);overflow:hidden;transition:box-shadow .2s,border-color .2s}
 .bank-offer-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#00c2d8,#d9b66f,#092342)}
+.bank-offer-card:after{content:"";position:absolute;right:-95px;top:45px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,216,.10),rgba(0,194,216,0) 68%);pointer-events:none;z-index:-1}
 .bank-offer-card:hover{border-color:rgba(0,194,216,.7);box-shadow:0 16px 36px rgba(9,35,66,.12)}
 .bank-offer-visual{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:15px;min-width:0;padding:10px 14px;border:1px solid #e2eaf1;border-radius:10px;background:linear-gradient(100deg,#eaf6ff,#fff 65%,#fff8e9)}
 .bank-offer-partner{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0;margin:0;padding:0;border:0}
@@ -271,10 +272,16 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
 .bank-offer-benefits{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-self:stretch;min-width:0;margin:0;padding:0 14px 12px;border:1px solid #e3eaf1;border-radius:10px;background:#fff;overflow:hidden}
 .bank-offer-benefits h4{margin:0 -14px 8px;padding:13px 14px;background:linear-gradient(100deg,#f8e1ad,#d9b66f);color:#092342;font-size:14px;font-weight:850}
 .bank-offer-details{margin:0;padding:9px 0;border-bottom:1px solid #edf1f5;color:#526477;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
-.bank-offer-apply{display:flex;align-items:center;justify-content:center;margin:auto 0 0;padding:11px 14px;min-height:40px;border-radius:7px;background:#092342;color:#fff;font-size:12px;font-weight:800;text-align:center}
+.bank-offer-action{grid-column:3;grid-row:2;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0;padding:10px;border:1px solid #e3eaf1;border-radius:11px;background:linear-gradient(155deg,#f1faff,#fff 58%,#fff8e9)}
+.bank-offer-art{position:relative;display:flex;flex:1;flex-direction:column;justify-content:center;gap:12px;min-height:145px;padding:18px;border-radius:10px;background:linear-gradient(135deg,#092342,#0b4774 68%,#087f91);color:#fff;overflow:hidden;box-shadow:0 10px 22px rgba(9,35,66,.16)}
+.bank-offer-art:after{content:"";position:absolute;width:160px;height:160px;right:-55px;top:-65px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 16px rgba(255,255,255,.04),0 0 0 34px rgba(255,255,255,.03)}
+.bank-offer-art-kicker{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#9cecf1}
+.bank-offer-art-name{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.bank-offer-art-product{font-size:11px;line-height:1.5;color:#d5eaf4;overflow-wrap:anywhere}
+.bank-offer-apply{display:flex;align-items:center;justify-content:center;width:100%;margin:0;padding:13px 14px;min-height:44px;border-radius:7px;background:#092342;color:#fff;font-size:12px;font-weight:800;text-align:center}
 .bank-offer-apply:hover{background:#087f91}
-@media(max-width:850px){.bank-offer-card{grid-template-columns:minmax(0,1fr) minmax(190px,34%);gap:14px}.bank-offer-benefits{grid-column:2}}
-@media(max-width:600px){.bank-offer-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:18px auto}.bank-offer-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:12px;padding:13px}.bank-offer-visual{grid-column:1;grid-row:1;gap:9px;padding:9px}.bank-offer-logo,.bank-offer-logo-fallback{width:52px;height:46px;flex-basis:52px}.bank-offer-partner-name{font-size:12px}.bank-offer-name{font-size:16px;text-align:right}.bank-offer-main{grid-column:1;grid-row:2;padding:1px}.bank-offer-benefits{grid-column:1;grid-row:3;min-height:0;padding:0 12px 11px}.bank-offer-benefits h4{margin:0 -12px 8px;padding:11px 12px}.bank-offer-apply{margin-top:12px}}
+@media(max-width:900px){.bank-offer-card{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:14px}.bank-offer-main{grid-column:1;grid-row:2}.bank-offer-benefits{grid-column:2;grid-row:2}.bank-offer-action{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.55fr);align-items:stretch}.bank-offer-art{min-height:110px}}
+@media(max-width:600px){.bank-offer-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:18px auto}.bank-offer-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:12px;padding:13px}.bank-offer-visual{grid-column:1;grid-row:1;gap:9px;padding:9px}.bank-offer-logo,.bank-offer-logo-fallback{width:52px;height:46px;flex-basis:52px}.bank-offer-partner-name{font-size:12px}.bank-offer-name{font-size:16px;text-align:right}.bank-offer-main{grid-column:1;grid-row:2;padding:1px}.bank-offer-benefits{grid-column:1;grid-row:3;min-height:0;padding:0 12px 11px}.bank-offer-benefits h4{margin:0 -12px 8px;padding:11px 12px}.bank-offer-action{grid-column:1;grid-row:4;display:flex;padding:9px}.bank-offer-art{min-height:100px;padding:14px}.bank-offer-art-name{font-size:16px}.bank-offer-apply{margin-top:0}}
 </style>
 </head>
 <body>
@@ -443,10 +450,14 @@ footer{background:#092342;color:#eaf2f8;padding:25px 20px;text-align:center;font
     const info=node("aside","","bank-offer-benefits");info.append(node("h4","✦  Key Information"));
     detail(info,"Interest rate: ",product.interestRate);detail(info,"Minimum balance / deposit: ",product.loanAmount);detail(info,"Eligibility: ",product.eligibility);
     if(!product.interestRate&&!product.loanAmount&&!product.eligibility)detail(info,"","Please contact our team for product details.");
+    const action=node("aside","","bank-offer-action");
+    const art=node("div","","bank-offer-art");
+    art.append(node("span","BANKING PARTNER","bank-offer-art-kicker"),node("strong",partnerName,"bank-offer-art-name"),node("span",category+" • "+productName,"bank-offer-art-product"));
+    action.append(art);
     const apply=node("a","Apply Now →","bank-offer-apply");
     apply.href="apply.html?"+new URLSearchParams({category,partner:partnerName,product:product.name||category,productId:product._id}).toString();
     apply.setAttribute("aria-label","Apply for "+(product.name||category)+" with "+partnerName);
-    info.append(apply);card.append(visual,main,info);cards.append(card);
+    action.append(apply);card.append(visual,main,info,action);cards.append(card);
    });
    status.textContent=active.length?active.length+" active banking offer(s) found for "+category+".":"No active offers are available in this category yet. Please check back soon.";
   }catch(error){status.textContent="Banking offers could not be loaded. Please refresh the page or try again later."}
