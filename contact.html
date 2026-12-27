@@ -262,7 +262,7 @@ header.site-header .site-menu-toggle{display:none!important;}
 .hero h1 { font-size: clamp(25px, 3vw, 32px) !important; margin: 6px 0 !important; }
 .hero p { font-size: 13px !important; }
 .container { padding: 30px 20px 42px !important; }
-.contact-layout { grid-template-columns: minmax(250px,.82fr) minmax(0,1.35fr) !important; gap: 18px !important; align-items:start; }
+.contact-layout { grid-template-columns: minmax(0, 760px) !important; justify-content:center !important; gap: 18px !important; align-items:start; }
 .info, .form-box { padding: 22px !important; border-radius: 12px !important; }
 .info h2, .form-box h2 { font-size: 18px !important; margin-bottom: 10px !important; }
 .info p, .form-box > p { font-size: 13px !important; margin-bottom: 12px !important; line-height:1.55 !important; }
@@ -274,7 +274,7 @@ textarea { min-height: 82px !important; }
 @media(max-width:760px) {
  .hero { padding: 28px 16px !important; }
  .container { padding: 22px 14px 30px !important; }
- .contact-layout { grid-template-columns:1fr !important; gap:14px !important; }
+ .contact-layout { grid-template-columns:minmax(0,1fr) !important; gap:14px !important; }
  .info, .form-box { padding:18px !important; }
 }
 </style>
@@ -306,36 +306,12 @@ textarea { min-height: 82px !important; }
   <main class="container">
     <div class="contact-layout">
 
-      <section class="info">
-        <h2>Get in Touch</h2>
-
-        <p>Have a question about finance or insurance? Send us your enquiry.</p>
-
-        <p>
-          <strong>Business:</strong><br>
-          Jatav Finance
-        </p>
-
-        <p>
-          <strong>Parent Company:</strong><br>
-          Jatav Technologies
-        </p>
-
-        <p>
-          <strong>Service Area:</strong><br>
-          India (subject to product availability and eligibility)
-        </p>
-      </section>
-
       <section class="form-box">
         <h2>Start Your Enquiry</h2>
         <p>Tell us what you are looking for. Our team can guide you through the next steps.</p>
         <form id="enquiryForm" method="post">
           <label for="customerName">Full Name *</label>
           <input id="customerName" name="name" type="text" placeholder="Enter your name" required>
-
-          <label for="customerPhone">Mobile Number *</label>
-          <input id="customerPhone" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
 
           <label for="customerEmail">Email Address</label>
           <input id="customerEmail" name="email" type="email" placeholder="Enter your email">
@@ -383,17 +359,12 @@ textarea { min-height: 82px !important; }
     if (!form.reportValidity()) return;
     const data = {
       name: document.getElementById("customerName").value.trim(),
-      mobile: document.getElementById("customerPhone").value.trim(),
       email: document.getElementById("customerEmail").value.trim(),
       city: document.getElementById("customerCity").value.trim(),
       product: document.getElementById("productSelect").value,
       message: document.getElementById("customerMessage").value.trim(),
       consent: document.getElementById("enquiryConsent").checked
     };
-    if (!/^[0-9]{10}$/.test(data.mobile)) {
-      messageBox.textContent = "Please enter a valid 10-digit mobile number.";
-      return;
-    }
     const originalText = submitButton.textContent;
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
