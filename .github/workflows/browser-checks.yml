@@ -124,6 +124,7 @@ jobs:
               await page.goto(base+'apply.html?productId=synthetic');
               await page.locator('#formFields').waitFor();
               await page.locator('[name=fullName]').fill('Synthetic applicant');
+              await page.locator('[name=email]').fill('synthetic@example.com');
               await page.locator('[name=mobile]').fill('9000000001');
               await page.locator('[name=pincode]').fill('201301');
               await page.locator('[name=occupation]').fill('Test occupation');
