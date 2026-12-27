@@ -60,6 +60,7 @@ jobs:
               await page.locator('#enquiryForm').waitFor();
               assert.equal(await page.locator('#customerPhone').count(),0);
               await page.locator('#customerName').fill('Synthetic browser check');
+              await page.locator('#customerEmail').fill('synthetic@example.com');
               await page.locator('#productSelect').selectOption('Personal Loan');
               await page.route('**/api/enquiries',async route=>{
                 const d=route.request().postDataJSON();
@@ -69,13 +70,14 @@ jobs:
               });
               await page.locator('#enquiryConsent').check();
               await page.locator('#enquirySubmit').click();
-              await page.waitForFunction(()=>document.querySelector('#formMessage').textContent.includes('submitted successfully'));
+              await page.waitForFunction(()=>document.querySelector('#formMessage').textContent.includes('Tracking ID: JF4400001'));
               console.log('PASS contact enquiry without mobile',width);
               await page.goto(base+'insurance-apply.html');
               await page.locator('#insuranceForm').waitFor();
               assert.equal(await page.locator('#insuranceForm fieldset[disabled]').count(),0);
               assert.equal(await page.locator('#phone').count(),0);
               await page.locator('#name').fill('Synthetic insurance enquiry');
+              await page.locator('#email').fill('synthetic@example.com');
               await page.locator('#city').fill('Test City');
               await page.locator('#insuranceType').selectOption({label:'Health Insurance'});
               await page.locator('input[name=consent]').check();
