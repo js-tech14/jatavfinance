@@ -110,7 +110,7 @@ jobs:
               await page.waitForFunction(()=>!document.querySelector('#offerStatus').textContent.includes('Loading'),{},{timeout:90000});
               console.log('Finance offer status:',await page.locator('#offerStatus').innerText());
               await page.unroute('**/api/enquiries');
-              await page.route('**/api/products',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,products:[{_id:'synthetic',name:'Synthetic offer',category:'Personal Loan'}]})}));
+              await page.route('**/api/products',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,products:[{_id:'synthetic',name:'Synthetic offer',category:'Personal Loan',isActive:true}]})}));
               let submitted=false;
               await page.route('**/api/enquiries',async route=>{
                 const d=route.request().postDataJSON();
